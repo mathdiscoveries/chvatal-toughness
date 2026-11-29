@@ -463,8 +463,8 @@ instance instDecidableRelSharpTree (L : ℕ) (hL : 3 ≤ L) :
         ((kp.2 = 0 ∧ kp2.2 = 1) ∨ (kp.2 = 1 ∧ kp2.2 = 0) ∨
          (kp.2 = 1 ∧ kp2.2 = 2) ∨ (kp.2 = 2 ∧ kp2.2 = 1))))))
 abbrev HybridVert (ℓ a b : ℕ) := Fin ℓ ⊕ (Fin a × Fin 7) ⊕ (Fin b × Fin 2)
-theorem neZero7 : NeZero 7 := by sorry
-theorem neZero2 : NeZero 2 := by sorry
+theorem neZero7 : NeZero 7 := ⟨Nat.succ_ne_zero 6⟩
+theorem neZero2 : NeZero 2 := ⟨Nat.succ_ne_zero 1⟩
 def hybridAdj {ℓ a b : ℕ} (x y : HybridVert ℓ a b) : Prop :=
   Sum.casesOn x
     (fun k₁ => Sum.casesOn y (fun k₂ => k₁ ≠ k₂) (fun _ => True))
