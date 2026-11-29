@@ -70,16 +70,18 @@ automation:
   notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Main Theorem 8 (n = 3..11 census): exact tau^NH(n) for 3 <= n <= 9, all non-Hamiltonian witnesses through n = 11, and 3-connected / min-degree >= 3 reductions for n = 10, 11 are proved in Lean, while exhaustive upper bounds for n = 10 (11,716,571 graphs) and n = 11 (577,319,656 graphs) remain external. Main Theorems 2 and 3 take HuangTheorem1_1 (arXiv:2608.10193v2 Theorem 1.1) as an explicit propositional hypothesis."
+  divergences: "Main Theorem 8 (n = 3..11 census): exact tau^NH(n) for 3 <= n <= 9, all non-Hamiltonian witnesses through n = 11, and 3-connected / min-degree >= 3 reductions for n = 10, 11 are proved in Lean, while exhaustive upper bounds for n = 10 (11,716,571 graphs) and n = 11 (577,050,233 graphs) remain external. Main Theorems 2 and 3 take HuangTheorem1_1 (arXiv:2608.10193v2 Theorem 1.1) as an explicit propositional hypothesis."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
-    All 17 Lean-proved claims and partial Theorem 8 reductions passed independent cross-family
-    statement-fidelity audits and axiom verification in ChvatalToughness/VerifyDraft2.lean
-    (285/285 declarations). No human mathematician has yet refereed the proof.
+    All 17 Lean-proved claims passed statement-fidelity audits (8 Draft 2 backfill claims audited
+    cross-family by Anthropic against Google formalizer; 9 Draft 1 claims with unrecorded
+    formalizer family), plus all 285 declarations including paper_small_order_census_maxlean
+    passed axiom verification in ChvatalToughness/VerifyDraft2.lean. No human mathematician has
+    yet refereed the proof.
 
 alignment:
   namespace: "ChvatalToughness"
