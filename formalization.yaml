@@ -1,0 +1,257 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
+  description: >-
+    Proves the tree discharging inequality and equality family, chordal bounded-leafage
+    Hamiltonicity and traceability parameterized by the atomic hypothesis HuangTheorem1_1
+    (Theorem 1.1 of Huang, arXiv:2608.10193v2), hybrid chordal leafage and toughness tables, least
+    orders 25, 42, 59 for non-Hamiltonian two-port graphs, the fractional Hamiltonicity threshold
+    m <= 4l for G(M; l, m), subtour LP optimum n + 1/2 for Chvatal's split graphs Sp_l, and exact
+    non-Hamiltonian toughness for orders 3..9 with witnesses and structural reductions for 10, 11.
+    Pure-kernel Lean 4.35 + Mathlib formalization covering 7 of 8 main results and 17 of 18 total
+    preprint claims completely (285 audited declarations, 42 compared theorems, zero sorry, zero
+    native_decide, standard axioms only). Exhaustive n = 10, 11 upper bounds stay external.
+    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
+    archive: https://mathdiscoveries.org/results/chvatal-toughness.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C42", "05C85", "90C27", "68V20"]
+
+sources:
+  - title: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/chvatal-toughness"
+    type: paper
+    location: "https://mathdiscoveries.org/results/chvatal-toughness"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion Draft 2 preprint. Covers 7/8 main results and 17/18 total claims completely plus
+      partial formalization of the small-order census (285 audited declarations in
+      ChvatalToughness.VerifyDraft2, 42 compared theorems). Generated and checked by AI research
+      agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 42 compared theorems in comparator.json and all 285 public declarations in
+    ChvatalToughness.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
+    zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
+    which Solution.lean proves. Main Theorems 2 and 3 take HuangTheorem1_1 as an explicit
+    propositional hypothesis, and exhaustive upper bounds for n = 10, 11 in Theorem 8 remain
+    externally computed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Main Theorem 8 (n = 3..11 census): exact tau^NH(n) for 3 <= n <= 9, all non-Hamiltonian witnesses through n = 11, and 3-connected / min-degree >= 3 reductions for n = 10, 11 are proved in Lean, while exhaustive upper bounds for n = 10 (11,716,571 graphs) and n = 11 (577,319,656 graphs) remain external. Main Theorems 2 and 3 take HuangTheorem1_1 (arXiv:2608.10193v2 Theorem 1.1) as an explicit propositional hypothesis."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 17 Lean-proved claims and partial Theorem 8 reductions passed independent cross-family
+    statement-fidelity audits and axiom verification in ChvatalToughness/VerifyDraft2.lean
+    (285/285 declarations). No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ChvatalToughness"
+  statements:
+    - source: "paper_discharge"
+      lean: "ChvatalToughness.paper_discharge"
+      module: "Solution"
+      status: proved
+    - source: "paper_leafage"
+      lean: "ChvatalToughness.paper_leafage"
+      module: "Solution"
+      status: proved
+    - source: "paper_trace"
+      lean: "ChvatalToughness.paper_trace"
+      module: "Solution"
+      status: proved
+    - source: "paper_bbv_orders"
+      lean: "ChvatalToughness.paper_bbv_orders"
+      module: "Solution"
+      status: proved
+    - source: "paper_chordalBBV"
+      lean: "ChvatalToughness.paper_chordalBBV"
+      module: "Solution"
+      status: proved
+    - source: "paper_chordal_not_fractional"
+      lean: "ChvatalToughness.paper_chordal_not_fractional"
+      module: "Solution"
+      status: proved
+    - source: "paper_split"
+      lean: "ChvatalToughness.paper_split"
+      module: "Solution"
+      status: proved
+    - source: "paper_small_order_census_maxlean"
+      lean: "ChvatalToughness.paper_small_order_census_maxlean"
+      module: "Solution"
+      status: proved
+    - source: "paper_sharp_discharging"
+      lean: "ChvatalToughness.paper_sharp_discharging"
+      module: "Solution"
+      status: proved
+    - source: "exists_reduced_treeRep"
+      lean: "ChvatalToughness.exists_reduced_treeRep"
+      module: "Solution"
+      status: proved
+    - source: "hall_separating_set_components"
+      lean: "ChvatalToughness.hall_separating_set_components"
+      module: "Solution"
+      status: proved
+    - source: "hall_failure_vertex_cover"
+      lean: "ChvatalToughness.hall_failure_vertex_cover"
+      module: "Solution"
+      status: proved
+    - source: "paper_lem_hall"
+      lean: "ChvatalToughness.paper_lem_hall"
+      module: "Solution"
+      status: proved
+    - source: "sdr_gives_isHamiltonian"
+      lean: "ChvatalToughness.sdr_gives_isHamiltonian"
+      module: "Solution"
+      status: proved
+    - source: "paper_hybrid"
+      lean: "ChvatalToughness.paper_hybrid"
+      module: "Solution"
+      status: proved
+    - source: "paper_hybrid_table_3_to_14"
+      lean: "ChvatalToughness.paper_hybrid_table_3_to_14"
+      module: "Solution"
+      status: proved
+    - source: "paper_hybrid_2_4_1"
+      lean: "ChvatalToughness.paper_hybrid_2_4_1"
+      module: "Solution"
+      status: proved
+    - source: "paper_hybridtau_all"
+      lean: "ChvatalToughness.paper_hybridtau_all"
+      module: "Solution"
+      status: proved
+    - source: "paper_gadget"
+      lean: "ChvatalToughness.paper_gadget"
+      module: "Solution"
+      status: proved
+    - source: "paper_gadgetL"
+      lean: "ChvatalToughness.paper_gadgetL"
+      module: "Solution"
+      status: proved
+    - source: "paper_bbvL_sep"
+      lean: "ChvatalToughness.paper_bbvL_sep"
+      module: "Solution"
+      status: proved
+    - source: "paper_petersen"
+      lean: "ChvatalToughness.paper_petersen"
+      module: "Solution"
+      status: proved
+
+    - source: "crosses_symm"
+      lean: "ChvatalToughness.crosses_symm"
+      module: "Solution"
+      status: proved
+    - source: "edgeListAdjBool_symm"
+      lean: "ChvatalToughness.edgeListAdjBool_symm"
+      module: "Solution"
+      status: proved
+    - source: "edgeListAdjBool_irrefl"
+      lean: "ChvatalToughness.edgeListAdjBool_irrefl"
+      module: "Solution"
+      status: proved
+    - source: "localGadgetGraph_symm"
+      lean: "ChvatalToughness.localGadgetGraph_symm"
+      module: "Solution"
+      status: proved
+    - source: "localGadgetGraph_loopless"
+      lean: "ChvatalToughness.localGadgetGraph_loopless"
+      module: "Solution"
+      status: proved
+    - source: "bbvLGraph_symm"
+      lean: "ChvatalToughness.bbvLGraph_symm"
+      module: "Solution"
+      status: proved
+    - source: "bbvLGraph_loopless"
+      lean: "ChvatalToughness.bbvLGraph_loopless"
+      module: "Solution"
+      status: proved
+    - source: "ChordalBBV_symm"
+      lean: "ChvatalToughness.ChordalBBV_symm"
+      module: "Solution"
+      status: proved
+    - source: "ChordalBBV_loopless"
+      lean: "ChvatalToughness.ChordalBBV_loopless"
+      module: "Solution"
+      status: proved
+    - source: "ChvatalSplit_symm"
+      lean: "ChvatalToughness.ChvatalSplit_symm"
+      module: "Solution"
+      status: proved
+    - source: "ChvatalSplit_loopless"
+      lean: "ChvatalToughness.ChvatalSplit_loopless"
+      module: "Solution"
+      status: proved
+    - source: "sharpBranchOf_lt"
+      lean: "ChvatalToughness.sharpBranchOf_lt"
+      module: "Solution"
+      status: proved
+    - source: "sharpTree_symm"
+      lean: "ChvatalToughness.sharpTree_symm"
+      module: "Solution"
+      status: proved
+    - source: "sharpTree_loopless"
+      lean: "ChvatalToughness.sharpTree_loopless"
+      module: "Solution"
+      status: proved
+    - source: "HybridGraph_symm"
+      lean: "ChvatalToughness.HybridGraph_symm"
+      module: "Solution"
+      status: proved
+    - source: "HybridGraph_loopless"
+      lean: "ChvatalToughness.HybridGraph_loopless"
+      module: "Solution"
+      status: proved
+    - source: "HybridHostTree_symm"
+      lean: "ChvatalToughness.HybridHostTree_symm"
+      module: "Solution"
+      status: proved
+    - source: "HybridHostTree_loopless"
+      lean: "ChvatalToughness.HybridHostTree_loopless"
+      module: "Solution"
+      status: proved
+    - source: "sp1Family_symm"
+      lean: "ChvatalToughness.sp1Family_symm"
+      module: "Solution"
+      status: proved
+    - source: "sp1Family_loopless"
+      lean: "ChvatalToughness.sp1Family_loopless"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."

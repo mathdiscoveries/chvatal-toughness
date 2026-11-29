@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11 (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Tyler B.
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: Apache-2.0
+repository-code: "https://github.com/mathdiscoveries/chvatal-toughness"
+url: "https://mathdiscoveries.org/results/chvatal-toughness"
+date-released: "2026-11-28"
+version: "2.0.0"
+keywords:
+  - toughness
+  - Hamilton cycles
+  - chordal graphs
+  - leafage
+  - subtour elimination
+  - Lean 4

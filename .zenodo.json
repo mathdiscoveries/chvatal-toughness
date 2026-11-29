@@ -1,0 +1,20 @@
+{
+  "title": "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11 (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 7 of 8 main results (17 of 18 total paper claims, plus partial Lean formalization of the small-order census for n <= 9 and witnesses for n <= 11; 285 axiom-audited declarations across 12 closure modules, 22 compared theorems, zero sorry, zero native_decide, standard axioms only). Preprint, blueprint, and verification archive: https://mathdiscoveries.org/results/chvatal-toughness . AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "toughness",
+    "Hamilton cycles",
+    "chordal graphs",
+    "leafage",
+    "subtour elimination",
+    "Lean 4"
+  ]
+}
