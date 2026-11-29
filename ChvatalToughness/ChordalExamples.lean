@@ -571,12 +571,12 @@ instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph
     (fun r₁ => Sum.casesOn r₁
       (fun iu₁ => Sum.casesOn y (fun _ => isTrue trivial)
         (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = 0 ∨ iu₁.2 = 1) ∧ (iu₂.2 = 0 ∨ iu₂.2 = 1))))
-          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = 0 ∨ iu₁.2 = 1) ∧ ip₂.2 = 0)))))
+          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
+          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))))
       (fun ip₁ => Sum.casesOn y (fun _ => isTrue trivial)
         (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = 0 ∧ (iu₂.2 = 0 ∨ iu₂.2 = 1))))
-          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = 0 ∧ ip₂.2 = 0))))))
+          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
+          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))))
 
 theorem card_hybridVert (ℓ a b : ℕ) :
     Fintype.card (HybridVert ℓ a b) = ℓ + 7 * a + 2 * b := by

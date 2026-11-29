@@ -21,7 +21,7 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.Sym.Sym2
-public import Mathlib.Tactic
+import Mathlib.Tactic
 @[expose] public section
 open Finset
 namespace ChvatalToughness
@@ -401,7 +401,18 @@ def BaseTree.U {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
   Finset.univ \ bt.I
 theorem BaseTree.existsUnique_grayOwner {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) {e : Sym2 (Fin bt.n)} (he : e ∈ bt.E_gray) :
-    ∃! i : V, i ∈ bt.I ∧ ∀ w : Fin bt.n, w ∈ bt.Q i ↔ w ∈ e := by sorry
+    ∃! i : V, i ∈ bt.I ∧ ∀ w : Fin bt.n, w ∈ bt.Q i ↔ w ∈ e := by
+  have he' := Finset.mem_filter.mp he
+  rcases he'.2 with ⟨i, hiI, hiQ⟩
+  refine ⟨i, ⟨hiI, hiQ⟩, ?_⟩
+  rintro j ⟨hjI, hjQ⟩
+  by_contra hji
+  have he_edge : e ∈ bt.T.edgeSet := SimpleGraph.mem_edgeFinset.mp he'.1
+  induction e using Sym2.ind with
+  | _ a b =>
+    have ha_i : a ∈ bt.Q i := (hiQ a).mpr (Sym2.mem_mk_left a b)
+    have ha_j : a ∈ bt.Q j := (hjQ a).mpr (Sym2.mem_mk_left a b)
+    exact Finset.disjoint_left.mp (bt.I_disj j hjI i hiI hji) ha_j ha_i
 noncomputable def BaseTree.grayOwner {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) (e : {e // e ∈ bt.E_gray}) : V :=
   (bt.existsUnique_grayOwner e.2).exists.choose
@@ -489,12 +500,12 @@ instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph
     (fun r₁ => Sum.casesOn r₁
       (fun iu₁ => Sum.casesOn y (fun _ => isTrue trivial)
         (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = 0 ∨ iu₁.2 = 1) ∧ (iu₂.2 = 0 ∨ iu₂.2 = 1))))
-          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = 0 ∨ iu₁.2 = 1) ∧ ip₂.2 = 0)))))
+          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
+          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))))
       (fun ip₁ => Sum.casesOn y (fun _ => isTrue trivial)
         (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = 0 ∧ (iu₂.2 = 0 ∨ iu₂.2 = 1))))
-          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = 0 ∧ ip₂.2 = 0))))))
+          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
+          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))))
 abbrev HybridTreeVert (a b : ℕ) := Unit ⊕ (Fin a × Fin 4) ⊕ Fin b
 def hybridTreeAdj {a b : ℕ} (x y : HybridTreeVert a b) : Prop :=
   Sum.casesOn x
