@@ -39,6 +39,24 @@ sources:
       partial formalization of the small-order census (285 audited declarations in
       ChvatalToughness.VerifyDraft2, 42 compared theorems). Generated and checked by AI research
       agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+  - title: "Tough graphs and Hamiltonian circuits"
+    authors:
+      - "V. Chvátal"
+    id: "https://doi.org/10.1016/0012-365X(73)90138-6"
+    type: paper
+    location: "Discrete Mathematics 5 (1973), 215-228"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Toughness, the conjecture, and the split graphs Sp_l (Sec. 1)."
+  - title: "A Necessary and Sufficient Hall Condition for Hypergraphs"
+    authors:
+      - "X. Huang"
+    id: "https://arxiv.org/abs/2608.10193"
+    type: paper
+    location: "arXiv:2608.10193v2 (2026). https://arxiv.org/abs/2608.10193"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1.1 (Hall theorem for tree-structured systems) and Lemma 3.3 are used in the proofs of the theorems on bounded leafage and on Hamilton paths; for the base tree and for the cover; 5-tough."
 
 related_formalizations: []
 

@@ -16,6 +16,11 @@ Pure-kernel Lean 4.35 + Mathlib formalization of the companion preprint by **Tyl
 lake build ChvatalToughness Challenge Solution
 ```
 
+## Prior Work and Antecedents
+
+- **V. Chvátal**, *"Tough graphs and Hamiltonian circuits"* (`https://doi.org/10.1016/0012-365X(73)90138-6`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Toughness, the conjecture, and the split graphs Sp_l (Sec. 1).
+- **X. Huang**, *"A Necessary and Sufficient Hall Condition for Hypergraphs"* (`https://arxiv.org/abs/2608.10193`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1.1 (Hall theorem for tree-structured systems) and Lemma 3.3 are used in the proofs of the...
+
 ## Provenance and Review Status
 
 AI research agents built and directed by **Tyler B. Hughes** generated and checked this work. **No human mathematician has yet refereed the proof.**

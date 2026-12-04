@@ -16,5 +16,12 @@
     "leafage",
     "subtour elimination",
     "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/0012-365X(73)90138-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
   ]
 }
