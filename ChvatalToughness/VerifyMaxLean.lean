@@ -10,8 +10,9 @@ public import ChvatalToughness.ChordalTraceable
 public import ChvatalToughness.ChordalExamples
 public import ChvatalToughness.SmallOrderCensus
 
--- Axiom audit of every public theorem across all five Max-Lean modules for `chvatal-toughness`.
--- Every line must report a subset of `[propext, Classical.choice, Quot.sound]`,
+-- Historical 118-query axiom audit from an earlier revision of the five Max-Lean modules for `chvatal-toughness`
+-- (does not enumerate later additions such as `paper_lem_hall` or `paper_hybridtau_all`; see `Verify.lean` / `axioms.out` / `receipt.json` for the authoritative 402-query audit).
+-- Every listed line must report a subset of `[propext, Classical.choice, Quot.sound]`,
 -- with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 
 #print axioms ChvatalToughness.BaseTree.existsUnique_grayOwner

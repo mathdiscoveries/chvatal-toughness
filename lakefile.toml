@@ -21,11 +21,3 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
-
-[[lean_lib]]
-name = "DiagChallenge"
-roots = ["DiagChallenge"]
-
-[[lean_lib]]
-name = "DiagSolution"
-roots = ["DiagSolution"]

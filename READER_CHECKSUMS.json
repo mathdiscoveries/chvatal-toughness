@@ -1,0 +1,82 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "92ecaf5426fd75d496c5cbee0c89381d635a3bd8d303982400dc58549a216aa8",
+      "source_lines": 38,
+      "reader_sha256": "31ba156ef824dc4cbb9f6e21692944ebd9a7fcf30b0b9702613d32d3ec8b5bb5",
+      "reader_lines": 48,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "615a56e430158bbcb99568d8d207c8311deb0efc33df3e941c12f8a7c6966c13",
+      "source_lines": 1306,
+      "reader_sha256": "f024715f7049511ab8201c219800d43b134b50e702e4e2d1070d8ce8282da8d2",
+      "reader_lines": 999,
+      "summary": "blank lines and doc comments compacted Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e4204527bc94d63f32ce86936732adbdc4a83ce22b901f3d98fb055b5d9bd811"
+    },
+    {
+      "path": "ChvatalToughness/BBVRigidity.lean",
+      "source_sha256": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
+      "source_lines": 5440,
+      "reader_sha256": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
+      "reader_lines": 5440,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "860bd5595c0fd870e9669870b7d45e0e830ada2b876ac86dc2d22441c72f395b"
+    },
+    {
+      "path": "ChvatalToughness/ChordalExamples.lean",
+      "source_sha256": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",
+      "source_lines": 2880,
+      "reader_sha256": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",
+      "reader_lines": 2880,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b84b9ac4727079c81fa4c7b8b6343ab600c327bb59964b22c085ab594caacb2b"
+    },
+    {
+      "path": "ChvatalToughness/VerifyDraft2.lean",
+      "source_sha256": "c0e3d54a34361caf0e8a587b5a24963ed0eec7fd3068548df61155c3fb24347a",
+      "source_lines": 415,
+      "reader_sha256": "c0e3d54a34361caf0e8a587b5a24963ed0eec7fd3068548df61155c3fb24347a",
+      "reader_lines": 415,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "617b874727716b163b1ed411eb07e7446536f2b5ca85d42f47c96283d3829aff"
+    },
+    {
+      "path": "ChvatalToughness/fidelity.json",
+      "source_sha256": "3fe640d32ef10babaf1f3b1d4560fe29ac61e0d2cfb37c59c4a3dd91bdd9f92d",
+      "source_lines": 678,
+      "reader_sha256": "a5500211056a2a9a016e96a7a960087e931fd5504749b1a7859e634370051759",
+      "reader_lines": 634,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "ChvatalToughness/receipt.json",
+      "source_sha256": "d85608d62366092d77051acf2ec5c78382174dd34863fd5be69def489bbfbffc",
+      "source_lines": 7794,
+      "reader_sha256": "a38c2a55992f56ae16f86637f546ee65cfd51abf582ba28f4530ad8d9a9e092d",
+      "reader_lines": 7425,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "5926dd98fba0ce8b185e2a9f893518e515d54a31492e6891777b51c5d2e3ef55",
+      "source_lines": 42,
+      "reader_sha256": "6ca744cd85bc0fe13bbe33557ef336eee8732408bbf251e56b28dc1b9e3f8f81",
+      "reader_lines": 44,
+      "summary": "standalone reader metadata export; reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "613c68f6bb399597a319e8372c72504848086345f5fdd9e17d54162cb718411a",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

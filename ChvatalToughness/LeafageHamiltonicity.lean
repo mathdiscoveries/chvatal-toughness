@@ -1,5 +1,7 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
@@ -12,7 +14,7 @@ import Mathlib.Tactic
 /-!
 # Prong 1: Core-Tree Leaf-vs-Gray Discharging & Sharp Chordal Leafage Thresholds
 
-Formalizes **Theorems 1.1 and 1.2** of Pod 25 (`docs/audacious/chvatal-toughness/theoretician/m1-report.md`):
+Formalizes **Theorems 1.1 and 1.2** of the project's first research report:
 
 - **Theorem 1.1 (`theorem1_1_core_tree_discharging`)**: Proved unconditionally directly on ANY
   finite Mathlib tree `T : SimpleGraph W` (`T.IsTree`, `2 ≤ Fintype.card W`). Given a matching

@@ -8,7 +8,6 @@ public import ChvatalToughness.ChordalLeafage
 public import ChvatalToughness.PaperDraft1
 
 import Mathlib.Tactic
-import ChvatalToughness.ChordalExamples
 
 /-!
 # Menger's Theorem, Unconditional Chvátal–Erdős (1972), and Small-Order Toughness Census (`n = 3..11`)
@@ -3932,23 +3931,22 @@ section SmallOrderWitnesses
 
 /-- `P_3`: 3-vertex path (`0 — 1 — 2`), non-Hamiltonian with exact toughness `1/2`. -/
 def path3Graph : SimpleGraph (Fin 3) := graphOfEdgeList 3 [(0, 1), (1, 2)]
-instance instDecidableRelPath3Graph : DecidableRel path3Graph.Adj := instDecidableRelGraphOfEdgeList 3 [(0, 1), (1, 2)]
+instance : DecidableRel path3Graph.Adj := by unfold path3Graph; infer_instance
 
 /-- `P_4`: 4-vertex path (`0 — 1 — 2 — 3`), non-Hamiltonian with exact toughness `1/2`. -/
 def path4Graph : SimpleGraph (Fin 4) := graphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]
-instance instDecidableRelPath4Graph : DecidableRel path4Graph.Adj := instDecidableRelGraphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]
+instance : DecidableRel path4Graph.Adj := by unfold path4Graph; infer_instance
 
 /-- `K_{2, 3}`: 5-vertex complete bipartite graph (`{0, 1}` vs `{2, 3, 4}`), non-Hamiltonian with exact toughness `2/3`. -/
 def k23Graph : SimpleGraph (Fin 5) :=
   graphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
-instance instDecidableRelK23Graph : DecidableRel k23Graph.Adj := instDecidableRelGraphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
+instance : DecidableRel k23Graph.Adj := by unfold k23Graph; infer_instance
 
 /-- `W_6`: 6-vertex graph (`K_2` on `{0, 1}` completely joined to `{2}`, `{3}`, `{4—5}`),
 non-Hamiltonian with exact toughness `2/3`. -/
 def w6Graph : SimpleGraph (Fin 6) :=
   graphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]
-instance instDecidableRelW6Graph : DecidableRel w6Graph.Adj :=
-  instDecidableRelGraphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]
+instance : DecidableRel w6Graph.Adj := by unfold w6Graph; infer_instance
 
 /-- **Uniform `τ = 1` Non-Hamiltonian Family for ALL `n = 7 + m ≥ 7` (`Sp1Family m`)**:
 Clique `Fin (4 + m)` (vertex `0` is `a`, vertices `1, 2, 3` are `r_1, r_2, r_3`, rest extra clique vertices)
@@ -3962,21 +3960,21 @@ def sp1Adj (m : ℕ) : Sp1Vert m → Sp1Vert m → Prop
   | .inr v, .inl j => v.val = 0 ∨ v.val = j.val + 1
   | .inl _, .inl _ => False
 
-theorem sp1Family_symm (m : ℕ) : Symmetric (sp1Adj m) := by
-  intro u v h; cases u <;> cases v <;> simp [sp1Adj] at h ⊢ <;> tauto
+/-- Symmetry of `sp1Adj m` (the `symm` field of `sp1Family`). -/
+theorem sp1Family_symm (m : ℕ) : Std.Symm (sp1Adj m) :=
+  ⟨by intro u v h; cases u <;> cases v <;> simp [sp1Adj] at h ⊢ <;> tauto⟩
 
-theorem sp1Family_loopless (m : ℕ) : Std.Irrefl (sp1Adj m) :=
+/-- Irreflexivity of `sp1Adj m` (the `loopless` field of `sp1Family`). -/
+theorem sp1Family_irrefl (m : ℕ) : Std.Irrefl (sp1Adj m) :=
   ⟨by intro u; cases u <;> simp [sp1Adj]⟩
 
 def sp1Family (m : ℕ) : SimpleGraph (Sp1Vert m) where
   Adj := sp1Adj m
-  symm := ⟨sp1Family_symm m⟩
-  loopless := sp1Family_loopless m
+  symm := sp1Family_symm m
+  loopless := sp1Family_irrefl m
 
-instance instDecidableRelSp1Family (m : ℕ) : DecidableRel (sp1Family m).Adj := fun u v =>
-  Sum.casesOn u
-    (fun j => Sum.casesOn v (fun _ => isFalse id) (fun w => inferInstanceAs (Decidable (w.val = 0 ∨ w.val = j.val + 1))))
-    (fun w => Sum.casesOn v (fun j => inferInstanceAs (Decidable (w.val = 0 ∨ w.val = j.val + 1))) (fun z => inferInstanceAs (Decidable (w ≠ z))))
+instance (m : ℕ) : DecidableRel (sp1Family m).Adj := fun u v => by
+  cases u <;> cases v <;> dsimp only [sp1Family, sp1Adj] <;> infer_instance
 
 theorem path3Graph_witness :
     ¬path3Graph.IsHamiltonian ∧ IsTough path3Graph (1 / 2) ∧

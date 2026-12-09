@@ -1,5 +1,7 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
@@ -13,7 +15,7 @@ import Mathlib.Tactic
 # Prong 3.2: Exact `SEP` Optimum of Chvátal's Split Family `G_ℓ` & Extremal Witnesses
 
 This module formalizes **Theorem 3.2** and the Stage `S0`/`S1` extremal benchmark witnesses of
-Pod 25 (`chvatal-toughness`):
+the project's first research report:
 
 1. **Chvátal's Split Family `ChvatalSplit ℓ` ($G_\ell$, $\ell \ge 1$):**
    Explicit Mathlib `SimpleGraph` on `Fin ℓ ⊕ Fin (2*ℓ + 1) ⊕ Fin (2*ℓ + 1)` (`n = 5*ℓ + 2`):
@@ -63,20 +65,22 @@ def chvatalSplitAdj (ℓ : ℕ) : ChvatalSplitVert ℓ → ChvatalSplitVert ℓ 
   | .inr (.inr r₁), .inr (.inl r₂) => r₁ = r₂
   | .inr (.inr _), .inr (.inr _) => False
 
-theorem ChvatalSplit_symm (ℓ : ℕ) : Symmetric (chvatalSplitAdj ℓ) := by
-  intro x y h
-  rcases x with a₁ | (b₁ | i₁) <;> rcases y with a₂ | (b₂ | i₂)
-  · exact Ne.symm h
-  · trivial
-  · trivial
-  · trivial
-  · exact Ne.symm h
-  · exact h.symm
-  · trivial
-  · exact h.symm
-  · exact h
+/-- Symmetry of `chvatalSplitAdj ℓ` (the `symm` field of `ChvatalSplit`). -/
+theorem chvatalSplit_symm (ℓ : ℕ) : Std.Symm (chvatalSplitAdj ℓ) :=
+  ⟨fun x y h => by
+    rcases x with a₁ | (b₁ | i₁) <;> rcases y with a₂ | (b₂ | i₂)
+    · exact Ne.symm h
+    · trivial
+    · trivial
+    · trivial
+    · exact Ne.symm h
+    · exact h.symm
+    · trivial
+    · exact h.symm
+    · exact h⟩
 
-theorem ChvatalSplit_loopless (ℓ : ℕ) : Std.Irrefl (chvatalSplitAdj ℓ) :=
+/-- Irreflexivity of `chvatalSplitAdj ℓ` (the `loopless` field of `ChvatalSplit`). -/
+theorem chvatalSplit_irrefl (ℓ : ℕ) : Std.Irrefl (chvatalSplitAdj ℓ) :=
   ⟨fun x h => by
     rcases x with a | (b | i)
     · exact h rfl
@@ -86,17 +90,12 @@ theorem ChvatalSplit_loopless (ℓ : ℕ) : Std.Irrefl (chvatalSplitAdj ℓ) :=
 /-- Chvátal's split graph `G_ℓ` (`n = 5*ℓ + 2`) as a Mathlib `SimpleGraph`. -/
 def ChvatalSplit (ℓ : ℕ) : SimpleGraph (ChvatalSplitVert ℓ) where
   Adj := chvatalSplitAdj ℓ
-  symm := ⟨ChvatalSplit_symm ℓ⟩
-  loopless := ChvatalSplit_loopless ℓ
+  symm := chvatalSplit_symm ℓ
+  loopless := chvatalSplit_irrefl ℓ
 
-instance instDecidableRelChvatalSplit (ℓ : ℕ) : DecidableRel (ChvatalSplit ℓ).Adj := fun x y =>
-  Sum.casesOn x
-    (fun a₁ => Sum.casesOn y (fun a₂ => inferInstanceAs (Decidable (a₁ ≠ a₂))) (fun _ => isTrue trivial))
-    (fun r₁ => Sum.casesOn r₁
-      (fun b₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂ (fun b₂ => inferInstanceAs (Decidable (b₁ ≠ b₂))) (fun i₂ => inferInstanceAs (Decidable (b₁ = i₂)))))
-      (fun i₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂ (fun b₂ => inferInstanceAs (Decidable (i₁ = b₂))) (fun _ => isFalse id))))
+instance instDecidableRelChvatalSplit (ℓ : ℕ) : DecidableRel (ChvatalSplit ℓ).Adj := fun x y => by
+  rcases x with a₁ | (b₁ | i₁) <;> rcases y with a₂ | (b₂ | i₂) <;>
+    dsimp only [ChvatalSplit, chvatalSplitAdj] <;> infer_instance
 
 private theorem cycNext_ne_cycPrev {n : ℕ} (hn : 3 ≤ n) (t : Fin n) : cycNext t ≠ cycPrev t := by
   intro heq

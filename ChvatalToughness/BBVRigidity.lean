@@ -1,18 +1,19 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
 public import ChvatalToughness.Basic
 
 import Mathlib.Tactic
-import ChvatalToughness.LeafageHamiltonicity
 
 /-!
 # Prong 2: Chvátal–Erdős Envelope, 7-Vertex Gadget Barrier, & Unconditional BBV Rigidity
 
-Formalizes **Theorems 2.1, 2.3, and 2.4** of Pod 25
-(`docs/audacious/chvatal-toughness/theoretician/m1-report.md`):
+Formalizes **Theorems 2.1, 2.3, and 2.4** of the project's first
+research report:
 
 - **Theorem 2.1 (`chvatal_erdos_nonham_toughness_bound`, `chvatal_erdos_envelope_values_3_to_10`,
   `petersen_not_isHamiltonian`, `petersen_isTough_four_thirds`, `petersen_toughness_le_four_thirds`)**:
@@ -26,7 +27,7 @@ Formalizes **Theorems 2.1, 2.3, and 2.4** of Pod 25
   $3 \le |V(H)| \le 7$ vertices with no Hamilton $(u, v)$-path that there exists $S_0 \subseteq V(H)$
   with $\omega'(H - S_0) \ge 1$ and $|S_0| \le 2\omega'(H - S_0) - 1$ (and $|S_0| \le \omega'(H - S_0)$
   for $3 \le |V(H)| \le 5$). Certifies BBV's 7-vertex chordal gadget `bbvGadgetM` (violating
-  $|S_0| \ge 2\omega'$) and BBV's 8-vertex 4-sun gadget `bbvGadgetL` (satisfying
+  $|S_0| \ge 2\omega'$) and BBV's explicitly encoded 8-vertex cycle-based gadget `bbvGadgetL` (induced 4-cycle core `{2, 3, 4, 5}`, distinct from the clique-core chordal 4-sun, satisfying
   `BBVInteriorCutCond` with $\omega' \le 2$ and no Hamilton $(0, 1)$-path).
 - **Theorem 2.4 (`genBBV_not_isHamiltonian`, `genBBV_cut_C1_port`, `genBBV_cut_C2_connector`,
   `genBBV_cut_C3_shared_connector`, `genBBV_cut_C4_multicopy`,
@@ -2968,7 +2969,7 @@ theorem theorem2_3_7vertex_gadget_barrier {H : SimpleGraph V} {u v : V} (huv : u
     obtain ⟨w0, w1, w2, w3, w4, hnd5, h01, h12, h23, h34, h40⟩ := hex_c5
     exact gadget_barrier_n7_c5 G hnoG hBBV w0 w1 w2 w3 w4 hnd5 h01 h12 h23 h34 h40
 
-/-! ### BBV's Concrete 7-Vertex Chordal Gadget `M` and 8-Vertex 4-Sun Gadget `L` -/
+/-! ### BBV's Concrete 7-Vertex Chordal Gadget `M` and 8-Vertex Cycle-Based Gadget `L` -/
 
 /-- Edge list of BBV's 7-vertex chordal gadget `(M, u=0, v=1)` (`charter_check.py`). -/
 def bbvGadgetMEdges : List (ℕ × ℕ) :=
@@ -2982,12 +2983,12 @@ def bbvGadgetM : SimpleGraph (Fin 7) :=
 instance instDecidableRelBBVGadgetM : DecidableRel bbvGadgetM.Adj :=
   instDecidableRelGraphOfEdgeList 7 bbvGadgetMEdges
 
-/-- Edge list of BBV's 8-vertex 4-sun gadget `(L, u=0, v=1)` (`charter_check.py`). -/
+/-- Edge list of BBV's explicitly encoded 8-vertex cycle-based gadget `(L, u=0, v=1)` (with an induced 4-cycle core `{2, 3, 4, 5}`, distinct from the clique-core chordal 4-sun). -/
 def bbvGadgetLEdges : List (ℕ × ℕ) :=
   [(0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (2, 5), (2, 7),
    (3, 4), (3, 7), (4, 5), (4, 6), (5, 6)]
 
-/-- BBV's 8-vertex 4-sun gadget `L` on `Fin 8` with ports `0, 1`. -/
+/-- BBV's explicitly encoded 8-vertex cycle-based gadget `L` on `Fin 8` with ports `0, 1` (induced 4-cycle core `{2, 3, 4, 5}`, not the clique-core chordal 4-sun). -/
 def bbvGadgetL : SimpleGraph (Fin 8) :=
   graphOfEdgeList 8 bbvGadgetLEdges
 
@@ -3614,28 +3615,27 @@ theorem localToGen_injective {ℓ c m : ℕ} {wSize : Fin m → ℕ}
   · cases b <;> simp [localToGen] at h
   · simp [localToGen] at h; rw [h]
 
-def localGadgetAdj {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (G : SimpleGraph (GenBBVVert ℓ c m wSize))
-    (portU portV : Fin m → Fin c) (i : Fin m) :
-    LocalGadgetVert (wSize i) → LocalGadgetVert (wSize i) → Prop
-  | .inl _, .inl _ => False
-  | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)
-
+/-- Symmetry of the local gadget adjacency (the `symm` field of `localGadgetGraph`). -/
 theorem localGadgetGraph_symm {ℓ c m : ℕ} {wSize : Fin m → ℕ}
     (G : SimpleGraph (GenBBVVert ℓ c m wSize))
     (portU portV : Fin m → Fin c) (i : Fin m) :
-    Symmetric (localGadgetAdj G portU portV i) := by
-  intro x y h
-  cases x <;> cases y
-  · exact h
-  · exact h.symm
-  · exact h.symm
-  · exact h.symm
+    Std.Symm (fun x y : LocalGadgetVert (wSize i) => match x, y with
+      | .inl _, .inl _ => False
+      | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)) :=
+  ⟨fun x y h => by
+    cases x <;> cases y
+    · exact h
+    · exact h.symm
+    · exact h.symm
+    · exact h.symm⟩
 
-theorem localGadgetGraph_loopless {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+/-- Irreflexivity of the local gadget adjacency (the `loopless` field of `localGadgetGraph`). -/
+theorem localGadgetGraph_irrefl {ℓ c m : ℕ} {wSize : Fin m → ℕ}
     (G : SimpleGraph (GenBBVVert ℓ c m wSize))
     (portU portV : Fin m → Fin c) (i : Fin m) :
-    Std.Irrefl (localGadgetAdj G portU portV i) :=
+    Std.Irrefl (fun x y : LocalGadgetVert (wSize i) => match x, y with
+      | .inl _, .inl _ => False
+      | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)) :=
   ⟨fun x h => by
     cases x with
     | inl _ => exact h
@@ -3646,9 +3646,11 @@ def localGadgetGraph {ℓ c m : ℕ} {wSize : Fin m → ℕ}
     (G : SimpleGraph (GenBBVVert ℓ c m wSize))
     (portU portV : Fin m → Fin c) (i : Fin m) :
     SimpleGraph (LocalGadgetVert (wSize i)) where
-  Adj := localGadgetAdj G portU portV i
-  symm := ⟨localGadgetGraph_symm G portU portV i⟩
-  loopless := localGadgetGraph_loopless G portU portV i
+  Adj x y := match x, y with
+    | .inl _, .inl _ => False
+    | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)
+  symm := localGadgetGraph_symm G portU portV i
+  loopless := localGadgetGraph_irrefl G portU portV i
 
 /-- Axiomatization of a generalized BBV graph `G` on `GenBBVVert ℓ c m wSize` with completely
 unrestricted gadget orders `|V(H_i)| = wSize i + 2 ≥ 3` and arbitrary connector incidences. -/
@@ -4014,9 +4016,9 @@ theorem genBBV_not_isHamiltonian {ℓ c m : ℕ} {wSize : Fin m → ℕ}
       exact he (cycNext^[k] tStart)
     by_cases hk0 : k = 0
     · obtain ⟨w, hw⟩ := hgx_int ⟨k + 1, hk⟩ (by dsimp; omega) (by dsimp; omega)
-      cases hx : gx ⟨k, by omega⟩ <;> rw [hw] <;> simpa [localGadgetGraph, localGadgetAdj, hx, hw] using hadj
+      cases hx : gx ⟨k, by omega⟩ <;> rw [hw] <;> simpa [localGadgetGraph, hx, hw] using hadj
     · obtain ⟨w, hw⟩ := hgx_int ⟨k, by omega⟩ (by dsimp; omega) (by dsimp; omega)
-      cases hy : gx ⟨k + 1, hk⟩ <;> rw [hw] <;> simpa [localGadgetGraph, localGadgetAdj, hw, hy] using hadj
+      cases hy : gx ⟨k + 1, hk⟩ <;> rw [hw] <;> simpa [localGadgetGraph, hw, hy] using hadj
   have hbuild_walk : ∀ (d : ℕ) (hd : d ≤ L),
       ∃ p : (localGadgetGraph G portU portV i₀).Walk (gx ⟨L - d, by omega⟩) (gx ⟨L, le_rfl⟩),
         p.length = d ∧
@@ -4913,7 +4915,7 @@ end GeneralizedBBVRigidity
 section BBVLAttainment
 
 /-- Vertex type of BBV's general non-Hamiltonian graph $G(L, 0, 1, \ell, m)$:
-apex clique `Fin ℓ` plus `m` disjoint copies of the 8-vertex 4-sun gadget `L`. -/
+apex clique `Fin ℓ` plus `m` disjoint copies of the 8-vertex cycle-based BBV gadget `L`. -/
 abbrev BBVLVert (ℓ m : ℕ) : Type := Fin ℓ ⊕ (Fin m × Fin 8)
 
 theorem card_bbvLVert (ℓ m : ℕ) : Fintype.card (BBVLVert ℓ m) = ℓ + 8 * m := by
@@ -4930,30 +4932,32 @@ def bbvLAdj (ℓ m : ℕ) : BBVLVert ℓ m → BBVLVert ℓ m → Prop
       else
         (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
 
-theorem bbvLGraph_symm (ℓ m : ℕ) : Symmetric (bbvLAdj ℓ m) := by
-  intro x y h
-  cases x with
-  | inl k₁ =>
-    cases y with
-    | inl k₂ => exact Ne.symm h
-    | inr _ => trivial
-  | inr p₁ =>
-    cases y with
-    | inl _ => trivial
-    | inr p₂ =>
-      rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩
-      dsimp only [bbvLAdj] at h ⊢
-      by_cases hij : i = j
-      · subst hij; simp only [↓reduceIte] at h ⊢
-        rcases h with h1 | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · exact Or.inl h1.symm
-        · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
-        · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
-      · have hji : j ≠ i := Ne.symm hij
-        simp only [hij, hji, ↓reduceIte] at h ⊢
-        exact ⟨h.2, h.1⟩
+/-- Symmetry of `bbvLAdj ℓ m` (the `symm` field of `bbvLGraph`). -/
+theorem bbvLGraph_symm (ℓ m : ℕ) : Std.Symm (bbvLAdj ℓ m) :=
+  ⟨fun x y h => by
+    cases x with
+    | inl k₁ =>
+      cases y with
+      | inl k₂ => exact Ne.symm h
+      | inr _ => trivial
+    | inr p₁ =>
+      cases y with
+      | inl _ => trivial
+      | inr p₂ =>
+        rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩
+        dsimp only [bbvLAdj] at h ⊢
+        by_cases hij : i = j
+        · subst hij; simp only [↓reduceIte] at h ⊢
+          rcases h with h1 | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+          · exact Or.inl h1.symm
+          · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+          · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
+        · have hji : j ≠ i := Ne.symm hij
+          simp only [hij, hji, ↓reduceIte] at h ⊢
+          exact ⟨h.2, h.1⟩⟩
 
-theorem bbvLGraph_loopless (ℓ m : ℕ) : Std.Irrefl (bbvLAdj ℓ m) :=
+/-- Irreflexivity of `bbvLAdj ℓ m` (the `loopless` field of `bbvLGraph`). -/
+theorem bbvLGraph_irrefl (ℓ m : ℕ) : Std.Irrefl (bbvLAdj ℓ m) :=
   ⟨fun x h => by
     cases x with
     | inl k => exact h rfl
@@ -4968,16 +4972,21 @@ theorem bbvLGraph_loopless (ℓ m : ℕ) : Std.Irrefl (bbvLAdj ℓ m) :=
 /-- BBV's general non-Hamiltonian graph $G(L, 0, 1, \ell, m)$ as a Mathlib `SimpleGraph`. -/
 def bbvLGraph (ℓ m : ℕ) : SimpleGraph (BBVLVert ℓ m) where
   Adj := bbvLAdj ℓ m
-  symm := ⟨bbvLGraph_symm ℓ m⟩
-  loopless := bbvLGraph_loopless ℓ m
+  symm := bbvLGraph_symm ℓ m
+  loopless := bbvLGraph_irrefl ℓ m
 
-instance instDecidableRelBBVLGraph (ℓ m : ℕ) : DecidableRel (bbvLGraph ℓ m).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun p₁ => Sum.casesOn y (fun _ => isTrue trivial)
-      (fun p₂ => Prod.casesOn p₁ fun i u => Prod.casesOn p₂ fun j v =>
-        inferInstanceAs (Decidable (if i = j then bbvGadgetL.Adj u v ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)
-          else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)))))
+instance instDecidableRelBBVLGraph (ℓ m : ℕ) : DecidableRel (bbvLGraph ℓ m).Adj := fun x y => by
+  cases x with
+  | inl k₁ =>
+    cases y with
+    | inl k₂ => exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+    | inr _ => exact isTrue trivial
+  | inr p₁ =>
+    cases y with
+    | inl _ => exact isTrue trivial
+    | inr p₂ =>
+      dsimp only [bbvLGraph, bbvLAdj]
+      infer_instance
 
 /-- Every `bbvLGraph ℓ m` (`ℓ ≥ 1, m ≥ 2*ℓ + 1`) is isomorphic to a generalized BBV graph
 and is therefore unconditionally non-Hamiltonian. -/
@@ -5399,5 +5408,33 @@ theorem bbvLGraph_attainment_25_42_59 :
   exact h
 
 end BBVLAttainment
+
+/-! ## Adjacency of the host tree of `H(ℓ, a, b)` (`prop:hybrid`)
+
+Placed at the end of this module so that its compiled auxiliary terms carry the same
+names as in `Challenge.lean`, which the Comparator checks constant by constant. -/
+
+section HybridHostAdjacency
+
+/-- Host tree vertex type for the `(2a + b)`-leaf tree representation of `H(ℓ, a, b)`:
+- `inl ()`: center bag `K ∪ all ports`
+- `inr (inl (i, 0))`: `K ∪ {0, 1, 2, 4}` (attached to center)
+- `inr (inl (i, 1))`: `K ∪ {1, 2, 5}` (leaf, attached to `(i, 0)`)
+- `inr (inl (i, 2))`: `K ∪ {1, 4, 6}` (attached to `(i, 0)`)
+- `inr (inl (i, 3))`: `K ∪ {3, 4, 6}` (leaf, attached to `(i, 2)`)
+- `inr (inr j)`: `K ∪ {p_j, i_j}` (leaf, attached to center). -/
+abbrev HybridTreeVert (a b : ℕ) := Unit ⊕ (Fin a × Fin 4) ⊕ Fin b
+
+def hybridTreeAdj {a b : ℕ} : HybridTreeVert a b → HybridTreeVert a b → Prop
+  | .inl _, .inr (.inl (_, t)) => t = 0
+  | .inr (.inl (_, t)), .inl _ => t = 0
+  | .inl _, .inr (.inr _) => True
+  | .inr (.inr _), .inl _ => True
+  | .inr (.inl (i₁, t₁)), .inr (.inl (i₂, t₂)) =>
+      i₁ = i₂ ∧ ((t₁ = 0 ∧ t₂ = 1) ∨ (t₁ = 1 ∧ t₂ = 0) ∨
+        (t₁ = 0 ∧ t₂ = 2) ∨ (t₁ = 2 ∧ t₂ = 0) ∨ (t₁ = 2 ∧ t₂ = 3) ∨ (t₁ = 3 ∧ t₂ = 2))
+  | _, _ => False
+
+end HybridHostAdjacency
 
 end ChvatalToughness

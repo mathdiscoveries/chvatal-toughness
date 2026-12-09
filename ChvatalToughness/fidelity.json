@@ -1,0 +1,634 @@
+{
+  "schema_version": 2,
+  "target": "ChvatalToughness",
+  "spec_module": "Challenge",
+  "sources_sha256": "f3049c07c1fa43bb183465ce8247d2678969d04701a9e337f97ec61fb336ce21",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [
+    {
+      "name": "ChvatalToughness.HuangTheorem1_1",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "Huang (2026), arXiv:2608.10193v2, Theorem 1.1, the sufficient direction of the tree-structured hypergraph SDR criterion."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "Let `T` be a tree on at least two vertices with `L` leaves and `b` branch vertices, `E_gray` a valid gray matching, `B` a nonempty set of edges of `T`, and `F_gray ⊆ E_gray` a set of gray edges each sharing a vertex with an edge of `B`. With `r`, `s` the numbers of active and inactive components of `T - B`, `λ` the leaf incidence of `B`, and `Q = 2|B| + |F_gray|`: `r + s = |B| + 1`, `r ≥ 2`, `s ≤ r - 2`, `s ≤ b ≤ L - 2`, and `Q ≤ 4r + s - 4 - λ`, `Q ≤ 5r - 6`, `Q ≤ 4r + b - 4`, `Q ≤ 4r + L - 6`.",
+      "lean_theorem": "ChvatalToughness.paper_discharge",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_discharge_nonvacuous",
+      "justification": "Activity uses degree in the original tree. Each bound with a negative term is written additively. No disjointness of B and the matching is required. On the four-vertex path the matching and F contain the middle edge and B contains the first edge, so the touch hypothesis holds.",
+      "lean_statement_sha256": "32d75beb7e91e86e3e63139c61cfc788f925aae66d36e915a62001b5164b3fc9",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "Assume `HuangTheorem1_1`. Let `G` be a graph on at least three vertices with a tree representation whose host tree `T₀` has `L` leaves and `b` branch vertices.\n1. If `G` is `4`-tough and `L ≤ 6` or `b ≤ 4`, then `G` is Hamiltonian.\n2. If `L ≥ 7` and `G` is `t`-tough for some `t > 5 - 7/L`, then `G` is Hamiltonian.\n3. If `G` is `4`-tough and `L ≤ 4` or `b ≤ 2`, then `G` is Hamilton-connected.\n4. If `L ≥ 5` and `G` is `t`-tough for some `t > 5 - 5/L`, then `G` is Hamilton-connected.\n\n(A graph with a tree representation is chordal; the hypothesis \"chordal\" of the paper is carried by `rep`.)",
+      "lean_theorem": "ChvatalToughness.paper_leafage",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_leafage_nonvacuous",
+      "justification": "All four implications use the supplied host. Both alternatives in each small-host clause require toughness. The two strict rational bounds have positive denominators. A triangle has a representation on one node. The triangle on a one-node host meets the order and representation hypotheses after setting aside the cited criterion.",
+      "lean_statement_sha256": "4ca28ac85a22adf2c786a376c7e05da81897c1082ab7c59c4c953d445bec645e",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "Assume `HuangTheorem1_1`. Let `G` be a graph with at least one vertex and a tree representation whose host tree has `L` leaves. If `G` is `4`-tough and `L ≤ 11`, then `G` has a Hamilton path. If `L ≥ 12` and `G` is `t`-tough for some `t > 5 - 7/(L - 5)`, then `G` has a Hamilton path.",
+      "lean_theorem": "ChvatalToughness.paper_trace",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_trace_nonvacuous",
+      "justification": "The conclusion permits coincident endpoints for the singleton graph. Subtraction and division are rational and L ≥ 12 makes L − 5 positive. The same triangle and one-node host meet the nonempty graph and representation hypotheses after setting aside the citation.",
+      "lean_statement_sha256": "b24b78087612e171b6c34270db1b1a035fbbba7130f794f57a034a17fd909192",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "Every two-port graph `G` (`IsGenBBVGraph`) is non-Hamiltonian; if `G` is `3/2`-tough then `|V(G)| ≥ 25`; if `2`-tough then `|V(G)| ≥ 42`; if `t`-tough for some rational `t > 2` then `|V(G)| ≥ 59`. The graphs `G(L; 1, 3)`, `G(L; 2, 5)`, `G(L; 3, 7)` are non-Hamiltonian, have orders `25`, `42`, `59`, and are `3/2`-tough, `2`-tough and `31/15`-tough respectively (with `31/15 > 2`).",
+      "lean_theorem": "ChvatalToughness.paper_bbv_orders",
+      "fidelity": "exact",
+      "justification": "The tagged partition permits all interior sizes ≥ 1 and repeated ports across gadgets. Only cross-interior edges and wrong connector neighbors are forbidden. The local graph removes the port edge. No clique or universal-apex condition appears. Non-Hamiltonicity precedes the toughness implications. All three witnessing orders, toughness levels and cycle exclusions occur. A six-vertex edgeless example with three one-vertex interiors witnesses the inner class predicate. The three named graphs separately realize the thresholds.",
+      "lean_statement_sha256": "01be5594db8f11149f860a47071b1ff82293679137cb0c3bce1812a31d59823e",
+      "is_main": true,
+      "counts_as_lean": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "Let `ℓ ≥ 1` and `m ≥ 0`. `G(M; ℓ, m)` has `ℓ + 7m` vertices and a perfect elimination ordering, and every feasible point of its (unbounded) subtour program has total weight at least `29m/4`. If `m ≥ 2ℓ + 1`, then `G(M; ℓ, m)` is non-Hamiltonian, and it is fractionally Hamiltonian iff `m ≤ 4ℓ`.",
+      "lean_theorem": "ChvatalToughness.paper_chordalBBV",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_chordalBBV_nonvacuous",
+      "justification": "The first three properties also cover m = 0. Only the final conjunction is guarded. Weights, the divisor 4 and the lower bound are rational. The parameters ℓ = 1, m = 3 also activate the guarded clause.",
+      "lean_statement_sha256": "5c7f2c41c9ce90c17e29c7932d3d6fa97c3d1c6d862099e01e62c8edada0a70e",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "For every rational `ε > 0` there are `ℓ ≥ 2` and `m = 4ℓ + 1` such that `G(M; ℓ, m)` has a perfect elimination ordering, is `(13/8 - ε)`-tough, and is not fractionally Hamiltonian.",
+      "lean_theorem": "ChvatalToughness.paper_chordal_not_fractional",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_chordal_not_fractional_nonvacuous",
+      "justification": "The family parameters are existential after ε. A negative requested toughness for large ε is harmless. The positivity domain also includes arbitrarily small ε. The choice ε = 1 witnesses the strict positivity hypothesis.",
+      "lean_statement_sha256": "45dac79b7c64098b0c556618933fa1d1bea4909cdf3d70abe534152459694c87",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "For every `ℓ ≥ 1`, `Sp_ℓ` has `n = 5ℓ + 2` vertices, is non-Hamiltonian, and has toughness exactly `3ℓ/(2ℓ + 1)`. Some feasible point of its bounded subtour program (`0 ≤ x ≤ 1`) has total weight `n + 1/2`, every feasible point of its unbounded subtour program has total weight at least `n + 1/2`, and `Sp_ℓ` is not fractionally Hamiltonian.",
+      "lean_theorem": "ChvatalToughness.paper_split",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_split_nonvacuous",
+      "justification": "Attainment and the universal upper bound both occur for toughness. LP domains and directions differ as required. The denominator 2ℓ + 1 is positive. The first allowed index is ℓ = 1.",
+      "lean_statement_sha256": "7e96df95668907a2df6304e11f66f4f8e23ee6fb81191904e630bc2615459ef4",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "Paper statement: for `3 ≤ n ≤ 11`, the largest toughness `τ_NH(n)` of a non-Hamiltonian graph of order `n` is `1/2, 1/2, 2/3, 2/3, 1, 1, 1, 4/3, 1`, and the Petersen graph is the only non-Hamiltonian graph of order between `3` and `11` with toughness greater than `1`. The Lean theorem proves exactly the following parts:\n1. Every non-Hamiltonian `t`-tough graph of order `3, 4, 5, 6, 7, 8, 9` has `t ≤ 1/2, 1/2, 2/3, 2/3, 1, 1, 1` respectively.\n2. `P_3` and `P_4` are non-Hamiltonian with toughness exactly `1/2`; `K_{2,3}` and `W_6` (as defined) are non-Hamiltonian with toughness exactly `2/3`; for every `m`, `sp1Family m` has `7 + m` vertices, is non-Hamiltonian and has toughness exactly `1`; the Petersen graph is non-Hamiltonian with toughness exactly `4/3`.\n3. Every non-Hamiltonian `t`-tough graph of order `10` or `11` with `t > 1` is `3`-connected, has minimum degree at least `3`, has an independent set of size at least `4`, has every independent set of size less than half its order, and has `t ≤ 3/2`.\n\nNot in Lean: the upper bounds `τ_NH(10) ≤ 4/3`, `τ_NH(11) ≤ 1` and the uniqueness of the Petersen graph (external exhaustive computation).",
+      "lean_theorem": "ChvatalToughness.paper_small_order_census_maxlean",
+      "fidelity": "exact",
+      "justification": "The last two universal census upper bounds and Petersen uniqueness are expressly outside this theorem. A size-at-least-four independent set contains a four-set. The exact Petersen witness and order-11 example give lower bounds only. The named ground examples realize every order column. Petersen satisfies the last clause’s antecedent at t = 4/3.",
+      "lean_statement_sha256": "79f1c90737593a7cc826dd85184ae8cfb2a543317a0970dfdb3b3b44fc6dc6d4",
+      "is_main": true,
+      "counts_as_lean": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "For every `L ≥ 3`, the tree `sharpTree L` has `L` leaves and `L - 2` branch vertices and carries a valid gray matching `E_gray`, a nonempty edge set `B` disjoint from `E_gray`, and `F_gray ⊆ E_gray` with every edge of `F_gray` sharing a vertex with an edge of `B`, such that `r = L`, `s = L - 2`, `λ = 0`, and `Q = 5r - 6 = 4r + s - 4 = 4r + b - 4 = 4r + L - 6`.",
+      "lean_theorem": "ChvatalToughness.paper_sharp_discharging",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_sharp_discharging_nonvacuous",
+      "justification": "Treehood, edge containment, disjointness and all four equalities are conjuncts. Since r = L ≥ 3, every displayed subtraction agrees with ordinary subtraction. The smallest permitted L is 3.",
+      "lean_statement_sha256": "22c4f18d94563d2be975fd9d5f4870016cac5bde154b35574436d88643338e1d",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "If `G` has a tree representation whose host tree has `L` leaves and `b` branch vertices, then it has one on `Fin n` whose host tree has at most `L` leaves and at most `b` branch vertices and in which no bag is contained in the bag of an adjacent node; if `n ≥ 2`, every leaf `z` of the new host tree satisfies `sub x = {z}` for some vertex `x` of `G`.",
+      "lean_theorem": "ChvatalToughness.exists_reduced_treeRep",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.exists_reduced_treeRep_nonvacuous",
+      "justification": "Both counts compare to the original host. Ordered quantification over adjacent nodes enforces both directions of non-inclusion. The singleton-leaf conclusion has its own guard. The triangle on a one-node host supplies a representation.",
+      "lean_statement_sha256": "d841fd3d44950c312ca7fdf2190f369744a2f7dd9a1f71f9cd16699ea8fcc709",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "Let `G` be a finite chordal, non-complete graph with a base tree (`cbt : ChordalBaseTree G`, bundling `bt : BaseTree G` with `HasPerfectEliminationOrdering G` and `∃ x y, x ≠ y ∧ ¬G.Adj x y`) and hypergraph system `(A_e)`.\n1. If `F₀ ⊆ E(T)`, `q ≥ 1` on `F₀`, and `𝒜(F₀)` has no matching of size `q(F₀)`, then some `C ⊆ U` with `|C| ≤ q(F₀) - 1` meets every hyperedge of `𝒜(F₀)`.\n2. Let `C ⊆ U`, let `B` be the set of black edges `e` for which `C` meets every hyperedge of `A_e`, and let `D` be a set of gray edges with the same property sharing no vertex with an edge of `B`. With `S = C ∪ {i_e : e ∈ D}` and `r` the number of active components of `T - B`: `|S| = |C| + |D|` and `c(G - S) ≥ r + |D|`.",
+      "lean_theorem": "ChvatalToughness.paper_lem_hall_chordal",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_lem_hall_chordal_nonvacuous",
+      "justification": "The bundle supplies the perfect elimination ordering and distinct nonadjacent vertices. Black-edge membership is biconditional and D is only a subset. An empty demand set always has the required empty matching. The bridge applies the abstract result to the projected base tree. The edgeless graph on three vertices has the four-node path base tree, an injective elimination order and a missing edge between distinct vertices.",
+      "lean_statement_sha256": "e0c8bbb5c1abca4eb3dd8f9c87b922c0d39f591497eb137c106834002c442c79",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "Let `bt` be a base tree of `G`, let `q(e) = 1` on gray edges and `q(e) = 2` otherwise. If `(A_e)` has a `q`-SDR and `G` has at least three vertices, then `G` is Hamiltonian.",
+      "lean_theorem": "ChvatalToughness.sdr_gives_isHamiltonian",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sdr_gives_isHamiltonian_nonvacuous",
+      "justification": "The selection has exact multiplicities and disjointness within and between edges. The diamond supplies two distinct singleton representatives for its black host edge. The diamond on four vertices has two disjoint representative singletons on its one black host edge.",
+      "lean_statement_sha256": "4e4b98a7bd92134bed6a898bbc564fe20f8032dcc07508c296f0bd1e6989ee10",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For `ℓ ≥ 1` and `a + b = 2ℓ + 1`, `H(ℓ, a, b)` has `ℓ + 7a + 2b` vertices, has a perfect elimination ordering, is non-Hamiltonian, has a tree representation on `HybridHostTree a b` with `2a + b` leaves, and every tree representation of it has at least `2a + b` leaves (leafage exactly `2a + b`).",
+      "lean_theorem": "ChvatalToughness.paper_hybrid",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_hybrid_nonvacuous",
+      "justification": "Zero a or b is permitted. Host types quantified in the lowest universe suffice since every finite host relabels onto a finite ordinal. The triple (1,3,0) satisfies both parameter constraints.",
+      "lean_statement_sha256": "7f8c2bbf7a76990eb8575c5575b8c9363d61b5a7e9b9a8ab5e4ad95673ce24f4",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For `3 ≤ L ≤ 14`, the row `((ℓ, a, b), (order, τ))` of Table 1 satisfies `ℓ ≥ 1`, `a + b = 2ℓ + 1`, `2a + b = L`, `|V(H(ℓ, a, b))| = order`, `H(ℓ, a, b)` is chordal and non-Hamiltonian with toughness exactly `τ`; and every `H(ℓ', a', b')` with `ℓ' ≥ 1`, `a' + b' = 2ℓ' + 1`, `2a' + b' = L` has toughness at most `τ`, and is not `τ`-tough unless `(ℓ', a', b') = (ℓ, a, b)`. In particular `H(2, 4, 1)` has order `32`, a perfect elimination ordering, is non-Hamiltonian, has leafage exactly `9`, and has toughness exactly `3/2`.",
+      "lean_theorem": "ChvatalToughness.paper_hybridtau_all",
+      "fidelity": "exact",
+      "justification": "The two inequalities on L exclude the default table row. The strict exclusion uses inequality of triples. The special case includes chordality, non-Hamiltonicity and both halves of exact leafage and toughness. The quantified interval contains twelve rows and the special instance is a closed conjunction.",
+      "lean_statement_sha256": "2cf970e3c2a65dab6ce76be546b794b13deb7a3438dc5a8b6020f97c761f009b",
+      "is_main": true,
+      "counts_as_lean": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "Let `H` be a graph on at least `3` vertices and `u ≠ v` vertices with no Hamilton path from `u` to `v`. If `|V(H)| ≤ 5`, some `S` has `ω'(S) ≥ 1` and `|S| ≤ ω'(S)`. If `|V(H)| ≤ 7`, some `S` has `ω'(S) ≥ 1` and `|S| ≤ 2ω'(S) - 1` (stated as `|S| + 1 ≤ 2ω'(S)`).",
+      "lean_theorem": "ChvatalToughness.paper_gadget",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_gadget_nonvacuous",
+      "justification": "Separate existentials can choose different cuts. Counting in the complement also handles deletion of one or both ports. The strict bound uses |S| + 1 ≤ 2ω′. The edgeless graph on three vertices has no spanning path between ports 0 and 1, and meets both order cutoffs.",
+      "lean_statement_sha256": "383c2bcaec1476df6346eb137f60abc0304c1fba5ec767d9c840cf8a8856b22f",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "`L` has no Hamilton path from `0` to `1`, and `|S| ≥ 2ω'(S)` for every `S ⊆ V(L)` with `ω'(S) ≥ 1`.",
+      "lean_theorem": "ChvatalToughness.paper_gadgetL",
+      "fidelity": "exact",
+      "justification": "The predicate quantifies over every vertex deletion set. The ports are distinct elements of the eight-vertex type. Ground statement about the explicit eight-vertex graph. Deleting both ports and all but one interior vertex triggers the cut condition.",
+      "lean_statement_sha256": "e2d465d15038057f434c1c63522bdf214771176465d31d106dcbf5812dcba1d6",
+      "is_main": true,
+      "counts_as_lean": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "For `ℓ ≥ 1` and `m ≥ 2ℓ + 1`, `G(L; ℓ, m)` has `ℓ + 8m` vertices, is non-Hamiltonian, and is fractionally Hamiltonian.",
+      "lean_theorem": "ChvatalToughness.paper_bbvL_sep",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_bbvL_sep_nonvacuous",
+      "justification": "The solution is existential over rational edge weights, with edge bounds, degree two and all proper nonempty cut constraints. The pair (1,3) attains the lower size threshold.",
+      "lean_statement_sha256": "b4c2aa3cf8d8a14284430f4a98f9dd2dddd38162837f4477657acba952898b88",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "The Petersen graph is non-Hamiltonian, has toughness exactly `4/3`, and is fractionally Hamiltonian.",
+      "lean_theorem": "ChvatalToughness.paper_petersen",
+      "fidelity": "exact",
+      "justification": "The edge list encodes the outer pentagon, inner star and spokes. Exactness includes both the lower bound and the upper bound on every feasible toughness. Ground statement on the ten explicit vertices and fifteen edges.",
+      "lean_statement_sha256": "7613559c56d88183cdd9fc1d68c6379afc8ed9f2e6baf1d32920f1b385b0c029",
+      "is_main": true,
+      "counts_as_lean": true,
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "Let `G` be any finite graph with an abstract base tree `bt : BaseTree G` (without assuming `G` is chordal) and hypergraph system `(A_e)`. Then both conclusions (1) and (2) of C11 hold verbatim for `bt`. This is a strictly stronger Lean theorem over a wider graph class than chordal graphs, from which the exact paper statement C11 (`paper_lem_hall_chordal`) follows immediately.",
+      "lean_theorem": "ChvatalToughness.paper_lem_hall",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.paper_lem_hall_nonvacuous",
+      "justification": "No perfect elimination ordering is assumed. A two-node host with three graph vertices attached to each node, owners 0 and 3 at opposite nodes, clique edges within sides and optional crossing edges 1–4 and 2–5 admits the abstract structure and has an induced four-cycle. Thus the domain genuinely widens. The edgeless three-vertex graph with a four-node path host supplies the abstract base tree.",
+      "lean_statement_sha256": "21ff8229c92e21cbb61ea3b9970bb0a2fec3e99703c79f0cad352794afbd52f0",
+      "is_main": true,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H01",
+      "informal_statement": "For every list `edges` of pairs of natural numbers and all natural numbers `u`, `v`, `edgeListAdjBool edges u v = edgeListAdjBool edges v u`, where `edgeListAdjBool edges u v` is true exactly when `u ≠ v` and `(u, v)` or `(v, u)` occurs in `edges`.",
+      "lean_theorem": "ChvatalToughness.edgeListAdjBool_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.edgeListAdjBool_symm_nonvacuous",
+      "justification": "The test excludes equality and accepts either orientation. The list [(0,1)] and inputs 0,1 realize the domain.",
+      "lean_statement_sha256": "cfe679efa464a310a763ff29903e656c5a182e6961476c1ef925ace95607a05f",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H02",
+      "informal_statement": "For every list `edges` of pairs of natural numbers and every natural number `u`, `edgeListAdjBool edges u u = false`.",
+      "lean_theorem": "ChvatalToughness.edgeListAdjBool_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.edgeListAdjBool_irrefl_nonvacuous",
+      "justification": "The inequality test rejects listed diagonal pairs. The list [(0,1)] and input 0 realize the domain.",
+      "lean_statement_sha256": "8b81ea929da86faf86e0414d91a096266dad7aec555374a6ae991ea2b4bf6994",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H03",
+      "informal_statement": "For every natural number `n`, every list `edges` of pairs of natural numbers and all `u, v : Fin n`, if `edgeListAdjBool edges u v = true` then `edgeListAdjBool edges v u = true`.",
+      "lean_theorem": "ChvatalToughness.graphOfEdgeList_adj_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.graphOfEdgeList_adj_symm_nonvacuous",
+      "justification": "Indices are coerced to their natural values. The premise is realized by the pair 0,1 on two vertices. The listed edge (0,1) gives a true test at n = 2.",
+      "lean_statement_sha256": "49342d5043f00995950276ade85fbef70fe44e5819665b0ca6bf3102298779aa",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H04",
+      "informal_statement": "For every natural number `n`, every list `edges` of pairs of natural numbers and every `u : Fin n`, `edgeListAdjBool edges u u` is not `true`.",
+      "lean_theorem": "ChvatalToughness.graphOfEdgeList_adj_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.graphOfEdgeList_adj_irrefl_nonvacuous",
+      "justification": "The empty index type at n = 0 is harmless and the assertion also applies to positive n. An index exists at n = 1 with the empty edge list.",
+      "lean_statement_sha256": "99e9817c98b48ec8c1e3d209700e667f5a30d71cf30fa7664ed43f6e1830fa1e",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H05",
+      "informal_statement": "For every finite set `U` of vertices and all vertices `u`, `v`, the Boolean \"exactly one of `u`, `v` lies in `U`\" is symmetric in `u` and `v`: `(decide (u ∈ U) != decide (v ∈ U)) = (decide (v ∈ U) != decide (u ∈ U))`.",
+      "lean_theorem": "ChvatalToughness.crosses_comm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.crosses_comm_nonvacuous",
+      "justification": "Decidable equality suffices. The universe of vertices need not itself be finite. Take {0} on two vertices and endpoints 0 and 1.",
+      "lean_statement_sha256": "e163cccbdf806dc2b0edc05c31532a5215680db6f9c467bea5a133c8b04f9ffe",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H06",
+      "informal_statement": "For every graph `G` on `GenBBVVert ℓ c m wSize`, all port maps `portU`, `portV : Fin m → Fin c` and every gadget index `i : Fin m`, the relation on `Bool ⊕ Fin (wSize i)` that makes the two port vertices non-adjacent and otherwise pulls back `G.Adj` along `localToGen portU portV i` is symmetric.",
+      "lean_theorem": "ChvatalToughness.localGadgetGraph_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.localGadgetGraph_symm_nonvacuous",
+      "justification": "The Boolean tags distinguish the local ports and the helper even permits coincident images. A three-gadget edgeless graph supplies index zero and the constant ports 0 and 1.",
+      "lean_statement_sha256": "2b16c67223eb22687d76255d4084b2ebac616366d8c079d2cc9f85e802f1bf34",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H07",
+      "informal_statement": "For every graph `G` on `GenBBVVert ℓ c m wSize`, all port maps `portU`, `portV : Fin m → Fin c` and every gadget index `i : Fin m`, the relation on `Bool ⊕ Fin (wSize i)` that makes the two port vertices non-adjacent and otherwise pulls back `G.Adj` along `localToGen portU portV i` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.localGadgetGraph_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.localGadgetGraph_irrefl_nonvacuous",
+      "justification": "Port loops are excluded explicitly and an interior self-pair maps to a graph self-pair. The same edgeless construction has a nonempty local vertex type.",
+      "lean_statement_sha256": "03c9ea916c20f3bd5b1bf050fa69d3d0cfdf71540ab2db919114e996d5d8a87c",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H08",
+      "informal_statement": "For all natural numbers `ℓ` and `m`, the adjacency relation `bbvLAdj ℓ m` of `G(L; ℓ, m)` is symmetric.",
+      "lean_theorem": "ChvatalToughness.bbvLGraph_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.bbvLGraph_symm_nonvacuous",
+      "justification": "Endpoints may be interchanged both inside gadgets and across connector or apex edges. The witness uses ℓ = 1 and m = 3.",
+      "lean_statement_sha256": "dea46463f35c161172f99c6357477a3fd75590cf52a951f23cd3cc5f0ca439d2",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H09",
+      "informal_statement": "For all natural numbers `ℓ` and `m`, the adjacency relation `bbvLAdj ℓ m` of `G(L; ℓ, m)` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.bbvLGraph_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.bbvLGraph_irrefl_nonvacuous",
+      "justification": "Distinctness or local gadget looplessness excludes loops on each vertex class. The witness uses ℓ = 1 and m = 3.",
+      "lean_statement_sha256": "630fa71c4603d80b31b7f74bb3391248bb7a8de0fdb44816255d855c4aaad929",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H10",
+      "informal_statement": "For all natural numbers `ℓ` and `m`, the adjacency relation `chordalBBVAdj ℓ m` of `G(M; ℓ, m)` is symmetric.",
+      "lean_theorem": "ChvatalToughness.chordalBBV_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.chordalBBV_symm_nonvacuous",
+      "justification": "The symmetry field uses precisely the relation defining the graph. The witness uses ℓ = 1 and m = 3.",
+      "lean_statement_sha256": "980109b0b943be0a3021c64c08591b5b685cde5ed2c3020ca9d418e2a698b35a",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H11",
+      "informal_statement": "For all natural numbers `ℓ` and `m`, the adjacency relation `chordalBBVAdj ℓ m` of `G(M; ℓ, m)` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.chordalBBV_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.chordalBBV_irrefl_nonvacuous",
+      "justification": "The looplessness field is unconditional on the size of either class. The witness uses ℓ = 1 and m = 3.",
+      "lean_statement_sha256": "e4c9a66ccdc140f3ab09f7abf50f4e69f0ea7c3640c2ce20c173a5e9d8dff62d",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H12",
+      "informal_statement": "For every natural number `ℓ`, the adjacency relation `chvatalSplitAdj ℓ` of Chvátal's split graph `Sp_ℓ` is symmetric.",
+      "lean_theorem": "ChvatalToughness.chvatalSplit_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.chvatalSplit_symm_nonvacuous",
+      "justification": "It exchanges both endpoints of the defining relation, including the matched pairs. The split graph at ℓ = 1 realizes the parameter.",
+      "lean_statement_sha256": "30045180c0e244d9be8dab889270e68005e3f969c9b9f816d7ad64024839ab61",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H13",
+      "informal_statement": "For every natural number `ℓ`, the adjacency relation `chvatalSplitAdj ℓ` of Chvátal's split graph `Sp_ℓ` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.chvatalSplit_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.chvatalSplit_irrefl_nonvacuous",
+      "justification": "Diagonal clique edges are excluded and no matching edge is a self-pair. The split graph at ℓ = 1 realizes the parameter.",
+      "lean_statement_sha256": "adc0ab0baf6d6fcd57b8a98cc4523b78725fef539520abe69f4544ed278bb302",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H14",
+      "informal_statement": "For every base tree `bt` of a graph `G` and every gray edge `e ∈ bt.E_gray`, there is exactly one vertex `i` of `G` with `i ∈ bt.I` and `bt.Q i` equal to the set of endpoints of `e` (for every tree vertex `w`, `w ∈ bt.Q i ↔ w ∈ e`).",
+      "lean_theorem": "ChvatalToughness.BaseTree.existsUnique_grayOwner",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.existsUnique_grayOwner_nonvacuous",
+      "justification": "Membership gives existence and distinct owners have disjoint subtrees. The middle edge of the path host for the edgeless graph is gray and is owned by vertex 1.",
+      "lean_statement_sha256": "7b25a3e82dfbe4c0f2227a51026afe07bf89fb06586a55c18d9e2b32274f2d2a",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H15",
+      "informal_statement": "For every base tree `bt` of a graph `G` with decidable adjacency, every finite set `Z` of vertices of `G`, every unordered pair `e` of tree vertices and every hyperedge `h ∈ bt.hyperEdges Z e` on `bt.U \\ Z`: either `h = {x}` with both endpoints of `e` in `bt.Q x`, or `h = {x, y}` with `x ≠ y` and `e = s(t, u)` for some `t ∈ bt.Q x` and `u ∈ bt.Q y`.",
+      "lean_theorem": "ChvatalToughness.BaseTree.hyperEdges_valid",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hyperEdges_valid_nonvacuous",
+      "justification": "No premise requires the host pair itself to be an edge. This direction only classifies hyperedges already present. In the diamond, the singleton of vertex 2 is present at the host edge with Z empty.",
+      "lean_statement_sha256": "042afc96623d969901a9b2ee3b7e71b284f3ea3f03bd901adf134d6d105f2119",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H16",
+      "informal_statement": "For every base tree `bt` of a graph `G` with decidable adjacency, every finite set `Z` of vertices of `G`, every unordered pair `e` of tree vertices and every `x ∈ bt.U \\ Z` with both endpoints of `e` in `bt.Q x`, the singleton `{x}` belongs to `bt.hyperEdges Z e`.",
+      "lean_theorem": "ChvatalToughness.BaseTree.hyperEdges_loop",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hyperEdges_loop_nonvacuous",
+      "justification": "The restricted vertex type enforces membership in the ground set after deletion. Vertex 2 in the diamond lies outside the owner set and its subtree contains both host nodes.",
+      "lean_statement_sha256": "e18b269baba55cc10373faa8e65382c80ff565f29491247c88f5f6441714a5a1",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H17",
+      "informal_statement": "For every natural number `L ≥ 3` and every `k : Fin L`, `min (L - 3) (k - 1) < L - 2` in ℕ, with truncated subtraction.",
+      "lean_theorem": "ChvatalToughness.sharpBranchOf_lt",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sharpBranchOf_lt_nonvacuous",
+      "justification": "At k = 0 the predecessor is intentionally zero. The minimum is at most L − 3 < L − 2 even at L = 3. L = 3, k = 0 exercises the truncated predecessor.",
+      "lean_statement_sha256": "940d264539bb07c5bfb8e41dfd836223361123270c85bd4b700e225c5b163a5e",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H18",
+      "informal_statement": "For every natural number `L ≥ 3`, the adjacency relation `sharpTreeAdj L hL` of the equality tree of Proposition `prop:sharp` is symmetric.",
+      "lean_theorem": "ChvatalToughness.sharpTree_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sharpTree_symm_nonvacuous",
+      "justification": "The same size proof indexes both the relation and its vertex type. L = 3 meets the size premise.",
+      "lean_statement_sha256": "cc07099d5e0ee35d578e0de8490b4a1a962887d73dc9d84c29cee3f8f0d02645",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H19",
+      "informal_statement": "For every natural number `L ≥ 3`, the adjacency relation `sharpTreeAdj L hL` of the equality tree of Proposition `prop:sharp` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.sharpTree_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sharpTree_irrefl_nonvacuous",
+      "justification": "The first allowed parameter, L = 3, has a branch index and valid arm indices. L = 3 meets the size premise.",
+      "lean_statement_sha256": "8f2c55f16e44a10f097c3a77d64718e3c55beca67e703d97028df1b9740a8e8e",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H20",
+      "informal_statement": "For all natural numbers `ℓ`, `a` and `b`, the adjacency relation `hybridAdj` of the hybrid graph `H(ℓ, a, b)` is symmetric.",
+      "lean_theorem": "ChvatalToughness.hybridGraph_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hybridGraph_symm_nonvacuous",
+      "justification": "The claim is unconditional on the parameter sum used in the hybrid graph result. The triple (1,3,0) realizes the parameter type.",
+      "lean_statement_sha256": "c979fcfcf146559d4283ff05e08319ef3abee58b6694c50c5d1ab9f35faeb81b",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H21",
+      "informal_statement": "For all natural numbers `ℓ`, `a` and `b`, the adjacency relation `hybridAdj` of the hybrid graph `H(ℓ, a, b)` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.hybridGraph_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hybridGraph_irrefl_nonvacuous",
+      "justification": "Each nonempty vertex class uses the loopless relation of the construction. The triple (1,3,0) realizes the parameter type.",
+      "lean_statement_sha256": "7bc9e53b9103fc4217d6f6513047a7b22444b53fe010b183321ce999554b00c1",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H22",
+      "informal_statement": "For all natural numbers `a` and `b`, the adjacency relation `hybridTreeAdj` of the host tree `HybridHostTree a b` is symmetric.",
+      "lean_theorem": "ChvatalToughness.hybridHostTree_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hybridHostTree_symm_nonvacuous",
+      "justification": "The relation includes both orientations of each attachment to the central node. The host parameters (3,0) give a center and three four-node branches.",
+      "lean_statement_sha256": "0e3dc1d8178c52d773250cec3b3a6f17df31fa773dd26c95aa987f444cb494f5",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H23",
+      "informal_statement": "For all natural numbers `a` and `b`, the adjacency relation `hybridTreeAdj` of the host tree `HybridHostTree a b` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.hybridHostTree_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.hybridHostTree_irrefl_nonvacuous",
+      "justification": "The central node and tagged branch nodes cannot coincide. The host parameters (3,0) realize the parameter type.",
+      "lean_statement_sha256": "12bef61c445f63f59459b28ffcf0bc065c3ee3d8ba09e39e13aedb11d0aa74a8",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H24",
+      "informal_statement": "For every natural number `m`, the adjacency relation `sp1Adj m` of the small-order witness `sp1Family m` is symmetric.",
+      "lean_theorem": "ChvatalToughness.sp1Family_symm",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sp1Family_symm_nonvacuous",
+      "justification": "The two mixed adjacency cases test exactly the same clique indices. The witness uses m = 1.",
+      "lean_statement_sha256": "3cd132aa868e375a115e1ac46042dabef3c0e09b0f01315c4140a1b4862d71f1",
+      "is_main": false,
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "H25",
+      "informal_statement": "For every natural number `m`, the adjacency relation `sp1Adj m` of the small-order witness `sp1Family m` is irreflexive.",
+      "lean_theorem": "ChvatalToughness.sp1Family_irrefl",
+      "fidelity": "exact",
+      "nonvacuous_witness": "ChvatalToughness.Sanity.sp1Family_irrefl_nonvacuous",
+      "justification": "The independent class has no internal edges and the clique class requires unequal vertices. The witness uses m = 1.",
+      "lean_statement_sha256": "c6e1ed0fa5fbbc57bc5963733d8c10733332cf81020d433e29e2d86d29522e02",
+      "is_main": false,
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "ChvatalToughness.BaseTree.grayOwner",
+      "justification": "The input carries membership in the gray edge set. The unique-owner lemma supplies an inhabitant of the exact predicate passed to choice. Its subtree has precisely the two endpoints."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ChvatalToughness.activeCompCount",
+      "justification": "Deleting host edges keeps a finite vertex type. Its component quotient and the subtype containing an original degree-at-most-two vertex are finite, so natural cardinality counts those components."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.hybridTableRow",
+      "justification": "The table’s nonintegral entries are rational, with literal denominators 5, 3, 7, 2, 11 or 13. All are positive. The table theorem only evaluates inputs 3 through 14."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ChvatalToughness.inactiveCompCount",
+      "justification": "The counted subtype of the finite component quotient consists of components with all original degrees at least three. Its natural cardinality can be zero precisely when that subtype is empty."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.instDecidableRelSharpTree",
+      "justification": "Its vertex type contains Fin (L − 2) with L ≥ 3. The mixed cases use the same bounded branch index as the graph, including the clamped index at k = 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ChvatalToughness.numComponents",
+      "justification": "The definition itself accepts arbitrary vertex types. Every compared use counts a finite graph, including induced complements of finite graphs. The finite quotient by reachability has the usual count, including zero on the empty complement."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ChvatalToughness.omegaPrime",
+      "justification": "The unrestricted definition could return zero on an infinite subtype. The gadget theorems have finite vertex types, so their complement, component quotient and port-avoiding subtype are finite. Deleting a port makes its avoidance automatic."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_bbv_orders",
+      "justification": "Both 3/2 and 31/15 are rational. The denominators are positive, and 31 > 2·15 gives strictness in the final conjunct."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_chordalBBV",
+      "justification": "The cast from natural m precedes rational division by 4. The lower bound is exactly 29m/4 even for m not divisible by four, and is zero at m = 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_chordal_not_fractional",
+      "justification": "The numerator and denominator of 13/8 are rational here and 8 is positive. The result can approach 13/8 from below through arbitrarily small positive rational ε."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_hybridtau_all",
+      "justification": "The explicit optimum 3/2 is rational, and every table denominator is a positive literal. The table’s default branch lies outside the quantified input interval."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_leafage",
+      "justification": "The variable divisor is the rational cast of L. The cycle threshold is used only at L ≥ 7 and the endpoint-prescribed threshold only at L ≥ 5, so each divisor is strictly positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.paper_lem_hall",
+      "justification": "The empty matching has size at least zero for every family. Failure of the prescribed matching implies that the sum of demands is positive, so subtracting one from the sum cannot truncate."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.paper_lem_hall_chordal",
+      "justification": "Projection to the base tree preserves the total natural demand. Nonempty selected edge sets have positive sum and the empty set satisfies the zero-matching condition, excluding failure there."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_petersen",
+      "justification": "Both the attained threshold and the universal upper bound are rational 4/3, with positive denominator 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.paper_sharp_discharging",
+      "justification": "At L ≥ 3 the L − 2 branch type and counts are positive. Since r = L, all four minuends 5r, 4r + s, 4r + b and 4r + L exceed the respective subtrahends 6, 4, 4 and 6."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_small_order_census_maxlean",
+      "justification": "All fractional bounds and attained thresholds are rational, with denominators 2 or 3. The strict independent-set test doubles a natural cardinality, avoiding division of an odd order."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_split",
+      "justification": "The variable toughness denominator is 2ℓ + 1 after casting ℓ to the rationals, at least 3. The constant denominator 2 in the optimum is also positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ChvatalToughness.paper_trace",
+      "justification": "For L ≥ 12, the cast of L minus 5 is at least 7 in the rationals. The small-leaf implication never uses this fraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpBranchOf",
+      "justification": "L ≥ 3 guards L − 2 and L − 3. At k = 0 natural subtraction gives predecessor zero as intended, and the upper cap L − 3 keeps the attachment in the branch interval."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpBranchOf_lt",
+      "justification": "At L = 3 the strict inequality is 0 < 1, even for k = 0. In general the minimum is at most L − 3, strictly below L − 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpTree",
+      "justification": "The branch path has L − 2 vertices with L ≥ 3. Its first endpoint exists even at the smallest parameter. Attachment of arm zero uses the natural predecessor zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpTreeAdj",
+      "justification": "The branch index type has size L − 2 ≥ 1. Each mixed adjacency compares an in-range attachment index, with the first arm attached at branch zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpTree_irrefl",
+      "justification": "The quantified L includes proof of L ≥ 3. Thus L − 2 is the intended size. The clamped initial attachment joins different tagged vertex classes and cannot make a loop."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.sharpTree_symm",
+      "justification": "L ≥ 3 gives the intended positive branch count L − 2. Both orders of a mixed pair use exactly the same arm attachment, including at index zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ChvatalToughness.paper_chordal_not_fractional",
+      "justification": "The static scan matched the minus sign in 13/8 − ε. Here ε and the toughness parameter are rational. For ε > 13/8 this expression is genuinely negative, and no natural subtraction occurs."
+    }
+  ],
+  "shipped_source_files": 18
+}

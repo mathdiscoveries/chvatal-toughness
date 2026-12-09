@@ -1,12 +1,11 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
-
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Combinatorics.Hall.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
@@ -22,218 +21,216 @@ public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic
+/-! # Palomar Challenge: Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11 Self-contained statement file for the `ChvatalToughness` library. It copies, in library order, every definition the compared statements use (graphs on `Fin n`, toughness, fractional Hamiltonicity via the subtour relaxation, tree representations, base trees and their hypergraph systems, the BBV two-port gadgets, Chvátal's split graphs, the hybrid and sharp examples, and the small-order census tables), together with the helper lemmas whose proofs appear inside those definitions. The layout is more compact than the library's (joined lines, fewer section markers, structure instances on one line); the definitions are the same Lean terms. The compared theorems (all in namespace `ChvatalToughness`) are: * `paper_discharge`: the discharging inequality `Q ≤ 4 r + s - 4 - λ`. * `paper_chordal_not_fractional`: for every `ε > 0` a chordal, `(13/8 - ε)`-tough graph that is not fractionally Hamiltonian. * `paper_chordalBBV`: the chordal graphs `G(M; ℓ, m)`. * `paper_bbvL_sep`: the graphs `G(L; ℓ, m)` are non-Hamiltonian and fractionally Hamiltonian. * `paper_bbv_orders`: two-port graphs, non-Hamiltonicity and the minimum orders 25, 42 and 59. * `paper_gadget`, `paper_gadgetL`: gadgets on at most seven vertices, and the eight-vertex gadget `L`. * `paper_split`: Chvátal's split graphs and the subtour optimum `n + 1/2`. * `paper_petersen`: the Petersen graph. * `exists_reduced_treeRep` (Lemma host), `paper_lem_hall_chordal` (Lemma hall, exact chordal non-complete form), `paper_lem_hall` (stronger abstract `BaseTree` form), `sdr_gives_isHamiltonian` (Lemma sdr). * `paper_leafage` (Theorem leafage) and `paper_trace` (Theorem trace), each conditional only on the cited hypothesis `HuangTheorem1_1` (arXiv:2608.10193v2, Theorem 1.1), stated as a `Prop` and taken as an explicit argument. * `paper_sharp_discharging` (Proposition sharp), `paper_hybrid` (Proposition hybrid), `paper_hybridtau_all` (Proposition hybridtau). * `paper_small_order_census_maxlean`: the parts of the small-order census proved in Lean. Generated and checked by AI systems. -/
 @[expose] public section
-open Finset
 namespace ChvatalToughness
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-noncomputable def numComponents (G : SimpleGraph V) : ℕ :=
-  Nat.card G.ConnectedComponent
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-noncomputable def compAfterDelete (G : SimpleGraph V) (S : Finset V) : ℕ :=
-  numComponents (G.induce (S : Set V)ᶜ)
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsSeparatingSet (G : SimpleGraph V) (S : Finset V) : Prop :=
-  2 ≤ compAfterDelete G S
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsTough (G : SimpleGraph V) (t : ℚ) : Prop :=
-  ∀ S : Finset V, IsSeparatingSet G S → t * (compAfterDelete G S : ℚ) ≤ (S.card : ℚ)
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsIndepFinset (G : SimpleGraph V) (I : Finset V) : Prop :=
-  ∀ u ∈ I, ∀ v ∈ I, ¬G.Adj u v
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def HasHamiltonianPathBetween (G : SimpleGraph V) (u v : V) : Prop :=
-  ∃ p : G.Walk u v, p.IsHamiltonian
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsHamiltonConnected (G : SimpleGraph V) : Prop :=
-  ∀ u v : V, u ≠ v → HasHamiltonianPathBetween G u v
-end
-section
-variable {V : Type*} [DecidableEq V]
-theorem crosses_symm (U : Finset V) (u v : V) :
-    (decide (u ∈ U) != decide (v ∈ U)) = (decide (v ∈ U) != decide (u ∈ U)) := by sorry
-def crosses (U : Finset V) : Sym2 V → Bool :=
-  Sym2.lift ⟨fun u v => decide (u ∈ U) != decide (v ∈ U), crosses_symm U⟩
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def cutWeight (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) (U : Finset V) : ℚ :=
-  ∑ e ∈ G.edgeFinset.filter (fun e => crosses U e = true), f e
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def fracDeg (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) (v : V) : ℚ :=
-  ∑ e ∈ G.incidenceFinset v, f e
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def totalWeight (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : ℚ :=
-  ∑ e ∈ G.edgeFinset, f e
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsUnboundedSEP (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
-  (∀ e ∈ G.edgeFinset, 0 ≤ f e) ∧
-  (∀ U : Finset V, U.Nonempty → U ≠ Finset.univ → 2 ≤ cutWeight G f U)
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsBoundedSEP (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
-  IsUnboundedSEP G f ∧ ∀ e ∈ G.edgeFinset, f e ≤ 1
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsSEPPolytope (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
-  IsBoundedSEP G f ∧ ∀ v : V, fracDeg G f v = 2
-end
+open Finset
+/-- Symmetric loopless adjacency predicate on `Fin n` generated by an edge list. -/
 def edgeListAdjBool (edges : List (ℕ × ℕ)) (u v : ℕ) : Bool :=
   (u != v) && edges.any (fun p => (p.1 == u && p.2 == v) || (p.1 == v && p.2 == u))
 theorem edgeListAdjBool_symm (edges : List (ℕ × ℕ)) (u v : ℕ) :
-    edgeListAdjBool edges u v = edgeListAdjBool edges v u := by sorry
+    edgeListAdjBool edges u v = edgeListAdjBool edges v u := by
+  unfold edgeListAdjBool
+  have hne : (u != v) = (v != u) := by
+    by_cases h : u = v
+    · subst h; simp
+    · simp [bne, h, Ne.symm h]
+  rw [hne]
+  congr 1
+  induction edges with
+  | nil => rfl
+  | cons p ps ih =>
+    simp only [List.any_cons, ih]; congr 1; exact Bool.or_comm _ _
 theorem edgeListAdjBool_irrefl (edges : List (ℕ × ℕ)) (u : ℕ) :
-    edgeListAdjBool edges u u = false := by sorry
+    edgeListAdjBool edges u u = false := by
+  simp [edgeListAdjBool]
+/-- Symmetry of the edge-list adjacency, the `symm` field of `graphOfEdgeList`. -/
+theorem graphOfEdgeList_adj_symm (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n)
+    (h : edgeListAdjBool edges u.val v.val = true) : edgeListAdjBool edges v.val u.val = true := by
+  rw [edgeListAdjBool_symm]; exact h
+/-- Irreflexivity of the edge-list adjacency, the `loopless` field of `graphOfEdgeList`. -/
+theorem graphOfEdgeList_adj_irrefl (n : ℕ) (edges : List (ℕ × ℕ)) (u : Fin n) :
+    ¬edgeListAdjBool edges u.val u.val = true := by
+  rw [edgeListAdjBool_irrefl]; decide
+/-- Construct a finite `SimpleGraph (Fin n)` from a list of vertex pairs. -/
 def graphOfEdgeList (n : ℕ) (edges : List (ℕ × ℕ)) : SimpleGraph (Fin n) where
   Adj u v := edgeListAdjBool edges u.val v.val = true
-  symm := ⟨fun u v h => Eq.mp (congrArg (· = true) (edgeListAdjBool_symm edges u.val v.val)) h⟩
-  loopless := ⟨fun u h => Bool.noConfusion ((edgeListAdjBool_irrefl edges u.val).symm.trans h)⟩
+  symm := ⟨graphOfEdgeList_adj_symm n edges⟩
+  loopless := ⟨graphOfEdgeList_adj_irrefl n edges⟩
 instance instDecidableRelGraphOfEdgeList (n : ℕ) (edges : List (ℕ × ℕ)) :
     DecidableRel (graphOfEdgeList n edges).Adj := fun u v =>
   inferInstanceAs (Decidable (edgeListAdjBool edges u.val v.val = true))
-section
+section ComponentsAndToughness
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- Number of connected components of a finite simple graph `G`. -/
+noncomputable def numComponents (G : SimpleGraph V) : ℕ :=
+  Nat.card G.ConnectedComponent
+/-- Number of connected components of `G - S` (the induced subgraph on `Sᶜ`). -/
+noncomputable def compAfterDelete (G : SimpleGraph V) (S : Finset V) : ℕ :=
+  numComponents (G.induce (S : Set V)ᶜ)
+/-- A finite vertex set `I` is independent in `G` if no two vertices in `I` are adjacent. -/
+def IsIndepFinset (G : SimpleGraph V) (I : Finset V) : Prop :=
+  ∀ u ∈ I, ∀ v ∈ I, ¬G.Adj u v
+/-- `S` is a separating vertex set of `G` if `G - S` has at least two connected components. -/
+def IsSeparatingSet (G : SimpleGraph V) (S : Finset V) : Prop :=
+  2 ≤ compAfterDelete G S
+/-- Chvátal's toughness predicate: `G` is `t`-tough if every separating set `S` satisfies `t * c(G - S) ≤ |S|`. -/
+def IsTough (G : SimpleGraph V) (t : ℚ) : Prop :=
+  ∀ S : Finset V, IsSeparatingSet G S → t * (compAfterDelete G S : ℚ) ≤ (S.card : ℚ)
+end ComponentsAndToughness
+section Hamiltonicity
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- Existence of a Hamiltonian path from `u` to `v` in `G`. -/
+def HasHamiltonianPathBetween (G : SimpleGraph V) (u v : V) : Prop :=
+  ∃ p : G.Walk u v, p.IsHamiltonian
+/-- `G` is Hamilton-connected if every pair of distinct vertices is joined by a Hamiltonian path. -/
+def IsHamiltonConnected (G : SimpleGraph V) : Prop :=
+  ∀ u v : V, u ≠ v → HasHamiltonianPathBetween G u v
+end Hamiltonicity
+section SEPPolytope
+variable {V : Type*} [Fintype V] [DecidableEq V]
+omit [Fintype V] in
+/-- The cut indicator is symmetric in its two endpoints (the `Sym2.lift` side condition of `crosses`). -/
+theorem crosses_comm (U : Finset V) (u v : V) :
+    (decide (u ∈ U) != decide (v ∈ U)) = (decide (v ∈ U) != decide (u ∈ U)) := by
+  by_cases hu : u ∈ U <;> by_cases hv : v ∈ U <;> simp [hu, hv]
+/-- Boolean indicator of whether an unordered pair `e : Sym2 V` crosses the cut `U`. -/
+def crosses (U : Finset V) : Sym2 V → Bool :=
+  Sym2.lift ⟨fun u v => decide (u ∈ U) != decide (v ∈ U), crosses_comm U⟩
+/-- Total edge weight crossing the cut `∂(U)` in `G`. -/
+def cutWeight (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) (U : Finset V) : ℚ :=
+  ∑ e ∈ G.edgeFinset.filter (fun e => crosses U e = true), f e
+/-- Fractional degree of a vertex `v` under edge weighting `f`. -/
+def fracDeg (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) (v : V) : ℚ :=
+  ∑ e ∈ G.incidenceFinset v, f e
+/-- Total edge weight `∑_{e ∈ E(G)} f(e)`. -/
+def totalWeight (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : ℚ :=
+  ∑ e ∈ G.edgeFinset, f e
+/-- Unbounded subtour-elimination LP `(P)` (Wang `arXiv:2609.03412v1`): `f ≥ 0` and `f(∂(U)) ≥ 2` for every proper nonempty `U ⊂ V`. -/
+def IsUnboundedSEP (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
+  (∀ e ∈ G.edgeFinset, 0 ≤ f e) ∧
+  (∀ U : Finset V, U.Nonempty → U ≠ Finset.univ → 2 ≤ cutWeight G f U)
+/-- Bounded subtour-elimination LP (`[0, 1]^E`): `0 ≤ f ≤ 1` and `f(∂(U)) ≥ 2`. -/
+def IsBoundedSEP (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
+  IsUnboundedSEP G f ∧ ∀ e ∈ G.edgeFinset, f e ≤ 1
+/-- Fractional Hamiltonicity (`SEP(G)` polytope): `0 ≤ f ≤ 1`, `deg_f(v) = 2` for all `v`, and `f(∂(U)) ≥ 2` for every proper nonempty `U ⊂ V`. -/
+def IsSEPPolytope (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) : Prop :=
+  IsBoundedSEP G f ∧ ∀ v : V, fracDeg G f v = 2
+end SEPPolytope
+section TreeFoundations
 variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Number of leaves (degree-1 vertices) of a finite simple graph `T`. -/
 def leafCount (T : SimpleGraph W) [DecidableRel T.Adj] : ℕ :=
   (Finset.univ.filter (fun v : W => T.degree v = 1)).card
-end
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Number of branch vertices (degree `≥ 3`) of a finite simple graph `T`. -/
 def branchCount (T : SimpleGraph W) [DecidableRel T.Adj] : ℕ :=
   (Finset.univ.filter (fun v : W => 3 ≤ T.degree v)).card
-end
-section
+end TreeFoundations
+section Theorem1_1
 variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Degree of vertex `v` inside an edge subset `B : Finset (Sym2 W)`. -/
 def edgeSubsetDeg (B : Finset (Sym2 W)) (v : W) : ℕ :=
   (B.filter (fun e => v ∈ e)).card
-end
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Number of active components of `T - B` (components containing a vertex of `T`-degree `≤ 2`). -/
 noncomputable def activeCompCount (T : SimpleGraph W) [DecidableRel T.Adj]
     (B : Finset (Sym2 W)) : ℕ :=
   Nat.card {c : (T.deleteEdges (B : Set (Sym2 W))).ConnectedComponent |
     ∃ v : W, v ∈ c ∧ T.degree v ≤ 2}
-end
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Number of inactive components of `T - B` (all vertices have `T`-degree `≥ 3`). -/
 noncomputable def inactiveCompCount (T : SimpleGraph W) [DecidableRel T.Adj]
     (B : Finset (Sym2 W)) : ℕ :=
   Nat.card {c : (T.deleteEdges (B : Set (Sym2 W))).ConnectedComponent |
     ∀ v : W, v ∈ c → 3 ≤ T.degree v}
-end
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Matching predicate on an edge set `M`: distinct edges of `M` share no vertex. -/
 def IsEdgeMatching (M : Finset (Sym2 W)) : Prop :=
   ∀ e₁ ∈ M, ∀ e₂ ∈ M, ∀ v : W, v ∈ e₁ → v ∈ e₂ → e₁ = e₂
-end
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Gray-edge base-tree hypotheses (Huang `arXiv:2608.10193v2`, §3.1): `E_gray` is a matching of edges in `T` whose endpoints all have degree exactly `2` in `T`. -/
 structure ValidGrayMatching (T : SimpleGraph W) [DecidableRel T.Adj]
     (E_gray : Finset (Sym2 W)) : Prop where
   subset_edges : E_gray ⊆ T.edgeFinset
   is_matching : IsEdgeMatching E_gray
   endpoints_deg_two : ∀ e ∈ E_gray, ∀ v : W, v ∈ e → T.degree v = 2
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-noncomputable def omegaPrime (H : SimpleGraph V) (u v : V) (S₀ : Finset V) : ℕ :=
-  Nat.card {c : (H.induce (S₀ : Set V)ᶜ).ConnectedComponent |
-    ∀ x : ↑(S₀ : Set V)ᶜ, x ∈ c → x.1 ≠ u ∧ x.1 ≠ v}
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def BBVInteriorCutCond (H : SimpleGraph V) (u v : V) : Prop :=
-  ∀ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ → 2 * omegaPrime H u v S₀ ≤ S₀.card
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def bbvGadgetMEdges : List (ℕ × ℕ) :=
-  [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (1, 5), (1, 6),
-   (2, 4), (2, 5), (3, 4), (3, 6), (4, 6)]
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def bbvGadgetM : SimpleGraph (Fin 7) :=
-  graphOfEdgeList 7 bbvGadgetMEdges
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-instance instDecidableRelBBVGadgetM : DecidableRel bbvGadgetM.Adj :=
-  instDecidableRelGraphOfEdgeList 7 bbvGadgetMEdges
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def bbvGadgetLEdges : List (ℕ × ℕ) :=
-  [(0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (2, 5), (2, 7),
-   (3, 4), (3, 7), (4, 5), (4, 6), (5, 6)]
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def bbvGadgetL : SimpleGraph (Fin 8) :=
-  graphOfEdgeList 8 bbvGadgetLEdges
-end
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-instance instDecidableRelBBVGadgetL : DecidableRel bbvGadgetL.Adj :=
-  instDecidableRelGraphOfEdgeList 8 bbvGadgetLEdges
-end
+end Theorem1_1
+/-- Edge list of the 10-vertex Petersen graph (`charter_check.py`). -/
 def petersenEdges : List (ℕ × ℕ) :=
   [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0),
    (5, 7), (7, 9), (9, 6), (6, 8), (8, 5),
    (0, 5), (1, 6), (2, 7), (3, 8), (4, 9)]
+/-- The 10-vertex Petersen graph on `Fin 10`. -/
 def petersenGraph : SimpleGraph (Fin 10) :=
   graphOfEdgeList 10 petersenEdges
 instance instDecidableRelPetersen : DecidableRel petersenGraph.Adj :=
   instDecidableRelGraphOfEdgeList 10 petersenEdges
+section GadgetBarrier
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- Number of connected components of `H - S₀` that avoid both port vertices `u` and `v`. -/
+noncomputable def omegaPrime (H : SimpleGraph V) (u v : V) (S₀ : Finset V) : ℕ :=
+  Nat.card {c : (H.induce (S₀ : Set V)ᶜ).ConnectedComponent |
+    ∀ x : ↑(S₀ : Set V)ᶜ, x ∈ c → x.1 ≠ u ∧ x.1 ≠ v}
+/-- BBV's interior toughness condition on a two-port gadget `(H, u, v)`: every cut `S₀` creating `ω' ≥ 1` interior components satisfies `|S₀| ≥ 2 * ω'`. -/
+def BBVInteriorCutCond (H : SimpleGraph V) (u v : V) : Prop :=
+  ∀ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ → 2 * omegaPrime H u v S₀ ≤ S₀.card
+/-- Edge list of BBV's 7-vertex chordal gadget `(M, u=0, v=1)` (`charter_check.py`). -/
+def bbvGadgetMEdges : List (ℕ × ℕ) :=
+  [(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (1, 5), (1, 6),
+   (2, 4), (2, 5), (3, 4), (3, 6), (4, 6)]
+/-- BBV's 7-vertex chordal gadget `M` on `Fin 7` with ports `0, 1`. -/
+def bbvGadgetM : SimpleGraph (Fin 7) :=
+  graphOfEdgeList 7 bbvGadgetMEdges
+instance instDecidableRelBBVGadgetM : DecidableRel bbvGadgetM.Adj :=
+  instDecidableRelGraphOfEdgeList 7 bbvGadgetMEdges
+/-- Edge list of BBV's explicitly encoded 8-vertex cycle-based gadget `(L, u=0, v=1)` (with an induced 4-cycle core `{2, 3, 4, 5}`, distinct from the clique-core chordal 4-sun). -/
+def bbvGadgetLEdges : List (ℕ × ℕ) :=
+  [(0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (2, 5), (2, 7),
+   (3, 4), (3, 7), (4, 5), (4, 6), (5, 6)]
+/-- BBV's explicitly encoded 8-vertex cycle-based gadget `L` on `Fin 8` with ports `0, 1` (induced 4-cycle core `{2, 3, 4, 5}`, not the clique-core chordal 4-sun). -/
+def bbvGadgetL : SimpleGraph (Fin 8) :=
+  graphOfEdgeList 8 bbvGadgetLEdges
+instance instDecidableRelBBVGadgetL : DecidableRel bbvGadgetL.Adj :=
+  instDecidableRelGraphOfEdgeList 8 bbvGadgetLEdges
+end GadgetBarrier
+/-- Vertex type of an arbitrary heterogeneous, connector-sharing generalized BBV graph: apex clique `Fin ℓ`, connector clique `Fin c`, and `m` disjoint interiors `Fin (wSize i)`. -/
 abbrev GenBBVVert (ℓ c m : ℕ) (wSize : Fin m → ℕ) : Type :=
   Fin ℓ ⊕ Fin c ⊕ (Σ i : Fin m, Fin (wSize i))
+/-- The local gadget vertex type `W_i ∪ {u_i, v_i}` represented as `Bool ⊕ Fin (wSize i)`. -/
 abbrev LocalGadgetVert (w : ℕ) : Type := Bool ⊕ Fin w
-def localToGen {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (portU portV : Fin m → Fin c) (i : Fin m) :
+/-- Embed the local gadget `Bool ⊕ Fin (wSize i)` into `GenBBVVert ℓ c m wSize`. -/
+def localToGen {ℓ c m : ℕ} {wSize : Fin m → ℕ} (portU portV : Fin m → Fin c) (i : Fin m) :
     LocalGadgetVert (wSize i) → GenBBVVert ℓ c m wSize
   | .inl false => .inr (.inl (portU i))
   | .inl true => .inr (.inl (portV i))
   | .inr w => .inr (.inr ⟨i, w⟩)
-def localGadgetAdj {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (G : SimpleGraph (GenBBVVert ℓ c m wSize))
-    (portU portV : Fin m → Fin c) (i : Fin m) :
-    LocalGadgetVert (wSize i) → LocalGadgetVert (wSize i) → Prop
-  | .inl _, .inl _ => False
-  | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)
+/-- Symmetry of the local gadget adjacency (the `symm` field of `localGadgetGraph`). -/
 theorem localGadgetGraph_symm {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (G : SimpleGraph (GenBBVVert ℓ c m wSize))
-    (portU portV : Fin m → Fin c) (i : Fin m) :
-    Symmetric (localGadgetAdj G portU portV i) := by sorry
-theorem localGadgetGraph_loopless {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (G : SimpleGraph (GenBBVVert ℓ c m wSize))
-    (portU portV : Fin m → Fin c) (i : Fin m) :
-    Std.Irrefl (localGadgetAdj G portU portV i) := by sorry
-def localGadgetGraph {ℓ c m : ℕ} {wSize : Fin m → ℕ}
-    (G : SimpleGraph (GenBBVVert ℓ c m wSize))
-    (portU portV : Fin m → Fin c) (i : Fin m) :
-    SimpleGraph (LocalGadgetVert (wSize i)) where
-  Adj := localGadgetAdj G portU portV i
-  symm := ⟨localGadgetGraph_symm G portU portV i⟩
-  loopless := localGadgetGraph_loopless G portU portV i
+    (G : SimpleGraph (GenBBVVert ℓ c m wSize)) (portU portV : Fin m → Fin c) (i : Fin m) :
+    Std.Symm (fun x y : LocalGadgetVert (wSize i) => match x, y with
+      | .inl _, .inl _ => False
+      | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)) :=
+  ⟨fun x y h => by
+    cases x <;> cases y
+    · exact h
+    · exact h.symm
+    · exact h.symm
+    · exact h.symm⟩
+/-- Irreflexivity of the local gadget adjacency (the `loopless` field of `localGadgetGraph`). -/
+theorem localGadgetGraph_irrefl {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+    (G : SimpleGraph (GenBBVVert ℓ c m wSize)) (portU portV : Fin m → Fin c) (i : Fin m) :
+    Std.Irrefl (fun x y : LocalGadgetVert (wSize i) => match x, y with
+      | .inl _, .inl _ => False
+      | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)) :=
+  ⟨fun x h => by
+    cases x with
+    | inl _ => exact h
+    | inr w => exact G.loopless.irrefl _ h⟩
+/-- Induced local gadget graph `H_i := G[W_i ∪ {u_i, v_i}] - u_i v_i` on `Bool ⊕ Fin (wSize i)`. -/
+def localGadgetGraph {ℓ c m : ℕ} {wSize : Fin m → ℕ} (G : SimpleGraph (GenBBVVert ℓ c m wSize))
+    (portU portV : Fin m → Fin c) (i : Fin m) : SimpleGraph (LocalGadgetVert (wSize i)) where
+  Adj x y := match x, y with
+    | .inl _, .inl _ => False
+    | x, y => G.Adj (localToGen portU portV i x) (localToGen portU portV i y)
+  symm := localGadgetGraph_symm G portU portV i
+  loopless := localGadgetGraph_irrefl G portU portV i
+/-- Axiomatization of a generalized BBV graph `G` on `GenBBVVert ℓ c m wSize` with completely unrestricted gadget orders `|V(H_i)| = wSize i + 2 ≥ 3` and arbitrary connector incidences. -/
 structure IsGenBBVGraph {ℓ c m : ℕ} {wSize : Fin m → ℕ}
     (G : SimpleGraph (GenBBVVert ℓ c m wSize))
     (portU portV : Fin m → Fin c) : Prop where
@@ -248,53 +245,119 @@ structure IsGenBBVGraph {ℓ c m : ℕ} {wSize : Fin m → ℕ}
     G.Adj (.inr (.inr ⟨i, a⟩)) (.inr (.inl x)) → x = portU i ∨ x = portV i
   no_ham_path : ∀ i : Fin m,
     ¬HasHamiltonianPathBetween (localGadgetGraph G portU portV i) (.inl false) (.inl true)
+/-- Vertex type of BBV's general non-Hamiltonian graph $G(L, 0, 1, \ell, m)$: apex clique `Fin ℓ` plus `m` disjoint copies of the 8-vertex cycle-based BBV gadget `L`. -/
 abbrev BBVLVert (ℓ m : ℕ) : Type := Fin ℓ ⊕ (Fin m × Fin 8)
+/-- Adjacency predicate for BBV's general non-Hamiltonian graph $G(L, 0, 1, \ell, m)$. -/
 def bbvLAdj (ℓ m : ℕ) : BBVLVert ℓ m → BBVLVert ℓ m → Prop
   | .inl k₁, .inl k₂ => k₁ ≠ k₂
   | .inl _, .inr _ => True
   | .inr _, .inl _ => True
-  | .inr (i, u), .inr (j, v) =>
-      if i = j then
-        bbvGadgetL.Adj u v ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)
-      else
-        (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
-theorem bbvLGraph_symm (ℓ m : ℕ) : Symmetric (bbvLAdj ℓ m) := by sorry
-theorem bbvLGraph_loopless (ℓ m : ℕ) : Std.Irrefl (bbvLAdj ℓ m) := by sorry
-def bbvLGraph (ℓ m : ℕ) : SimpleGraph (BBVLVert ℓ m) where
-  Adj := bbvLAdj ℓ m
-  symm := ⟨bbvLGraph_symm ℓ m⟩
-  loopless := bbvLGraph_loopless ℓ m
-instance instDecidableRelBBVLGraph (ℓ m : ℕ) : DecidableRel (bbvLGraph ℓ m).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun p₁ => Sum.casesOn y (fun _ => isTrue trivial)
-      (fun p₂ => Prod.casesOn p₁ fun i u => Prod.casesOn p₂ fun j v =>
-        inferInstanceAs (Decidable (if i = j then bbvGadgetL.Adj u v ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)
-          else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)))))
+  | .inr (i, u), .inr (j, v) => if i = j then bbvGadgetL.Adj u v ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)
+      else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
+/-- Symmetry of `bbvLAdj ℓ m` (the `symm` field of `bbvLGraph`). -/
+theorem bbvLGraph_symm (ℓ m : ℕ) : Std.Symm (bbvLAdj ℓ m) :=
+  ⟨fun x y h => by
+    cases x with
+    | inl k₁ =>
+      cases y with
+      | inl k₂ => exact Ne.symm h
+      | inr _ => trivial
+    | inr p₁ =>
+      cases y with
+      | inl _ => trivial
+      | inr p₂ =>
+        rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩; dsimp only [bbvLAdj] at h ⊢
+        by_cases hij : i = j
+        · subst hij; simp only [↓reduceIte] at h ⊢
+          rcases h with h1 | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+          · exact Or.inl h1.symm
+          · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+          · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
+        · have hji : j ≠ i := Ne.symm hij
+          simp only [hij, hji, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩⟩
+/-- Irreflexivity of `bbvLAdj ℓ m` (the `loopless` field of `bbvLGraph`). -/
+theorem bbvLGraph_irrefl (ℓ m : ℕ) : Std.Irrefl (bbvLAdj ℓ m) :=
+  ⟨fun x h => by
+    cases x with
+    | inl k => exact h rfl
+    | inr p =>
+      rcases p with ⟨i, u⟩; simp only [bbvLAdj, ↓reduceIte] at h
+      rcases h with h1 | ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · exact bbvGadgetL.loopless.irrefl u h1
+      · rw [h1] at h2; cases h2
+      · rw [h1] at h2; cases h2⟩
+section
+/-- BBV's general non-Hamiltonian graph $G(L, 0, 1, \ell, m)$ as a Mathlib `SimpleGraph`. -/
+def bbvLGraph (ℓ m : ℕ) : SimpleGraph (BBVLVert ℓ m) :=
+  { Adj := bbvLAdj ℓ m, symm := bbvLGraph_symm ℓ m, loopless := bbvLGraph_irrefl ℓ m }
+end
+instance instDecidableRelBBVLGraph (ℓ m : ℕ) : DecidableRel (bbvLGraph ℓ m).Adj := fun x y => by
+  cases x with
+  | inl k₁ =>
+    cases y with
+    | inl k₂ => exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+    | inr _ => exact isTrue trivial
+  | inr p₁ =>
+    cases y with
+    | inl _ => exact isTrue trivial
+    | inr p₂ =>
+      dsimp only [bbvLGraph, bbvLAdj]
+      infer_instance
+/-- Vertex type of the chordal BBV family $G(M, 0, 1, \ell, m)$: apex clique `Fin ℓ` plus `m` disjoint copies of BBV's 7-vertex chordal gadget `bbvGadgetM`. -/
 abbrev ChordalBBVVert (ℓ m : ℕ) : Type := Fin ℓ ⊕ (Fin m × Fin 7)
+/-- Adjacency predicate for the chordal BBV graph $G(M, 0, 1, \ell, m)$. -/
 def chordalBBVAdj (ℓ m : ℕ) : ChordalBBVVert ℓ m → ChordalBBVVert ℓ m → Prop
   | .inl k₁, .inl k₂ => k₁ ≠ k₂
   | .inl _, .inr _ => True
   | .inr _, .inl _ => True
-  | .inr (i, u), .inr (j, v) =>
-      if i = j then
-        bbvGadgetM.Adj u v
-      else
+  | .inr (i, u), .inr (j, v) => if i = j then bbvGadgetM.Adj u v else
         (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
-theorem ChordalBBV_symm (ℓ m : ℕ) : Symmetric (chordalBBVAdj ℓ m) := by sorry
-theorem ChordalBBV_loopless (ℓ m : ℕ) : Std.Irrefl (chordalBBVAdj ℓ m) := by sorry
-def ChordalBBV (ℓ m : ℕ) : SimpleGraph (ChordalBBVVert ℓ m) where
-  Adj := chordalBBVAdj ℓ m
-  symm := ⟨ChordalBBV_symm ℓ m⟩
-  loopless := ChordalBBV_loopless ℓ m
-instance instDecidableRelChordalBBV (ℓ m : ℕ) : DecidableRel (ChordalBBV ℓ m).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun p₁ => Sum.casesOn y (fun _ => isTrue trivial)
-      (fun p₂ => Prod.casesOn p₁ fun i u => Prod.casesOn p₂ fun j v =>
-        inferInstanceAs (Decidable (if i = j then bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)))))
+/-- Symmetry of `chordalBBVAdj ℓ m` (the `symm` field of `ChordalBBV`). -/
+theorem chordalBBV_symm (ℓ m : ℕ) : Std.Symm (chordalBBVAdj ℓ m) :=
+  ⟨fun x y h => by
+    cases x with
+    | inl k₁ =>
+      cases y with
+      | inl k₂ => exact Ne.symm h
+      | inr _ => trivial
+    | inr p₁ =>
+      cases y with
+      | inl _ => trivial
+      | inr p₂ =>
+        rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩; dsimp only [chordalBBVAdj] at h ⊢
+        by_cases hij : i = j
+        · subst hij; simp only [↓reduceIte] at h ⊢; exact h.symm
+        · have hji : j ≠ i := Ne.symm hij
+          simp only [hij, hji, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩⟩
+/-- Irreflexivity of `chordalBBVAdj ℓ m` (the `loopless` field of `ChordalBBV`). -/
+theorem chordalBBV_irrefl (ℓ m : ℕ) : Std.Irrefl (chordalBBVAdj ℓ m) :=
+  ⟨fun x h => by
+    cases x with
+    | inl k => exact h rfl
+    | inr p =>
+      rcases p with ⟨i, u⟩; simp only [chordalBBVAdj, ↓reduceIte] at h
+      exact bbvGadgetM.loopless.irrefl u h⟩
+section
+/-- The chordal BBV graph $G(M, 0, 1, \ell, m)$ as a Mathlib `SimpleGraph`. -/
+def ChordalBBV (ℓ m : ℕ) : SimpleGraph (ChordalBBVVert ℓ m) :=
+  { Adj := chordalBBVAdj ℓ m, symm := chordalBBV_symm ℓ m, loopless := chordalBBV_irrefl ℓ m }
+end
+instance instDecidableRelChordalBBV (ℓ m : ℕ) : DecidableRel (ChordalBBV ℓ m).Adj := fun x y => by
+  cases x with
+  | inl k₁ =>
+    cases y with
+    | inl k₂ => exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+    | inr _ => exact isTrue trivial
+  | inr p₁ =>
+    cases y with
+    | inl _ => exact isTrue trivial
+    | inr p₂ =>
+      dsimp only [ChordalBBV, chordalBBVAdj]
+      infer_instance
+/-- Vertex type of Chvátal's split graph `G_ℓ`: - `.inl a` (`a : Fin ℓ`): universal apex clique `A`, - `.inr (.inl r)` (`r : Fin (2*ℓ + 1)`): base clique `B`, - `.inr (.inr r)` (`r : Fin (2*ℓ + 1)`): independent set `I`, with `i_r` adjacent to `A ∪ {b_r}`. -/
 abbrev ChvatalSplitVert (ℓ : ℕ) : Type :=
   Fin ℓ ⊕ Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)
+/-- Adjacency predicate of Chvátal's split graph `G_ℓ`. -/
 def chvatalSplitAdj (ℓ : ℕ) : ChvatalSplitVert ℓ → ChvatalSplitVert ℓ → Prop
   | .inl a₁, .inl a₂ => a₁ ≠ a₂
   | .inl _, .inr _ => True
@@ -303,28 +366,117 @@ def chvatalSplitAdj (ℓ : ℕ) : ChvatalSplitVert ℓ → ChvatalSplitVert ℓ 
   | .inr (.inl r₁), .inr (.inr r₂) => r₁ = r₂
   | .inr (.inr r₁), .inr (.inl r₂) => r₁ = r₂
   | .inr (.inr _), .inr (.inr _) => False
-theorem ChvatalSplit_symm (ℓ : ℕ) : Symmetric (chvatalSplitAdj ℓ) := by sorry
-theorem ChvatalSplit_loopless (ℓ : ℕ) : Std.Irrefl (chvatalSplitAdj ℓ) := by sorry
-def ChvatalSplit (ℓ : ℕ) : SimpleGraph (ChvatalSplitVert ℓ) where
-  Adj := chvatalSplitAdj ℓ
-  symm := ⟨ChvatalSplit_symm ℓ⟩
-  loopless := ChvatalSplit_loopless ℓ
-instance instDecidableRelChvatalSplit (ℓ : ℕ) : DecidableRel (ChvatalSplit ℓ).Adj := fun x y =>
-  Sum.casesOn x
-    (fun a₁ => Sum.casesOn y (fun a₂ => inferInstanceAs (Decidable (a₁ ≠ a₂))) (fun _ => isTrue trivial))
-    (fun r₁ => Sum.casesOn r₁
-      (fun b₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂ (fun b₂ => inferInstanceAs (Decidable (b₁ ≠ b₂))) (fun i₂ => inferInstanceAs (Decidable (b₁ = i₂)))))
-      (fun i₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂ (fun b₂ => inferInstanceAs (Decidable (i₁ = b₂))) (fun _ => isFalse id))))
+/-- Symmetry of `chvatalSplitAdj ℓ` (the `symm` field of `ChvatalSplit`). -/
+theorem chvatalSplit_symm (ℓ : ℕ) : Std.Symm (chvatalSplitAdj ℓ) :=
+  ⟨fun x y h => by
+    rcases x with a₁ | (b₁ | i₁) <;> rcases y with a₂ | (b₂ | i₂)
+    · exact Ne.symm h
+    · trivial
+    · trivial
+    · trivial
+    · exact Ne.symm h
+    · exact h.symm
+    · trivial
+    · exact h.symm
+    · exact h⟩
+/-- Irreflexivity of `chvatalSplitAdj ℓ` (the `loopless` field of `ChvatalSplit`). -/
+theorem chvatalSplit_irrefl (ℓ : ℕ) : Std.Irrefl (chvatalSplitAdj ℓ) :=
+  ⟨fun x h => by
+    rcases x with a | (b | i)
+    · exact h rfl
+    · exact h rfl
+    · exact h⟩
 section
+/-- Chvátal's split graph `G_ℓ` (`n = 5*ℓ + 2`) as a Mathlib `SimpleGraph`. -/
+def ChvatalSplit (ℓ : ℕ) : SimpleGraph (ChvatalSplitVert ℓ) :=
+  { Adj := chvatalSplitAdj ℓ, symm := chvatalSplit_symm ℓ, loopless := chvatalSplit_irrefl ℓ }
+end
+instance instDecidableRelChvatalSplit (ℓ : ℕ) : DecidableRel (ChvatalSplit ℓ).Adj := fun x y => by
+  rcases x with a₁ | (b₁ | i₁) <;> rcases y with a₂ | (b₂ | i₂) <;>
+    dsimp only [ChvatalSplit, chvatalSplitAdj] <;> infer_instance
+section Discharge
 variable {W : Type*} [Fintype W] [DecidableEq W]
+/-- Number of pairs `(v, e)` with `v` a leaf of `T`, `e ∈ B` and `v ∈ e`. -/
 def leafIncidence (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) : ℕ :=
   ∑ v ∈ Finset.univ.filter (fun v : W => T.degree v = 1), edgeSubsetDeg B v
-end
+/-- Discharging inequality on a tree, with the leaf term: `Q ≤ 4 r + s - 4 - λ`. -/
+theorem paper_discharge {T : SimpleGraph W} [DecidableRel T.Adj]
+    (hT : T.IsTree) (hcard : 2 ≤ Fintype.card W) {E_gray B F_gray : Finset (Sym2 W)}
+    (hgray : ValidGrayMatching T E_gray) (hB_sub : B ⊆ T.edgeFinset) (hB_ne : B.Nonempty)
+    (hF_sub : F_gray ⊆ E_gray) (hF_touch : ∀ g ∈ F_gray, ∃ b ∈ B, ∃ v : W, v ∈ g ∧ v ∈ b) :
+    let r := activeCompCount T B
+    let s := inactiveCompCount T B
+    let Q := 2 * B.card + F_gray.card
+    r + s = B.card + 1 ∧
+    2 ≤ r ∧ s + 2 ≤ r ∧ s ≤ branchCount T ∧ branchCount T + 2 ≤ leafCount T ∧
+    Q + 4 + leafIncidence T B ≤ 4 * r + s ∧ Q + 6 ≤ 5 * r ∧
+    Q + 4 ≤ 4 * r + branchCount T ∧ Q + 6 ≤ 4 * r + leafCount T := by
+  sorry
+end Discharge
+/-- `G` has a perfect elimination ordering: the neighbors of a vertex that come later in the ordering are pairwise adjacent. A finite graph is chordal exactly when such an ordering exists. -/
 def HasPerfectEliminationOrdering {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ rank : V → ℕ, Function.Injective rank ∧
     ∀ u v w : V, G.Adj u v → G.Adj u w → v ≠ w → rank u < rank v → rank u < rank w → G.Adj v w
+/-- For every `ε > 0` there is a graph that has a perfect elimination ordering, is `(13/8 - ε)`-tough and is not fractionally Hamiltonian. -/
+theorem paper_chordal_not_fractional (ε : ℚ) (hε : 0 < ε) : ∃ ℓ m : ℕ, 2 ≤ ℓ ∧ m = 4 * ℓ + 1 ∧
+      HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧ IsTough (ChordalBBV ℓ m) (13 / 8 - ε) ∧
+      ¬∃ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsSEPPolytope (ChordalBBV ℓ m) f := by
+  sorry
+/-- The chordal graphs `G(M; ℓ, m)`: order, chordality, non-Hamiltonicity, the subtour lower bound, and the exact range of fractional Hamiltonicity. -/
+theorem paper_chordalBBV {ℓ m : ℕ} (hℓ : 1 ≤ ℓ) : Fintype.card (ChordalBBVVert ℓ m) = ℓ + 7 * m ∧
+    HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧
+    (∀ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsUnboundedSEP (ChordalBBV ℓ m) f →
+      29 * (m : ℚ) / 4 ≤ totalWeight (ChordalBBV ℓ m) f) ∧
+    (2 * ℓ + 1 ≤ m → ¬(ChordalBBV ℓ m).IsHamiltonian ∧
+      ((∃ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsSEPPolytope (ChordalBBV ℓ m) f) ↔ m ≤ 4 * ℓ)) := by
+  sorry
+/-- The graphs `G(L; ℓ, m)` are non-Hamiltonian and fractionally Hamiltonian. -/
+theorem paper_bbvL_sep {ℓ m : ℕ} (hℓ : 1 ≤ ℓ) (hm : 2 * ℓ + 1 ≤ m) :
+    Fintype.card (BBVLVert ℓ m) = ℓ + 8 * m ∧ ¬(bbvLGraph ℓ m).IsHamiltonian ∧
+    ∃ f : Sym2 (BBVLVert ℓ m) → ℚ, IsSEPPolytope (bbvLGraph ℓ m) f := by
+  sorry
+/-- Orders of two-port graphs: non-Hamiltonicity and the minimum orders 25, 42 and 59. -/
+theorem paper_bbv_orders :
+    (∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} {G : SimpleGraph (GenBBVVert ℓ c m wSize)}
+      {portU portV : Fin m → Fin c}, IsGenBBVGraph G portU portV → ¬G.IsHamiltonian ∧
+      (IsTough G (3 / 2) → 25 ≤ Fintype.card (GenBBVVert ℓ c m wSize)) ∧
+      (IsTough G 2 → 42 ≤ Fintype.card (GenBBVVert ℓ c m wSize)) ∧
+      (∀ t : ℚ, 2 < t → IsTough G t → 59 ≤ Fintype.card (GenBBVVert ℓ c m wSize))) ∧
+    (Fintype.card (BBVLVert 1 3) = 25 ∧ ¬(bbvLGraph 1 3).IsHamiltonian ∧
+      IsTough (bbvLGraph 1 3) (3 / 2)) ∧
+    (Fintype.card (BBVLVert 2 5) = 42 ∧ ¬(bbvLGraph 2 5).IsHamiltonian ∧
+      IsTough (bbvLGraph 2 5) 2) ∧
+    (Fintype.card (BBVLVert 3 7) = 59 ∧ ¬(bbvLGraph 3 7).IsHamiltonian ∧
+      IsTough (bbvLGraph 3 7) (31 / 15) ∧ (2 : ℚ) < 31 / 15) := by
+  sorry
+/-- Gadgets on at most seven vertices always have a bad interior cut. -/
+theorem paper_gadget {V : Type*} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {u v : V}
+    (huv : u ≠ v) (hlo : 3 ≤ Fintype.card V) (hno : ¬HasHamiltonianPathBetween H u v) :
+    (Fintype.card V ≤ 5 →
+      ∃ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ ∧ S₀.card ≤ omegaPrime H u v S₀) ∧
+    (Fintype.card V ≤ 7 →
+      ∃ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ ∧ S₀.card + 1 ≤ 2 * omegaPrime H u v S₀) := by
+  sorry
+/-- The gadget `L` on eight vertices has no Hamiltonian path between its ports and every interior cut of it has at least twice as many vertices as interior components. -/
+theorem paper_gadgetL : ¬HasHamiltonianPathBetween bbvGadgetL 0 1 ∧
+    BBVInteriorCutCond bbvGadgetL 0 1 := by
+  sorry
+/-- Chvátal's split graphs: order, toughness, and the exact subtour optimum `n + 1/2`. -/
+theorem paper_split {ℓ : ℕ} (hℓ : 1 ≤ ℓ) : Fintype.card (ChvatalSplitVert ℓ) = 5 * ℓ + 2 ∧
+    ¬(ChvatalSplit ℓ).IsHamiltonian ∧ IsTough (ChvatalSplit ℓ) ((3 * (ℓ : ℚ)) / (2 * (ℓ : ℚ) + 1)) ∧
+    (∀ t : ℚ, IsTough (ChvatalSplit ℓ) t → t ≤ (3 * (ℓ : ℚ)) / (2 * (ℓ : ℚ) + 1)) ∧
+    (∃ f, IsBoundedSEP (ChvatalSplit ℓ) f ∧
+      totalWeight (ChvatalSplit ℓ) f = (5 * (ℓ : ℚ) + 2) + 1 / 2) ∧
+    (∀ f, IsUnboundedSEP (ChvatalSplit ℓ) f →
+      (5 * (ℓ : ℚ) + 2) + 1 / 2 ≤ totalWeight (ChvatalSplit ℓ) f) ∧
+    (¬∃ f, IsSEPPolytope (ChvatalSplit ℓ) f) := by
+  sorry
+/-- The Petersen graph: non-Hamiltonian, toughness exactly `4/3`, fractionally Hamiltonian. -/
+theorem paper_petersen : ¬petersenGraph.IsHamiltonian ∧ IsTough petersenGraph (4 / 3) ∧
+    (∀ t : ℚ, IsTough petersenGraph t → t ≤ 4 / 3) ∧
+    ∃ f : Sym2 (Fin 10) → ℚ, IsSEPPolytope petersenGraph f := by
+  sorry
+/-- A tree representation of `G` with host tree `T`: each vertex `x` of `G` is assigned a nonempty connected subtree `sub x ⊆ V(T)`, and distinct vertices are adjacent iff their subtrees intersect. -/
 structure TreeRep {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
     (G : SimpleGraph V) (T : SimpleGraph W) where
   isTree : T.IsTree
@@ -332,43 +484,20 @@ structure TreeRep {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [Decidab
   sub_nonempty : ∀ x : V, (sub x).Nonempty
   sub_conn : ∀ x : V, (T.induce (sub x : Set W)).Connected
   adj_iff : ∀ x y : V, x ≠ y → (G.Adj x y ↔ ¬Disjoint (sub x) (sub y))
+/-- The bag of a host-tree node `z`: the set of vertices of `G` whose subtree contains `z`. -/
 def TreeRep.bag {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
     {G : SimpleGraph V} {T : SimpleGraph W} (rep : TreeRep G T) (z : W) : Finset V :=
   Finset.univ.filter (fun x : V => z ∈ rep.sub x)
-structure TreeHypergraphSystem {W : Type*} [Fintype W] [DecidableEq W]
-    (T : SimpleGraph W) [DecidableRel T.Adj] (U : Type*) [Fintype U] [DecidableEq U] where
-  sub : U → Finset W
-  sub_nonempty : ∀ x : U, (sub x).Nonempty
-  sub_conn : ∀ x : U, (T.induce (sub x : Set W)).Connected
-  edges : Sym2 W → Finset (Finset U)
-  edges_valid : ∀ e ∈ T.edgeFinset, ∀ h ∈ edges e,
-    (∃ x : U, h = {x} ∧ ∀ w : W, w ∈ e → w ∈ sub x) ∨
-    (∃ x y : U, x ≠ y ∧ h = {x, y} ∧
-      ∃ t u : W, e = s(t, u) ∧ t ∈ sub x ∧ u ∈ sub y)
-  loop_complete : ∀ e ∈ T.edgeFinset, ∀ x : U,
-    (∀ w : W, w ∈ e → w ∈ sub x) → ({x} : Finset U) ∈ edges e
-def TreeHypergraphSystem.unionEdges {W U : Type*} [Fintype W] [DecidableEq W]
-    [Fintype U] [DecidableEq U] {T : SimpleGraph W} [DecidableRel T.Adj]
-    (sys : TreeHypergraphSystem T U) (X : Finset (Sym2 W)) : Finset (Finset U) :=
-  X.biUnion sys.edges
-def HasMatchingOfSize {U : Type*} [DecidableEq U] (H : Finset (Finset U)) (k : ℕ) : Prop :=
-  ∃ M : Finset (Finset U), M ⊆ H ∧ k ≤ M.card ∧ (M : Set (Finset U)).PairwiseDisjoint id
-def HasQSDR {W U : Type*} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U]
-    {T : SimpleGraph W} [DecidableRel T.Adj]
-    (sys : TreeHypergraphSystem T U) (q : Sym2 W → ℕ) : Prop :=
-  ∃ M : Sym2 W → Finset (Finset U),
-    (∀ e ∈ T.edgeFinset, M e ⊆ sys.edges e ∧ (M e).card = q e) ∧
-    (∀ e ∈ T.edgeFinset, (M e : Set (Finset U)).PairwiseDisjoint id) ∧
-    (∀ e₁ ∈ T.edgeFinset, ∀ e₂ ∈ T.edgeFinset, e₁ ≠ e₂ →
-      ∀ h₁ ∈ M e₁, ∀ h₂ ∈ M e₂, Disjoint h₁ h₂)
-def HuangTheorem1_1 : Prop :=
-  ∀ (m k : ℕ) (T : SimpleGraph (Fin m)) [DecidableRel T.Adj],
-    T.IsTree →
-    ∀ (sys : TreeHypergraphSystem T (Fin k)) (q : Sym2 (Fin m) → ℕ),
-      (∀ e ∈ T.edgeFinset, 1 ≤ q e) →
-      (∀ X : Finset (Sym2 (Fin m)), X ⊆ T.edgeFinset →
-        HasMatchingOfSize (sys.unionEdges X) (∑ e ∈ X, q e)) →
-      HasQSDR sys q
+/-- **Lemma `lem:host`**: Every graph with a tree representation whose host tree has `L` leaves and `b` branch vertices admits a reduced tree representation on `Fin n` with at most `L` leaves and at most `b` branch vertices in which no bag is contained in an adjacent node's bag; in particular, if `2 ≤ n`, every leaf `z` satisfies `rep'.sub x = {z}` for some `x : V`. -/
+theorem exists_reduced_treeRep {V W : Type*} [Fintype V] [DecidableEq V]
+    [Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [DecidableRel T.Adj]
+    (rep : TreeRep G T) :
+    ∃ (n : ℕ) (T' : SimpleGraph (Fin n)) (_ : DecidableRel T'.Adj) (rep' : TreeRep G T'),
+      leafCount T' ≤ leafCount T ∧ branchCount T' ≤ branchCount T ∧
+      (∀ y z : Fin n, T'.Adj y z → ¬(rep'.bag z ⊆ rep'.bag y)) ∧
+      (2 ≤ n → ∀ z : Fin n, T'.degree z = 1 → ∃ x : V, rep'.sub x = {z}) := by
+  sorry
+/-- Base tree extracted from a reduced tree representation of a non-complete chordal graph `G`. -/
 structure BaseTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) where
   n : ℕ
   T : SimpleGraph (Fin n)
@@ -388,17 +517,23 @@ structure BaseTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) w
   adj_bridge : ∀ x y : V, G.Adj x y →
     ¬Disjoint (Q x) (Q y) ∨
       ∃ t u : Fin n, T.Adj t u ∧ t ∈ Q x ∧ u ∈ Q y ∧ x ∉ I ∧ y ∉ I
-instance instBaseTreeDecT {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
-    (bt : BaseTree G) : DecidableRel bt.T.Adj := bt.decT
+/-- The host tree's adjacency decision procedure, registered as an instance. -/
+instance BaseTree.instDecidableRelT {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    (bt : BaseTree G) : DecidableRel bt.T.Adj :=
+  bt.decT
+/-- The gray edges of a base tree: edges whose two endpoints form `Q i` for some `i ∈ I`. -/
 def BaseTree.E_gray {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) : Finset (Sym2 (Fin bt.n)) :=
   bt.T.edgeFinset.filter (fun e => ∃ i ∈ bt.I, ∀ w : Fin bt.n, w ∈ bt.Q i ↔ w ∈ e)
+/-- The black edges of a base tree: `E(T) \ E_gray`. -/
 def BaseTree.E_black {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) : Finset (Sym2 (Fin bt.n)) :=
   bt.T.edgeFinset \ bt.E_gray
+/-- The set `U = V \ I` of non-`I` vertices. -/
 def BaseTree.U {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) : Finset V :=
   Finset.univ \ bt.I
+/-- Every gray edge of a base tree has a unique owner `i ∈ bt.I` with `∀ w, w ∈ Q i ↔ w ∈ e`. -/
 theorem BaseTree.existsUnique_grayOwner {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) {e : Sym2 (Fin bt.n)} (he : e ∈ bt.E_gray) :
     ∃! i : V, i ∈ bt.I ∧ ∀ w : Fin bt.n, w ∈ bt.Q i ↔ w ∈ e := by
@@ -413,203 +548,138 @@ theorem BaseTree.existsUnique_grayOwner {V : Type*} [Fintype V] [DecidableEq V] 
     have ha_i : a ∈ bt.Q i := (hiQ a).mpr (Sym2.mem_mk_left a b)
     have ha_j : a ∈ bt.Q j := (hjQ a).mpr (Sym2.mem_mk_left a b)
     exact Finset.disjoint_left.mp (bt.I_disj j hjI i hiI hji) ha_j ha_i
+/-- The unique vertex `i_e ∈ I` owning a gray edge `e`. -/
 noncomputable def BaseTree.grayOwner {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     (bt : BaseTree G) (e : {e // e ∈ bt.E_gray}) : V :=
   (bt.existsUnique_grayOwner e.2).exists.choose
+/-- A tree-structured hypergraph system on a finite tree `T` with ground set `U` (Huang `arXiv:2608.10193v2`, Definition / Theorem 1.1): each element `x : U` owns a nonempty connected subtree `sub x` of `T`, and each tree edge `e` carries a hypergraph `edges e` on `U` whose loops are precisely the `{x}` with both ends of `e` in `sub x`, and whose other hyperedges are pairs `{x, y}` (`x ≠ y`) straddling `e`. -/
+structure TreeHypergraphSystem {W : Type*} [Fintype W] [DecidableEq W]
+    (T : SimpleGraph W) [DecidableRel T.Adj] (U : Type*) [Fintype U] [DecidableEq U] where
+  sub : U → Finset W
+  sub_nonempty : ∀ x : U, (sub x).Nonempty
+  sub_conn : ∀ x : U, (T.induce (sub x : Set W)).Connected
+  edges : Sym2 W → Finset (Finset U)
+  edges_valid : ∀ e ∈ T.edgeFinset, ∀ h ∈ edges e,
+    (∃ x : U, h = {x} ∧ ∀ w : W, w ∈ e → w ∈ sub x) ∨
+    (∃ x y : U, x ≠ y ∧ h = {x, y} ∧
+      ∃ t u : W, e = s(t, u) ∧ t ∈ sub x ∧ u ∈ sub y)
+  loop_complete : ∀ e ∈ T.edgeFinset, ∀ x : U,
+    (∀ w : W, w ∈ e → w ∈ sub x) → ({x} : Finset U) ∈ edges e
+/-- Union `𝒜(X) = ⋃_{e ∈ X} A_e` of hyperedges over a subset `X` of edges of `T`. -/
+def TreeHypergraphSystem.unionEdges {W U : Type*} [Fintype W] [DecidableEq W]
+    [Fintype U] [DecidableEq U] {T : SimpleGraph W} [DecidableRel T.Adj]
+    (sys : TreeHypergraphSystem T U) (X : Finset (Sym2 W)) : Finset (Finset U) :=
+  X.biUnion sys.edges
+/-- A hypergraph `H` on `U` has a matching of size at least `k`. -/
+def HasMatchingOfSize {U : Type*} [DecidableEq U] (H : Finset (Finset U)) (k : ℕ) : Prop :=
+  ∃ M : Finset (Finset U), M ⊆ H ∧ k ≤ M.card ∧ (M : Set (Finset U)).PairwiseDisjoint id
+/-- A `q`-SDR of a tree-structured hypergraph system: a choice of `q(e)` hyperedges from each `A_e` (`e ∈ E(T)`) such that all chosen hyperedges across all edges are pairwise disjoint. -/
+def HasQSDR {W U : Type*} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U]
+    {T : SimpleGraph W} [DecidableRel T.Adj]
+    (sys : TreeHypergraphSystem T U) (q : Sym2 W → ℕ) : Prop :=
+  ∃ M : Sym2 W → Finset (Finset U),
+    (∀ e ∈ T.edgeFinset, M e ⊆ sys.edges e ∧ (M e).card = q e) ∧
+    (∀ e ∈ T.edgeFinset, (M e : Set (Finset U)).PairwiseDisjoint id) ∧
+    (∀ e₁ ∈ T.edgeFinset, ∀ e₂ ∈ T.edgeFinset, e₁ ≠ e₂ →
+      ∀ h₁ ∈ M e₁, ∀ h₂ ∈ M e₂, Disjoint h₁ h₂)
+/-- **Atomic external citation: Huang (2026), Theorem 1.1 (`arXiv:2608.10193v2`)**: A tree-structured hypergraph system on a finite tree `T` with multiplicities `q ≥ 1` admits a `q`-SDR if (and only if) for every edge subset `X ⊆ E(T)`, `⋃_{e ∈ X} A_e` has a matching of size at least `∑_{e ∈ X} q(e)`. Contains ZERO chordal/toughness/leafage glue. -/
+def HuangTheorem1_1 : Prop :=
+  ∀ (m k : ℕ) (T : SimpleGraph (Fin m)) [DecidableRel T.Adj],
+    T.IsTree →
+    ∀ (sys : TreeHypergraphSystem T (Fin k)) (q : Sym2 (Fin m) → ℕ),
+      (∀ e ∈ T.edgeFinset, 1 ≤ q e) →
+      (∀ X : Finset (Sym2 (Fin m)), X ⊆ T.edgeFinset →
+        HasMatchingOfSize (sys.unionEdges X) (∑ e ∈ X, q e)) →
+      HasQSDR sys q
+/-- The hyperedges `A_e` of `BaseTree.hypergraphSystem` at a tree edge `e`: the loops `{x}` with `e` inside `Q x`, and the pairs `{x, y}` of adjacent vertices straddling `e`. -/
+def BaseTree.hyperEdges {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) :
+    Finset (Finset {x : V // x ∈ bt.U \ Z}) :=
+  (Finset.univ.filter (fun x : {x : V // x ∈ bt.U \ Z} => ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1)).image
+    (fun x => {x}) ∪
+  ((Finset.univ ×ˢ Finset.univ).filter
+    (fun p : {x : V // x ∈ bt.U \ Z} × {x : V // x ∈ bt.U \ Z} =>
+      p.1 ≠ p.2 ∧ G.Adj p.1.1 p.2.1 ∧
+      ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q p.1.1 ∧ u ∈ bt.Q p.2.1)).image
+    (fun p => {p.1, p.2})
+/-- Validity of the hyperedges of `BaseTree.hypergraphSystem` (its `edges_valid` field): each is a loop `{x}` with `e` inside `Q x`, or a pair `{x, y}` straddling `e`. -/
+theorem BaseTree.hyperEdges_valid {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V)
+    (e : Sym2 (Fin bt.n)) (h : Finset {x : V // x ∈ bt.U \ Z}) (hh : h ∈ bt.hyperEdges Z e) :
+    (∃ x : {x : V // x ∈ bt.U \ Z}, h = {x} ∧ ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1) ∨
+    (∃ x y : {x : V // x ∈ bt.U \ Z}, x ≠ y ∧ h = {x, y} ∧
+      ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q x.1 ∧ u ∈ bt.Q y.1) := by
+  rcases Finset.mem_union.mp hh with h1 | h2
+  · rcases Finset.mem_image.mp h1 with ⟨x, hx, rfl⟩
+    exact Or.inl ⟨x, rfl, (Finset.mem_filter.mp hx).2⟩
+  · rcases Finset.mem_image.mp h2 with ⟨p, hp, rfl⟩
+    rcases (Finset.mem_filter.mp hp).2 with ⟨hne, _, t, u, htu, ht, hu⟩
+    exact Or.inr ⟨p.1, p.2, hne, rfl, t, u, htu, ht, hu⟩
+/-- Loop completeness of the hyperedges (the `loop_complete` field). -/
+theorem BaseTree.hyperEdges_loop {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V)
+    (e : Sym2 (Fin bt.n)) (x : {x : V // x ∈ bt.U \ Z})
+    (hx : ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1) : ({x} : Finset _) ∈ bt.hyperEdges Z e :=
+  Finset.mem_union_left _ (Finset.mem_image.mpr ⟨x,
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩, rfl⟩)
+/-- The canonical chordal tree-structured hypergraph system `(A_e)_{e ∈ E(T)}` on `U \ Z` built from a `BaseTree G`, deleting any forbidden subset `Z ⊆ U`. -/
 def BaseTree.hypergraphSystem {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V) :
     TreeHypergraphSystem bt.T {x : V // x ∈ bt.U \ Z} where
   sub := fun x => bt.Q x.1
   sub_nonempty := fun x => bt.Q_nonempty x.1
   sub_conn := fun x => bt.Q_conn x.1
-  edges := fun e =>
-    (Finset.univ.filter (fun x : {x : V // x ∈ bt.U \ Z} => ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1)).image
-      (fun x => {x}) ∪
-    ((Finset.univ ×ˢ Finset.univ).filter
-      (fun p : {x : V // x ∈ bt.U \ Z} × {x : V // x ∈ bt.U \ Z} =>
-        p.1 ≠ p.2 ∧ G.Adj p.1.1 p.2.1 ∧
-        ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q p.1.1 ∧ u ∈ bt.Q p.2.1)).image
-      (fun p => {p.1, p.2})
-  edges_valid := fun e _ h hh =>
-    Or.elim (Finset.mem_union.mp hh)
-      (fun h1 => Exists.elim (Finset.mem_image.mp h1) (fun x hx =>
-        Or.inl ⟨x, hx.2.symm, (Finset.mem_filter.mp hx.1).2⟩))
-      (fun h2 => Exists.elim (Finset.mem_image.mp h2) (fun p hp =>
-        Exists.elim (Finset.mem_filter.mp hp.1).2.2.2 (fun t ht =>
-          Exists.elim ht (fun u hu =>
-            Or.inr ⟨p.1, p.2, (Finset.mem_filter.mp hp.1).2.1, hp.2.symm, t, u, hu.1, hu.2.1, hu.2.2⟩))))
-  loop_complete := fun e _ x hx =>
-    Finset.mem_union_left _ (Finset.mem_image.mpr ⟨x,
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩, rfl⟩)
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def HasHamiltonianPath (G : SimpleGraph V) : Prop :=
-  ∃ u v : V, HasHamiltonianPathBetween G u v
-end
-theorem sharpBranchOf_lt (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : min (L - 3) (k.val - 1) < L - 2 := by sorry
-def sharpBranchOf (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : Fin (L - 2) :=
-  ⟨min (L - 3) (k.val - 1), sharpBranchOf_lt L hL k⟩
-def sharpTreeAdj (L : ℕ) (hL : 3 ≤ L) :
-    (Fin (L - 2) ⊕ (Fin L × Fin 3)) → (Fin (L - 2) ⊕ (Fin L × Fin 3)) → Prop
-  | .inl i, .inl j => (i.val + 1 = j.val) ∨ (j.val + 1 = i.val)
-  | .inl i, .inr (k, p) => p = 0 ∧ i = sharpBranchOf L hL k
-  | .inr (k, p), .inl i => p = 0 ∧ i = sharpBranchOf L hL k
-  | .inr (k₁, p₁), .inr (k₂, p₂) =>
-      k₁ = k₂ ∧ ((p₁ = 0 ∧ p₂ = 1) ∨ (p₁ = 1 ∧ p₂ = 0) ∨ (p₁ = 1 ∧ p₂ = 2) ∨ (p₁ = 2 ∧ p₂ = 1))
-theorem sharpTree_symm (L : ℕ) (hL : 3 ≤ L) : Symmetric (sharpTreeAdj L hL) := by sorry
-theorem sharpTree_loopless (L : ℕ) (hL : 3 ≤ L) : Std.Irrefl (sharpTreeAdj L hL) := by sorry
-def sharpTree (L : ℕ) (hL : 3 ≤ L) : SimpleGraph (Fin (L - 2) ⊕ (Fin L × Fin 3)) where
-  Adj := sharpTreeAdj L hL
-  symm := ⟨sharpTree_symm L hL⟩
-  loopless := sharpTree_loopless L hL
-instance instDecidableRelSharpTree (L : ℕ) (hL : 3 ≤ L) :
-    DecidableRel (sharpTree L hL).Adj := fun x y =>
-  Sum.casesOn x
-    (fun i => Sum.casesOn y
-      (fun j => inferInstanceAs (Decidable ((i.val + 1 = j.val) ∨ (j.val + 1 = i.val))))
-      (fun kp => inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))))
-    (fun kp => Sum.casesOn y
-      (fun i => inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1)))
-      (fun kp2 => inferInstanceAs (Decidable (kp.1 = kp2.1 ∧
-        ((kp.2 = 0 ∧ kp2.2 = 1) ∨ (kp.2 = 1 ∧ kp2.2 = 0) ∨
-         (kp.2 = 1 ∧ kp2.2 = 2) ∨ (kp.2 = 2 ∧ kp2.2 = 1))))))
-abbrev HybridVert (ℓ a b : ℕ) := Fin ℓ ⊕ (Fin a × Fin 7) ⊕ (Fin b × Fin 2)
-theorem neZero7 : NeZero 7 := ⟨Nat.succ_ne_zero 6⟩
-theorem neZero2 : NeZero 2 := ⟨Nat.succ_ne_zero 1⟩
-def hybridAdj {ℓ a b : ℕ} (x y : HybridVert ℓ a b) : Prop :=
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => k₁ ≠ k₂) (fun _ => True))
-    (fun r₁ => Sum.casesOn r₁
-      (fun iu₁ => Sum.casesOn y (fun _ => True)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))
-          (fun ip₂ => (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))
-      (fun ip₁ => Sum.casesOn y (fun _ => True)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))
-          (fun ip₂ => if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))
-theorem HybridGraph_symm (ℓ a b : ℕ) : Symmetric (@hybridAdj ℓ a b) := by sorry
-theorem HybridGraph_loopless (ℓ a b : ℕ) : Std.Irrefl (@hybridAdj ℓ a b) := by sorry
-def HybridGraph (ℓ a b : ℕ) : SimpleGraph (HybridVert ℓ a b) where
-  Adj := hybridAdj
-  symm := ⟨HybridGraph_symm ℓ a b⟩
-  loopless := HybridGraph_loopless ℓ a b
-instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph ℓ a b).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun r₁ => Sum.casesOn r₁
-      (fun iu₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
-          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))))
-      (fun ip₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
-          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))))
-abbrev HybridTreeVert (a b : ℕ) := Unit ⊕ (Fin a × Fin 4) ⊕ Fin b
-def hybridTreeAdj {a b : ℕ} (x y : HybridTreeVert a b) : Prop :=
-  Sum.casesOn x
-    (fun _ => Sum.casesOn y (fun _ => False)
-      (fun r₂ => Sum.casesOn r₂ (fun it₂ => it₂.2 = 0) (fun _ => True)))
-    (fun r₁ => Sum.casesOn r₁
-      (fun it₁ => Sum.casesOn y (fun _ => it₁.2 = 0)
-        (fun r₂ => Sum.casesOn r₂
-          (fun it₂ => it₁.1 = it₂.1 ∧
-            ((it₁.2 = 0 ∧ it₂.2 = 1) ∨ (it₁.2 = 1 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 0 ∧ it₂.2 = 2) ∨ (it₁.2 = 2 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 2 ∧ it₂.2 = 3) ∨ (it₁.2 = 3 ∧ it₂.2 = 2)))
-          (fun _ => False)))
-      (fun _ => Sum.casesOn y (fun _ => True) (fun _ => False)))
-theorem HybridHostTree_symm (a b : ℕ) : Symmetric (@hybridTreeAdj a b) := by sorry
-theorem HybridHostTree_loopless (a b : ℕ) : Std.Irrefl (@hybridTreeAdj a b) := by sorry
-def HybridHostTree (a b : ℕ) : SimpleGraph (HybridTreeVert a b) where
-  Adj := hybridTreeAdj
-  symm := ⟨HybridHostTree_symm a b⟩
-  loopless := HybridHostTree_loopless a b
-instance instDecidableRelHybridHostTree (a b : ℕ) : DecidableRel (HybridHostTree a b).Adj := fun x y =>
-  Sum.casesOn x
-    (fun _ => Sum.casesOn y (fun _ => isFalse id)
-      (fun r₂ => Sum.casesOn r₂ (fun it₂ => inferInstanceAs (Decidable (it₂.2 = 0))) (fun _ => isTrue trivial)))
-    (fun r₁ => Sum.casesOn r₁
-      (fun it₁ => Sum.casesOn y (fun _ => inferInstanceAs (Decidable (it₁.2 = 0)))
-        (fun r₂ => Sum.casesOn r₂
-          (fun it₂ => inferInstanceAs (Decidable (it₁.1 = it₂.1 ∧
-            ((it₁.2 = 0 ∧ it₂.2 = 1) ∨ (it₁.2 = 1 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 0 ∧ it₂.2 = 2) ∨ (it₁.2 = 2 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 2 ∧ it₂.2 = 3) ∨ (it₁.2 = 3 ∧ it₂.2 = 2)))))
-          (fun _ => isFalse id)))
-      (fun _ => Sum.casesOn y (fun _ => isTrue trivial) (fun _ => isFalse id)))
-def hybridTableRow (L : ℕ) : (ℕ × ℕ × ℕ) × ℕ × ℚ :=
-  match L with
-  | 3 => ((1, 0, 3), 7, 1)
-  | 4 => ((1, 1, 2), 12, 1)
-  | 5 => ((2, 0, 5), 12, 6 / 5)
-  | 6 => ((1, 3, 0), 22, 4 / 3)
-  | 7 => ((3, 0, 7), 17, 9 / 7)
-  | 8 => ((2, 3, 2), 27, 4 / 3)
-  | 9 => ((2, 4, 1), 32, 3 / 2)
-  | 10 => ((2, 5, 0), 37, 17 / 11)
-  | 11 => ((3, 4, 3), 37, 3 / 2)
-  | 12 => ((3, 5, 2), 42, 20 / 13)
-  | 13 => ((3, 6, 1), 47, 11 / 7)
-  | 14 => ((3, 7, 0), 52, 8 / 5)
-  | _ => ((1, 0, 3), 7, 1)
-section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-def IsKConnected (G : SimpleGraph V) (k : ℕ) : Prop :=
-  k + 1 ≤ Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce (S : Set V)ᶜ).Connected
-end
-def path3Graph : SimpleGraph (Fin 3) := graphOfEdgeList 3 [(0, 1), (1, 2)]
-instance instDecidableRelPath3Graph : DecidableRel path3Graph.Adj := instDecidableRelGraphOfEdgeList 3 [(0, 1), (1, 2)]
-def path4Graph : SimpleGraph (Fin 4) := graphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]
-instance instDecidableRelPath4Graph : DecidableRel path4Graph.Adj := instDecidableRelGraphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]
-def k23Graph : SimpleGraph (Fin 5) :=
-  graphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
-instance instDecidableRelK23Graph : DecidableRel k23Graph.Adj := instDecidableRelGraphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
-def w6Graph : SimpleGraph (Fin 6) :=
-  graphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]
-instance instDecidableRelW6Graph : DecidableRel w6Graph.Adj :=
-  instDecidableRelGraphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]
-abbrev Sp1Vert (m : ℕ) : Type := Fin 3 ⊕ Fin (4 + m)
-def sp1Adj (m : ℕ) : Sp1Vert m → Sp1Vert m → Prop
-  | .inr u, .inr v => u ≠ v
-  | .inl j, .inr v => v.val = 0 ∨ v.val = j.val + 1
-  | .inr v, .inl j => v.val = 0 ∨ v.val = j.val + 1
-  | .inl _, .inl _ => False
-theorem sp1Family_symm (m : ℕ) : Symmetric (sp1Adj m) := by sorry
-theorem sp1Family_loopless (m : ℕ) : Std.Irrefl (sp1Adj m) := by sorry
-def sp1Family (m : ℕ) : SimpleGraph (Sp1Vert m) where
-  Adj := sp1Adj m
-  symm := ⟨sp1Family_symm m⟩
-  loopless := sp1Family_loopless m
-instance instDecidableRelSp1Family (m : ℕ) : DecidableRel (sp1Family m).Adj := fun u v =>
-  Sum.casesOn u
-    (fun j => Sum.casesOn v (fun _ => isFalse id) (fun w => inferInstanceAs (Decidable (w.val = 0 ∨ w.val = j.val + 1))))
-    (fun w => Sum.casesOn v (fun j => inferInstanceAs (Decidable (w.val = 0 ∨ w.val = j.val + 1))) (fun z => inferInstanceAs (Decidable (w ≠ z))))
-section
-variable {W : Type*} [Fintype W] [DecidableEq W]
-theorem paper_discharge {T : SimpleGraph W} [DecidableRel T.Adj]
-    (hT : T.IsTree) (hcard : 2 ≤ Fintype.card W)
-    {E_gray B F_gray : Finset (Sym2 W)}
-    (hgray : ValidGrayMatching T E_gray)
-    (hB_sub : B ⊆ T.edgeFinset) (hB_ne : B.Nonempty)
-    (hF_sub : F_gray ⊆ E_gray)
-    (hF_touch : ∀ g ∈ F_gray, ∃ b ∈ B, ∃ v : W, v ∈ g ∧ v ∈ b) :
-    let r := activeCompCount T B
-    let s := inactiveCompCount T B
-    let Q := 2 * B.card + F_gray.card
-    r + s = B.card + 1 ∧
-    2 ≤ r ∧ s + 2 ≤ r ∧ s ≤ branchCount T ∧ branchCount T + 2 ≤ leafCount T ∧
-    Q + 4 + leafIncidence T B ≤ 4 * r + s ∧ Q + 6 ≤ 5 * r ∧
-    Q + 4 ≤ 4 * r + branchCount T ∧ Q + 6 ≤ 4 * r + leafCount T := by
+  edges := bt.hyperEdges Z
+  edges_valid := fun e _ h hh => bt.hyperEdges_valid Z e h hh
+  loop_complete := fun e _ x hx => bt.hyperEdges_loop Z e x hx
+/-- **Lemma `lem:hall` (complete two-part statement)**: combines part (i) (`hall_failure_vertex_cover` specialized to `bt.hypergraphSystem ∅`) and part (ii) (`hall_separating_set_components`) into a single declaration. -/
+theorem paper_lem_hall {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) :
+    (∀ {F₀ : Finset (Sym2 (Fin bt.n))}, F₀ ⊆ bt.T.edgeFinset →
+      ∀ {q : Sym2 (Fin bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) →
+      ¬HasMatchingOfSize ((bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) →
+      ∃ C : Finset V, C ⊆ bt.U ∧ C.card ≤ (∑ e ∈ F₀, q e) - 1 ∧
+        ∀ h ∈ (bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, x.1 ∈ C) ∧
+    (∀ {C : Finset V}, C ⊆ bt.U → ∀ {B D : Finset (Sym2 (Fin bt.n))} (hB_sub : B ⊆ bt.E_black)
+      (_ : ∀ e ∈ bt.E_black, e ∈ B ↔ ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
+      (hD_sub : D ⊆ bt.E_gray)
+      (_ : ∀ e ∈ D, ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
+      (_ : ∀ d ∈ D, ∀ b ∈ B, ∀ w : Fin bt.n, w ∈ d → w ∉ b),
+      let D_owners : Finset V := (D.attach).image (fun d => bt.grayOwner ⟨d.1, hD_sub d.2⟩)
+      let S : Finset V := C ∪ D_owners
+      S.card = C.card + D.card ∧
+      activeCompCount bt.T B + D.card ≤ compAfterDelete G S) := by
   sorry
-end
-section
+/-- A base tree of a finite chordal, non-complete graph `G`: bundles an abstract `BaseTree G` with chordality (`HasPerfectEliminationOrdering G`) and non-completeness (`∃ x y : V, x ≠ y ∧ ¬G.Adj x y`), matching the exact hypothesis of Lemma `lem:hall` in the companion paper. -/
+structure ChordalBaseTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) where
+  bt : BaseTree G
+  chordal : HasPerfectEliminationOrdering G
+  not_complete : ∃ x y : V, x ≠ y ∧ ¬G.Adj x y
+/-- **Lemma `lem:hall` (exact chordal, non-complete bridge corollary)**: restricts the stronger abstract-`BaseTree` theorem `paper_lem_hall` to finite chordal, non-complete graphs carrying a base tree (`ChordalBaseTree G`). -/
+theorem paper_lem_hall_chordal {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] (cbt : ChordalBaseTree G) :
+    (∀ {F₀ : Finset (Sym2 (Fin cbt.bt.n))}, F₀ ⊆ cbt.bt.T.edgeFinset → ∀ {q : Sym2 (Fin cbt.bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) →
+      ¬HasMatchingOfSize ((cbt.bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) →
+      ∃ C : Finset V, C ⊆ cbt.bt.U ∧ C.card ≤ (∑ e ∈ F₀, q e) - 1 ∧ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, x.1 ∈ C) ∧
+    (∀ {C : Finset V}, C ⊆ cbt.bt.U → ∀ {B D : Finset (Sym2 (Fin cbt.bt.n))} (_ : B ⊆ cbt.bt.E_black)
+      (_ : ∀ e ∈ cbt.bt.E_black, e ∈ B ↔ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C) (hD_sub : D ⊆ cbt.bt.E_gray)
+      (_ : ∀ e ∈ D, ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C) (_ : ∀ d ∈ D, ∀ b ∈ B, ∀ w : Fin cbt.bt.n, w ∈ d → w ∉ b),
+      let D_owners : Finset V := (D.attach).image (fun d => cbt.bt.grayOwner ⟨d.1, hD_sub d.2⟩); let S : Finset V := C ∪ D_owners
+      S.card = C.card + D.card ∧ activeCompCount cbt.bt.T B + D.card ≤ compAfterDelete G S) := by sorry
+section SplicingAndSDR
 variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- **Lemma `lem:sdr`**: If the base-tree hypergraph system `(A_e)_{e ∈ E(T)}` has a `q`-SDR with `q(e) = 2` for black edges and `q(e) = 1` for gray edges, and `3 ≤ |V(G)|`, then `G` is Hamiltonian. -/
+theorem sdr_gives_isHamiltonian {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G)
+    (hcard : 3 ≤ Fintype.card V)
+    (hsdr : HasQSDR (bt.hypergraphSystem ∅) (fun e => if e ∈ bt.E_gray then 1 else 2)) :
+    G.IsHamiltonian := by
+  sorry
+end SplicingAndSDR
+section TheoremLeafage
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- **Main Theorem `thm:leafage` (Complete End-to-End Chordal Leafage Hamiltonicity & Hamilton-Connectedness)**, parameterized ONLY by the atomic external citation `HuangTheorem1_1` (`arXiv:2608.10193v2`, Theorem 1.1) with ZERO unformalized chordal/tree/SDR/Hall/discharging glue: Let `G` be a finite graph on `n ≥ 3` vertices admitting a tree representation `rep : TreeRep G T₀` whose host tree `T₀` has `L = leafCount T₀` leaves and `b = branchCount T₀` branch vertices. Then: - **(i)** If `G` is `4`-tough and (`L ≤ 6` or `b ≤ 4`), then `G` is Hamiltonian. - **(ii)** If `L ≥ 7` and `G` is `t`-tough with `t > 5 - 7 / L`, then `G` is Hamiltonian. - **(iii)** If `G` is `4`-tough and (`L ≤ 4` or `b ≤ 2`), then `G` is Hamilton-connected. - **(iv)** If `L ≥ 5` and `G` is `t`-tough with `t > 5 - 5 / L`, then `G` is Hamilton-connected. -/
 theorem paper_leafage {W : Type*} [Fintype W] [DecidableEq W]
     {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [DecidableRel T₀.Adj]
-    (hHuang : HuangTheorem1_1)
-    (rep : TreeRep G T₀) (hcard : 3 ≤ Fintype.card V) :
+    (hHuang : HuangTheorem1_1) (rep : TreeRep G T₀) (hcard : 3 ≤ Fintype.card V) :
     ((IsTough G 4 → (leafCount T₀ ≤ 6 ∨ branchCount T₀ ≤ 4) → G.IsHamiltonian) ∧
      (∀ t : ℚ, 7 ≤ leafCount T₀ → 5 - (7 : ℚ) / (leafCount T₀ : ℚ) < t → IsTough G t →
        G.IsHamiltonian) ∧
@@ -617,86 +687,79 @@ theorem paper_leafage {W : Type*} [Fintype W] [DecidableEq W]
      (∀ t : ℚ, 5 ≤ leafCount T₀ → 5 - (5 : ℚ) / (leafCount T₀ : ℚ) < t → IsTough G t →
        IsHamiltonConnected G)) := by
   sorry
-end
-section
+end TheoremLeafage
+section HamPathBasic
 variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- `G` is traceable (admits a Hamilton path between some pair of vertices, possibly equal when `|V| = 1`). -/
+def HasHamiltonianPath (G : SimpleGraph V) : Prop :=
+  ∃ u v : V, HasHamiltonianPathBetween G u v
+end HamPathBasic
+section TraceableMain
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- **Main Theorem `thm:trace` (Complete End-to-End Traceable Chordal Leafage Theorem)**, parameterized ONLY by the atomic external citation `HuangTheorem1_1` (`arXiv:2608.10193v2`, Theorem 1.1) with ZERO unformalized chordal/tree/contraction/discharging glue: Let `G` be a finite graph on `n ≥ 1` vertices admitting a tree representation `rep : TreeRep G T₀` whose host tree `T₀` has `L = leafCount T₀` leaves. Then: - **(i)** If `G` is `4`-tough and `L ≤ 11`, then `G` has a Hamilton path. - **(ii)** If `L ≥ 12` and `G` is `t`-tough with `t > 5 - 7 / (L - 5)`, then `G` has a Hamilton path. -/
 theorem paper_trace {W : Type*} [Fintype W] [DecidableEq W]
     {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [DecidableRel T₀.Adj]
-    (hHuang : HuangTheorem1_1)
-    (rep : TreeRep G T₀) (hcard : 1 ≤ Fintype.card V) :
+    (hHuang : HuangTheorem1_1) (rep : TreeRep G T₀) (hcard : 1 ≤ Fintype.card V) :
     (IsTough G 4 → leafCount T₀ ≤ 11 → HasHamiltonianPath G) ∧
     (∀ t : ℚ, 12 ≤ leafCount T₀ → 5 - (7 : ℚ) / ((leafCount T₀ : ℚ) - 5) < t → IsTough G t →
       HasHamiltonianPath G) := by
   sorry
+end TraceableMain
+/-- Range bound behind `sharpBranchOf`. -/
+theorem sharpBranchOf_lt (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : min (L - 3) (k.val - 1) < L - 2 := by
+  omega
+/-- Attachment branch vertex in `Fin (L - 2)` for neck `k : Fin L` (`L ≥ 3`). -/
+def sharpBranchOf (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : Fin (L - 2) :=
+  ⟨min (L - 3) (k.val - 1), sharpBranchOf_lt L hL k⟩
+/-- Adjacency relation on `Fin (L - 2) ⊕ (Fin L × Fin 3)` for the `prop:sharp` equality tree. -/
+def sharpTreeAdj (L : ℕ) (hL : 3 ≤ L) :
+    (Fin (L - 2) ⊕ (Fin L × Fin 3)) → (Fin (L - 2) ⊕ (Fin L × Fin 3)) → Prop
+  | .inl i, .inl j => (i.val + 1 = j.val) ∨ (j.val + 1 = i.val)
+  | .inl i, .inr (k, p) => p = 0 ∧ i = sharpBranchOf L hL k
+  | .inr (k, p), .inl i => p = 0 ∧ i = sharpBranchOf L hL k
+  | .inr (k₁, p₁), .inr (k₂, p₂) =>
+      k₁ = k₂ ∧ ((p₁ = 0 ∧ p₂ = 1) ∨ (p₁ = 1 ∧ p₂ = 0) ∨ (p₁ = 1 ∧ p₂ = 2) ∨ (p₁ = 2 ∧ p₂ = 1))
+/-- Symmetry of `sharpTreeAdj L hL` (the `symm` field of `sharpTree`). -/
+theorem sharpTree_symm (L : ℕ) (hL : 3 ≤ L) : Std.Symm (sharpTreeAdj L hL) :=
+  ⟨by
+    rintro (i | ⟨k₁, p₁⟩) (j | ⟨k₂, p₂⟩) h
+    · exact h.symm
+    · exact h
+    · exact h
+    · rcases h with ⟨rfl, h'⟩
+      refine ⟨rfl, ?_⟩; rcases h' with h1 | h2 | h3 | h4
+      · exact Or.inr (Or.inl ⟨h1.2, h1.1⟩)
+      · exact Or.inl ⟨h2.2, h2.1⟩
+      · exact Or.inr (Or.inr (Or.inr ⟨h3.2, h3.1⟩))
+      · exact Or.inr (Or.inr (Or.inl ⟨h4.2, h4.1⟩))⟩
+/-- Irreflexivity of `sharpTreeAdj L hL` (the `loopless` field of `sharpTree`). -/
+theorem sharpTree_irrefl (L : ℕ) (hL : 3 ≤ L) : Std.Irrefl (sharpTreeAdj L hL) :=
+  ⟨by
+    rintro (i | ⟨k, p⟩) h
+    · rcases h with h1 | h1 <;> omega
+    · rcases h with ⟨_, h'⟩
+      rcases h' with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> (rw [h1] at h2; cases h2)⟩
+section
+/-- The `(4 L - 2)`-vertex equality tree for Proposition `prop:sharp` (`L ≥ 3`). -/
+def sharpTree (L : ℕ) (hL : 3 ≤ L) : SimpleGraph (Fin (L - 2) ⊕ (Fin L × Fin 3)) :=
+  { Adj := sharpTreeAdj L hL, symm := sharpTree_symm L hL, loopless := sharpTree_irrefl L hL }
 end
-theorem paper_bbv_orders :
-    (∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} {G : SimpleGraph (GenBBVVert ℓ c m wSize)}
-      {portU portV : Fin m → Fin c}, IsGenBBVGraph G portU portV →
-      ¬G.IsHamiltonian ∧
-      (IsTough G (3 / 2) → 25 ≤ Fintype.card (GenBBVVert ℓ c m wSize)) ∧
-      (IsTough G 2 → 42 ≤ Fintype.card (GenBBVVert ℓ c m wSize)) ∧
-      (∀ t : ℚ, 2 < t → IsTough G t → 59 ≤ Fintype.card (GenBBVVert ℓ c m wSize))) ∧
-    (Fintype.card (BBVLVert 1 3) = 25 ∧ ¬(bbvLGraph 1 3).IsHamiltonian ∧
-      IsTough (bbvLGraph 1 3) (3 / 2)) ∧
-    (Fintype.card (BBVLVert 2 5) = 42 ∧ ¬(bbvLGraph 2 5).IsHamiltonian ∧
-      IsTough (bbvLGraph 2 5) 2) ∧
-    (Fintype.card (BBVLVert 3 7) = 59 ∧ ¬(bbvLGraph 3 7).IsHamiltonian ∧
-      IsTough (bbvLGraph 3 7) (31 / 15) ∧ (2 : ℚ) < 31 / 15) := by
-  sorry
-theorem paper_chordalBBV {ℓ m : ℕ} (hℓ : 1 ≤ ℓ) :
-    Fintype.card (ChordalBBVVert ℓ m) = ℓ + 7 * m ∧
-    HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧
-    (∀ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsUnboundedSEP (ChordalBBV ℓ m) f →
-      29 * (m : ℚ) / 4 ≤ totalWeight (ChordalBBV ℓ m) f) ∧
-    (2 * ℓ + 1 ≤ m → ¬(ChordalBBV ℓ m).IsHamiltonian ∧
-      ((∃ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsSEPPolytope (ChordalBBV ℓ m) f) ↔ m ≤ 4 * ℓ)) := by
-  sorry
-theorem paper_chordal_not_fractional (ε : ℚ) (hε : 0 < ε) :
-    ∃ ℓ m : ℕ, 2 ≤ ℓ ∧ m = 4 * ℓ + 1 ∧
-      HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧
-      IsTough (ChordalBBV ℓ m) (13 / 8 - ε) ∧
-      ¬∃ f : Sym2 (ChordalBBVVert ℓ m) → ℚ, IsSEPPolytope (ChordalBBV ℓ m) f := by
-  sorry
-theorem paper_split {ℓ : ℕ} (hℓ : 1 ≤ ℓ) :
-    Fintype.card (ChvatalSplitVert ℓ) = 5 * ℓ + 2 ∧
-    ¬(ChvatalSplit ℓ).IsHamiltonian ∧
-    IsTough (ChvatalSplit ℓ) ((3 * (ℓ : ℚ)) / (2 * (ℓ : ℚ) + 1)) ∧
-    (∀ t : ℚ, IsTough (ChvatalSplit ℓ) t → t ≤ (3 * (ℓ : ℚ)) / (2 * (ℓ : ℚ) + 1)) ∧
-    (∃ f, IsBoundedSEP (ChvatalSplit ℓ) f ∧
-      totalWeight (ChvatalSplit ℓ) f = (5 * (ℓ : ℚ) + 2) + 1 / 2) ∧
-    (∀ f, IsUnboundedSEP (ChvatalSplit ℓ) f →
-      (5 * (ℓ : ℚ) + 2) + 1 / 2 ≤ totalWeight (ChvatalSplit ℓ) f) ∧
-    (¬∃ f, IsSEPPolytope (ChvatalSplit ℓ) f) := by
-  sorry
-theorem paper_small_order_census_maxlean :
-    -- (1) Unconditional exact upper bounds for n = 3..9:
-    (∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ},
-      ¬G.IsHamiltonian → IsTough G t →
-      (Fintype.card V = 3 → t ≤ 1 / 2) ∧
-      (Fintype.card V = 4 → t ≤ 1 / 2) ∧
-      (Fintype.card V = 5 → t ≤ 2 / 3) ∧
-      (Fintype.card V = 6 → t ≤ 2 / 3) ∧
-      (Fintype.card V = 7 → t ≤ 1) ∧
-      (Fintype.card V = 8 → t ≤ 1) ∧
-      (Fintype.card V = 9 → t ≤ 1)) ∧
-    -- (2) Exact non-Hamiltonian witnesses for ALL n = 3..11 (and all n ≥ 7):
-    (¬path3Graph.IsHamiltonian ∧ IsTough path3Graph (1 / 2) ∧ ∀ t, IsTough path3Graph t → t ≤ 1 / 2) ∧
-    (¬path4Graph.IsHamiltonian ∧ IsTough path4Graph (1 / 2) ∧ ∀ t, IsTough path4Graph t → t ≤ 1 / 2) ∧
-    (¬k23Graph.IsHamiltonian ∧ IsTough k23Graph (2 / 3) ∧ ∀ t, IsTough k23Graph t → t ≤ 2 / 3) ∧
-    (¬w6Graph.IsHamiltonian ∧ IsTough w6Graph (2 / 3) ∧ ∀ t, IsTough w6Graph t → t ≤ 2 / 3) ∧
-    (∀ m : ℕ, Fintype.card (Sp1Vert m) = 7 + m ∧ ¬(sp1Family m).IsHamiltonian ∧
-      IsTough (sp1Family m) 1 ∧ ∀ t, IsTough (sp1Family m) t → t ≤ 1) ∧
-    (¬petersenGraph.IsHamiltonian ∧ IsTough petersenGraph (4 / 3) ∧
-      ∀ t, IsTough petersenGraph t → t ≤ 4 / 3) ∧
-    -- (3) Unconditional structural reduction for n = 10, 11:
-    (∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ},
-      (Fintype.card V = 10 ∨ Fintype.card V = 11) → ¬G.IsHamiltonian → IsTough G t → 1 < t →
-      IsKConnected G 3 ∧ (∀ v : V, 3 ≤ G.degree v) ∧
-      (∃ I : Finset V, IsIndepFinset G I ∧ 4 ≤ I.card) ∧
-      (∀ I : Finset V, IsIndepFinset G I → 2 * I.card < Fintype.card V) ∧ t ≤ 3 / 2) := by
-  sorry
-theorem paper_sharp_discharging (L : ℕ) (hL : 3 ≤ L) :
-    let T := sharpTree L hL
+instance instDecidableRelSharpTree (L : ℕ) (hL : 3 ≤ L) :
+    DecidableRel (sharpTree L hL).Adj := fun x y => by
+  cases x with
+  | inl i =>
+    cases y with
+    | inl j => exact inferInstanceAs (Decidable ((i.val + 1 = j.val) ∨ (j.val + 1 = i.val)))
+    | inr kp => exact inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))
+  | inr kp =>
+    cases y with
+    | inl i => exact inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))
+    | inr kp2 =>
+      exact inferInstanceAs (Decidable (kp.1 = kp2.1 ∧
+        ((kp.2 = 0 ∧ kp2.2 = 1) ∨ (kp.2 = 1 ∧ kp2.2 = 0) ∨
+         (kp.2 = 1 ∧ kp2.2 = 2) ∨ (kp.2 = 2 ∧ kp2.2 = 1))))
+/-- **Proposition `prop:sharp` (`paper_sharp_discharging`)**: For every `L ≥ 3`, `sharpTree L hL` is a tree with `L` leaves and `L - 2` branch vertices, carrying a `ValidGrayMatching` `E_gray`, a nonempty black cut `B` (`|B| = 2 L - 3`), and `F_gray = E_gray` (`|F_gray| = L`) with `leafIncidence = 0`, `r = L`, `s = L - 2`, and exact equality `Q = 5 r - 6 = 4 r + s - 4 = 4 r + b - 4 = 4 r + L - 6`. -/
+theorem paper_sharp_discharging (L : ℕ) (hL : 3 ≤ L) : let T := sharpTree L hL
     ∃ (E_gray B F_gray : Finset (Sym2 (Fin (L - 2) ⊕ (Fin L × Fin 3)))),
       T.IsTree ∧
       leafCount T = L ∧
@@ -716,123 +779,128 @@ theorem paper_sharp_discharging (L : ℕ) (hL : 3 ≤ L) :
       let Q := 2 * B.card + F_gray.card
       Q = 5 * r - 6 ∧ Q = 4 * r + s - 4 ∧ Q = 4 * r + b - 4 ∧ Q = 4 * r + L - 6 := by
   sorry
-theorem exists_reduced_treeRep {V W : Type*} [Fintype V] [DecidableEq V]
-    [Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [DecidableRel T.Adj]
-    (rep : TreeRep G T) :
-    ∃ (n : ℕ) (T' : SimpleGraph (Fin n)) (_ : DecidableRel T'.Adj) (rep' : TreeRep G T'),
-      leafCount T' ≤ leafCount T ∧
-      branchCount T' ≤ branchCount T ∧
-      (∀ y z : Fin n, T'.Adj y z → ¬(rep'.bag z ⊆ rep'.bag y)) ∧
-      (2 ≤ n → ∀ z : Fin n, T'.degree z = 1 → ∃ x : V, rep'.sub x = {z}) := by
-  sorry
-theorem hall_separating_set_components {V : Type*} [Fintype V] [DecidableEq V]
-    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G)
-    {C : Finset V} (hCU : C ⊆ bt.U)
-    {B D : Finset (Sym2 (Fin bt.n))}
-    (hB_sub : B ⊆ bt.E_black)
-    (hB_def : ∀ e ∈ bt.E_black, e ∈ B ↔
-      ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
-    (hD_sub : D ⊆ bt.E_gray)
-    (hD_hit : ∀ e ∈ D, ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
-    (hD_disj_B : ∀ d ∈ D, ∀ b ∈ B, ∀ w : Fin bt.n, w ∈ d → w ∉ b) :
-    let D_owners : Finset V := (D.attach).image (fun d => bt.grayOwner ⟨d.1, hD_sub d.2⟩)
-    let S : Finset V := C ∪ D_owners
-    S.card = C.card + D.card ∧
-    activeCompCount bt.T B + D.card ≤ compAfterDelete G S := by
-  sorry
-theorem hall_failure_vertex_cover {W U : Type*} [Fintype W] [DecidableEq W]
-    [Fintype U] [DecidableEq U] {T : SimpleGraph W} [DecidableRel T.Adj]
-    (hT : T.IsTree) (sys : TreeHypergraphSystem T U)
-    {F₀ : Finset (Sym2 W)} (hF₀ : F₀ ⊆ T.edgeFinset) {k : ℕ}
-    (hno : ¬HasMatchingOfSize (sys.unionEdges F₀) k) :
-    ∃ C : Finset U, C.card < k ∧ ∀ h ∈ sys.unionEdges F₀, ¬Disjoint C h := by
-  sorry
+/-- Vertex type of `H(ℓ, a, b)`: apex clique `K` (`Fin ℓ`), `a` copies of `bbvGadgetM` (`Fin a × Fin 7`), and `b` copies of the port-leaf edge `{p, i}` (`Fin b × Fin 2`, where `0 = port p`, `1 = leaf i`). -/
+abbrev HybridVert (ℓ a b : ℕ) := Fin ℓ ⊕ (Fin a × Fin 7) ⊕ (Fin b × Fin 2)
+/-- Adjacency predicate of `HybridGraph ℓ a b`: - `K` is a clique joined to all other vertices; - all ports across all copies are pairwise adjacent; - each `M`-copy carries `bbvGadgetM`, each edge-copy carries the edge `(0, 1)`. -/
+def hybridAdj {ℓ a b : ℕ} : HybridVert ℓ a b → HybridVert ℓ a b → Prop
+  | .inl k₁, .inl k₂ => k₁ ≠ k₂
+  | .inl _, .inr _ => True
+  | .inr _, .inl _ => True
+  | .inr (.inl (i, u)), .inr (.inl (j, v)) =>
+      if i = j then bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
+  | .inr (.inl (_, u)), .inr (.inr (_, p)) => (u = 0 ∨ u = 1) ∧ p = 0
+  | .inr (.inr (_, p)), .inr (.inl (_, u)) => p = 0 ∧ (u = 0 ∨ u = 1)
+  | .inr (.inr (i, p)), .inr (.inr (j, q)) => if i = j then p ≠ q else p = 0 ∧ q = 0
+/-- Symmetry of `@hybridAdj ℓ a b` (the `symm` field of `HybridGraph`). -/
+theorem hybridGraph_symm (ℓ a b : ℕ) : Std.Symm (@hybridAdj ℓ a b) :=
+  ⟨by
+    rintro (k₁ | ⟨i₁, u₁⟩ | ⟨i₁, p₁⟩) (k₂ | ⟨i₂, u₂⟩ | ⟨i₂, p₂⟩) h
+    · exact Ne.symm h
+    · trivial
+    · trivial
+    · trivial
+    · dsimp only [hybridAdj] at h ⊢
+      by_cases h1 : i₁ = i₂
+      · subst h1; simp only [↓reduceIte] at h ⊢; exact h.symm
+      · have h2 : i₂ ≠ i₁ := Ne.symm h1
+        simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩
+    · exact ⟨h.2, h.1⟩
+    · trivial
+    · exact ⟨h.2, h.1⟩
+    · dsimp only [hybridAdj] at h ⊢
+      by_cases h1 : i₁ = i₂
+      · subst h1; simp only [↓reduceIte] at h ⊢; exact Ne.symm h
+      · have h2 : i₂ ≠ i₁ := Ne.symm h1
+        simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩⟩
+/-- Irreflexivity of `@hybridAdj ℓ a b` (the `loopless` field of `HybridGraph`). -/
+theorem hybridGraph_irrefl (ℓ a b : ℕ) : Std.Irrefl (@hybridAdj ℓ a b) :=
+  ⟨by
+    rintro (k | ⟨i, u⟩ | ⟨i, p⟩) h
+    · exact h rfl
+    · simp only [hybridAdj, ↓reduceIte] at h; exact bbvGadgetM.loopless.irrefl u h
+    · simp only [hybridAdj, ↓reduceIte] at h; exact h rfl⟩
 section
-variable {V : Type*} [Fintype V] [DecidableEq V]
-theorem sdr_gives_isHamiltonian {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G)
-    (hcard : 3 ≤ Fintype.card V)
-    (hsdr : HasQSDR (bt.hypergraphSystem ∅) (fun e => if e ∈ bt.E_gray then 1 else 2)) :
-    G.IsHamiltonian := by
-  sorry
+/-- The hybrid chordal graph `H(ℓ, a, b)` of Draft 1 §3.4 (order `ℓ + 7 a + 2 b`). -/
+def HybridGraph (ℓ a b : ℕ) : SimpleGraph (HybridVert ℓ a b) :=
+  { Adj := hybridAdj, symm := hybridGraph_symm ℓ a b, loopless := hybridGraph_irrefl ℓ a b }
 end
+instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph ℓ a b).Adj := fun x y => by
+  rcases x with k₁ | ⟨i₁, u₁⟩ | ⟨i₁, p₁⟩ <;> rcases y with k₂ | ⟨i₂, u₂⟩ | ⟨i₂, p₂⟩
+  · exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+  · exact isTrue trivial
+  · exact isTrue trivial
+  · exact isTrue trivial
+  · dsimp only [HybridGraph, hybridAdj]; split_ifs <;> infer_instance
+  · exact inferInstanceAs (Decidable ((u₁ = 0 ∨ u₁ = 1) ∧ p₂ = 0))
+  · exact isTrue trivial
+  · exact inferInstanceAs (Decidable (p₁ = 0 ∧ (u₂ = 0 ∨ u₂ = 1)))
+  · dsimp only [HybridGraph, hybridAdj]; split_ifs <;> infer_instance
+/-- Host tree vertex type for the `(2a + b)`-leaf tree representation of `H(ℓ, a, b)`: - `inl ()`: center bag `K ∪ all ports` - `inr (inl (i, 0))`: `K ∪ {0, 1, 2, 4}` (attached to center) - `inr (inl (i, 1))`: `K ∪ {1, 2, 5}` (leaf, attached to `(i, 0)`) - `inr (inl (i, 2))`: `K ∪ {1, 4, 6}` (attached to `(i, 0)`) - `inr (inl (i, 3))`: `K ∪ {3, 4, 6}` (leaf, attached to `(i, 2)`) - `inr (inr j)`: `K ∪ {p_j, i_j}` (leaf, attached to center). -/
+abbrev HybridTreeVert (a b : ℕ) := Unit ⊕ (Fin a × Fin 4) ⊕ Fin b
+def hybridTreeAdj {a b : ℕ} : HybridTreeVert a b → HybridTreeVert a b → Prop
+  | .inl _, .inr (.inl (_, t)) => t = 0
+  | .inr (.inl (_, t)), .inl _ => t = 0
+  | .inl _, .inr (.inr _) => True
+  | .inr (.inr _), .inl _ => True
+  | .inr (.inl (i₁, t₁)), .inr (.inl (i₂, t₂)) => i₁ = i₂ ∧ ((t₁ = 0 ∧ t₂ = 1) ∨ (t₁ = 1 ∧ t₂ = 0) ∨
+        (t₁ = 0 ∧ t₂ = 2) ∨ (t₁ = 2 ∧ t₂ = 0) ∨ (t₁ = 2 ∧ t₂ = 3) ∨ (t₁ = 3 ∧ t₂ = 2))
+  | _, _ => False
+/-- Symmetry of `@hybridTreeAdj a b` (the `symm` field of `HybridHostTree`). -/
+theorem hybridHostTree_symm (a b : ℕ) : Std.Symm (@hybridTreeAdj a b) :=
+  ⟨by
+    rintro (_ | ⟨i₁, t₁⟩ | j₁) (_ | ⟨i₂, t₂⟩ | j₂) h
+    · exact h
+    · exact h
+    · exact h
+    · exact h
+    · rcases h with ⟨rfl, h'⟩; refine ⟨rfl, ?_⟩; tauto
+    · exact h
+    · exact h
+    · exact h
+    · exact h⟩
+/-- Irreflexivity of `@hybridTreeAdj a b` (the `loopless` field of `HybridHostTree`). -/
+theorem hybridHostTree_irrefl (a b : ℕ) : Std.Irrefl (@hybridTreeAdj a b) :=
+  ⟨by
+    rintro (_ | ⟨i, t⟩ | j) h
+    · exact h
+    · rcases h with ⟨_, h'⟩
+      rcases h' with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
+        (rw [h1] at h2; cases h2)
+    · exact h⟩
+section
+def HybridHostTree (a b : ℕ) : SimpleGraph (HybridTreeVert a b) :=
+  { Adj := hybridTreeAdj, symm := hybridHostTree_symm a b, loopless := hybridHostTree_irrefl a b }
+end
+instance instDecidableRelHybridHostTree (a b : ℕ) : DecidableRel (HybridHostTree a b).Adj := fun x y => by
+  rcases x with _ | ⟨i₁, t₁⟩ | j₁ <;> rcases y with _ | ⟨i₂, t₂⟩ | j₂ <;>
+    dsimp only [HybridHostTree, hybridTreeAdj] <;> infer_instance
+/-- **Proposition `prop:hybrid` (`paper_hybrid`)**: For all `ℓ ≥ 1` and `a, b ≥ 0` with `a + b = 2 ℓ + 1`, `HybridGraph ℓ a b` has order `ℓ + 7 a + 2 b`, is chordal (has a perfect elimination ordering), is non-Hamiltonian, admits a tree representation with `2 a + b` leaves, and every tree representation of it has at least `2 a + b` leaves (exact leafage `2 a + b`). -/
 theorem paper_hybrid {ℓ a b : ℕ} (hℓ : 1 ≤ ℓ) (hab : a + b = 2 * ℓ + 1) :
     Fintype.card (HybridVert ℓ a b) = ℓ + 7 * a + 2 * b ∧
-    HasPerfectEliminationOrdering (HybridGraph ℓ a b) ∧
-    ¬(HybridGraph ℓ a b).IsHamiltonian ∧
+    HasPerfectEliminationOrdering (HybridGraph ℓ a b) ∧ ¬(HybridGraph ℓ a b).IsHamiltonian ∧
     (∃ rep : TreeRep (HybridGraph ℓ a b) (HybridHostTree a b),
       leafCount (HybridHostTree a b) = 2 * a + b) ∧
     (∀ (W : Type) [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj],
       TreeRep (HybridGraph ℓ a b) T → 2 * a + b ≤ leafCount T) := by
   sorry
-theorem paper_hybrid_table_3_to_14 (L : ℕ) (hL3 : 3 ≤ L) (hL14 : L ≤ 14) :
-    let row := hybridTableRow L
-    let ℓs := row.1.1
-    let as := row.1.2.1
-    let bs := row.1.2.2
-    let ords := row.2.1
-    let τs := row.2.2
-    (1 ≤ ℓs ∧ as + bs = 2 * ℓs + 1 ∧ 2 * as + bs = L ∧
-      Fintype.card (HybridVert ℓs as bs) = ords ∧
-      HasPerfectEliminationOrdering (HybridGraph ℓs as bs) ∧
-      ¬(HybridGraph ℓs as bs).IsHamiltonian ∧
-      IsTough (HybridGraph ℓs as bs) τs ∧
-      (∀ t : ℚ, IsTough (HybridGraph ℓs as bs) t → t ≤ τs)) ∧
-    (∀ ℓ a b : ℕ, 1 ≤ ℓ → a + b = 2 * ℓ + 1 → 2 * a + b = L →
-      (∀ t : ℚ, IsTough (HybridGraph ℓ a b) t → t ≤ τs) ∧
-      ((ℓ, a, b) ≠ (ℓs, as, bs) → ¬IsTough (HybridGraph ℓ a b) τs)) := by
-  sorry
-theorem paper_hybrid_2_4_1 :
-    Fintype.card (HybridVert 2 4 1) = 32 ∧
-    HasPerfectEliminationOrdering (HybridGraph 2 4 1) ∧
-    ¬(HybridGraph 2 4 1).IsHamiltonian ∧
-    (∃ rep : TreeRep (HybridGraph 2 4 1) (HybridHostTree 4 1),
-      leafCount (HybridHostTree 4 1) = 9) ∧
-    (∀ (W : Type) [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj],
-      TreeRep (HybridGraph 2 4 1) T → 9 ≤ leafCount T) ∧
-    IsTough (HybridGraph 2 4 1) (3 / 2) ∧
-    (∀ t : ℚ, IsTough (HybridGraph 2 4 1) t → t ≤ 3 / 2) := by
-  sorry
-theorem paper_gadget {V : Type*} [Fintype V] [DecidableEq V] {H : SimpleGraph V} {u v : V}
-    (huv : u ≠ v) (hlo : 3 ≤ Fintype.card V) (hno : ¬HasHamiltonianPathBetween H u v) :
-    (Fintype.card V ≤ 5 →
-      ∃ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ ∧ S₀.card ≤ omegaPrime H u v S₀) ∧
-    (Fintype.card V ≤ 7 →
-      ∃ S₀ : Finset V, 1 ≤ omegaPrime H u v S₀ ∧ S₀.card + 1 ≤ 2 * omegaPrime H u v S₀) := by
-  sorry
-theorem paper_gadgetL : ¬HasHamiltonianPathBetween bbvGadgetL 0 1 ∧
-    BBVInteriorCutCond bbvGadgetL 0 1 := by
-  sorry
-theorem paper_bbvL_sep {ℓ m : ℕ} (hℓ : 1 ≤ ℓ) (hm : 2 * ℓ + 1 ≤ m) :
-    Fintype.card (BBVLVert ℓ m) = ℓ + 8 * m ∧ ¬(bbvLGraph ℓ m).IsHamiltonian ∧
-    ∃ f : Sym2 (BBVLVert ℓ m) → ℚ, IsSEPPolytope (bbvLGraph ℓ m) f := by
-  sorry
-theorem paper_petersen : ¬petersenGraph.IsHamiltonian ∧ IsTough petersenGraph (4 / 3) ∧
-    (∀ t : ℚ, IsTough petersenGraph t → t ≤ 4 / 3) ∧
-    ∃ f : Sym2 (Fin 10) → ℚ, IsSEPPolytope petersenGraph f := by
-  sorry
-theorem paper_lem_hall {V : Type*} [Fintype V] [DecidableEq V]
-    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) :
-    (∀ {F₀ : Finset (Sym2 (Fin bt.n))}, F₀ ⊆ bt.T.edgeFinset →
-      ∀ {q : Sym2 (Fin bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) →
-      ¬HasMatchingOfSize ((bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) →
-      ∃ C : Finset V, C ⊆ bt.U ∧ C.card ≤ (∑ e ∈ F₀, q e) - 1 ∧
-        ∀ h ∈ (bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, x.1 ∈ C) ∧
-    (∀ {C : Finset V}, C ⊆ bt.U →
-      ∀ {B D : Finset (Sym2 (Fin bt.n))}
-      (hB_sub : B ⊆ bt.E_black)
-      (_ : ∀ e ∈ bt.E_black, e ∈ B ↔
-        ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
-      (hD_sub : D ⊆ bt.E_gray)
-      (_ : ∀ e ∈ D, ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, x.1 ∈ C)
-      (_ : ∀ d ∈ D, ∀ b ∈ B, ∀ w : Fin bt.n, w ∈ d → w ∉ b),
-      let D_owners : Finset V := (D.attach).image (fun d => bt.grayOwner ⟨d.1, hD_sub d.2⟩)
-      let S : Finset V := C ∪ D_owners
-      S.card = C.card + D.card ∧
-      activeCompCount bt.T B + D.card ≤ compAfterDelete G S) := by
-  sorry
-theorem paper_hybridtau_all :
-    (∀ L : ℕ, 3 ≤ L → L ≤ 14 →
-      let row := hybridTableRow L
+/-- Table 1 of Draft 1 (`prop:hybridtau`): winning parameters `(ℓ, a, b)`, order, and exact maximum toughness `τ` for each leafage `L ∈ {3, ..., 14}`. -/
+def hybridTableRow (L : ℕ) : (ℕ × ℕ × ℕ) × ℕ × ℚ :=
+  match L with
+  | 3 => ((1, 0, 3), 7, 1)
+  | 4 => ((1, 1, 2), 12, 1)
+  | 5 => ((2, 0, 5), 12, 6 / 5)
+  | 6 => ((1, 3, 0), 22, 4 / 3)
+  | 7 => ((3, 0, 7), 17, 9 / 7)
+  | 8 => ((2, 3, 2), 27, 4 / 3)
+  | 9 => ((2, 4, 1), 32, 3 / 2)
+  | 10 => ((2, 5, 0), 37, 17 / 11)
+  | 11 => ((3, 4, 3), 37, 3 / 2)
+  | 12 => ((3, 5, 2), 42, 20 / 13)
+  | 13 => ((3, 6, 1), 47, 11 / 7)
+  | 14 => ((3, 7, 0), 52, 8 / 5)
+  | _ => ((1, 0, 3), 7, 1)
+/-- **Proposition `prop:hybridtau` (complete closed statement)**: certifies all 12 rows of Table 1 (`3 ≤ L ≤ 14`, with strict maximality over all valid `(ℓ, a, b)`) together with the explicit `H(2, 4, 1)` summary (`order 32`, `leafage 9`, `τ = 3/2`). -/
+theorem paper_hybridtau_all : (∀ L : ℕ, 3 ≤ L → L ≤ 14 → let row := hybridTableRow L
       let ℓs := row.1.1
       let as := row.1.2.1
       let bs := row.1.2.2
@@ -856,5 +924,76 @@ theorem paper_hybridtau_all :
         TreeRep (HybridGraph 2 4 1) T → 9 ≤ leafCount T) ∧
       IsTough (HybridGraph 2 4 1) (3 / 2) ∧
       (∀ t : ℚ, IsTough (HybridGraph 2 4 1) t → t ≤ 3 / 2)) := by
+  sorry
+section MengerAndFan
+variable {V : Type*} [Fintype V] [DecidableEq V]
+/-- `G` is `k`-vertex-connected if `|V| ≥ k + 1` and deleting any `< k` vertices leaves a connected graph. -/
+def IsKConnected (G : SimpleGraph V) (k : ℕ) : Prop :=
+  k + 1 ≤ Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce (S : Set V)ᶜ).Connected
+end MengerAndFan
+section
+/-- `P_3`: 3-vertex path (`0 — 1 — 2`), non-Hamiltonian with exact toughness `1/2`. -/
+def path3Graph : SimpleGraph (Fin 3) := graphOfEdgeList 3 [(0, 1), (1, 2)]
+end
+instance : DecidableRel path3Graph.Adj := by unfold path3Graph; infer_instance
+section
+/-- `P_4`: 4-vertex path (`0 — 1 — 2 — 3`), non-Hamiltonian with exact toughness `1/2`. -/
+def path4Graph : SimpleGraph (Fin 4) := graphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]
+end
+instance : DecidableRel path4Graph.Adj := by unfold path4Graph; infer_instance
+section
+/-- `K_{2, 3}`: 5-vertex complete bipartite graph (`{0, 1}` vs `{2, 3, 4}`), non-Hamiltonian with exact toughness `2/3`. -/
+def k23Graph : SimpleGraph (Fin 5) :=
+  graphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
+end
+instance : DecidableRel k23Graph.Adj := by unfold k23Graph; infer_instance
+section
+/-- `W_6`: 6-vertex graph (`K_2` on `{0, 1}` completely joined to `{2}`, `{3}`, `{4—5}`), non-Hamiltonian with exact toughness `2/3`. -/
+def w6Graph : SimpleGraph (Fin 6) :=
+  graphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]
+end
+instance : DecidableRel w6Graph.Adj := by unfold w6Graph; infer_instance
+/-- **Uniform `τ = 1` Non-Hamiltonian Family for ALL `n = 7 + m ≥ 7` (`Sp1Family m`)**: Clique `Fin (4 + m)` (vertex `0` is `a`, vertices `1, 2, 3` are `r_1, r_2, r_3`, rest extra clique vertices) plus three independent vertices `Fin 3` (`i_j` adjacent ONLY to `a = inr 0` and `r_j = inr (j.val + 1)`). Matches the paper's exact construction in the proof of Theorem `thm:census`! -/
+abbrev Sp1Vert (m : ℕ) : Type := Fin 3 ⊕ Fin (4 + m)
+def sp1Adj (m : ℕ) : Sp1Vert m → Sp1Vert m → Prop
+  | .inr u, .inr v => u ≠ v
+  | .inl j, .inr v => v.val = 0 ∨ v.val = j.val + 1
+  | .inr v, .inl j => v.val = 0 ∨ v.val = j.val + 1
+  | .inl _, .inl _ => False
+/-- Symmetry of `sp1Adj m` (the `symm` field of `sp1Family`). -/
+theorem sp1Family_symm (m : ℕ) : Std.Symm (sp1Adj m) :=
+  ⟨by intro u v h; cases u <;> cases v <;> simp [sp1Adj] at h ⊢ <;> tauto⟩
+/-- Irreflexivity of `sp1Adj m` (the `loopless` field of `sp1Family`). -/
+theorem sp1Family_irrefl (m : ℕ) : Std.Irrefl (sp1Adj m) :=
+  ⟨by intro u; cases u <;> simp [sp1Adj]⟩
+section
+def sp1Family (m : ℕ) : SimpleGraph (Sp1Vert m) :=
+  { Adj := sp1Adj m, symm := sp1Family_symm m, loopless := sp1Family_irrefl m }
+end
+instance (m : ℕ) : DecidableRel (sp1Family m).Adj := fun u v => by
+  cases u <;> cases v <;> dsimp only [sp1Family, sp1Adj] <;> infer_instance
+/-- **Headline Max-Lean Summary for Theorem `thm:census` (`paper_small_order_census_maxlean`)**: Collects every unconditional pure-kernel Lean 4 theorem proved for the small-order census: 1. Unconditional exact upper bounds for **7 of 9 orders (`n = 3, 4, 5, 6, 7, 8, 9`)** (`1/2, 1/2, 2/3, 2/3, 1, 1, 1`); 2. Exact non-Hamiltonian witnesses attaining the exact value for **ALL 9 orders `n = 3..11`** (`P_3`, `P_4`, `K_{2, 3}`, `W_6`, `sp1Family 0..4` / ALL `n ≥ 7`, and `petersenGraph` at `n = 10` with `τ = 4/3`); 3. Unconditional `n = 10, 11` structural reduction (`κ ≥ 3`, `δ ≥ 3`, `4 ≤ α ≤ (n - 1) / 2`, `τ ≤ 3/2`). The ONLY genuinely irreducible remainder of `thm:census` is the exhaustive `geng` non-existence check of `τ > 1` non-Hamiltonian graphs (other than Petersen) at `n = 10` (`11.7M` graphs) and `n = 11` (`577M` graphs). -/
+theorem paper_small_order_census_maxlean :
+    -- (1) Unconditional exact upper bounds for n = 3..9:
+    (∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ},
+      ¬G.IsHamiltonian → IsTough G t → (Fintype.card V = 3 → t ≤ 1 / 2) ∧
+      (Fintype.card V = 4 → t ≤ 1 / 2) ∧ (Fintype.card V = 5 → t ≤ 2 / 3) ∧
+      (Fintype.card V = 6 → t ≤ 2 / 3) ∧ (Fintype.card V = 7 → t ≤ 1) ∧
+      (Fintype.card V = 8 → t ≤ 1) ∧ (Fintype.card V = 9 → t ≤ 1)) ∧
+    -- (2) Exact non-Hamiltonian witnesses for ALL n = 3..11 (and all n ≥ 7):
+    (¬path3Graph.IsHamiltonian ∧ IsTough path3Graph (1 / 2) ∧ ∀ t, IsTough path3Graph t → t ≤ 1 / 2) ∧
+    (¬path4Graph.IsHamiltonian ∧ IsTough path4Graph (1 / 2) ∧ ∀ t, IsTough path4Graph t → t ≤ 1 / 2) ∧
+    (¬k23Graph.IsHamiltonian ∧ IsTough k23Graph (2 / 3) ∧ ∀ t, IsTough k23Graph t → t ≤ 2 / 3) ∧
+    (¬w6Graph.IsHamiltonian ∧ IsTough w6Graph (2 / 3) ∧ ∀ t, IsTough w6Graph t → t ≤ 2 / 3) ∧
+    (∀ m : ℕ, Fintype.card (Sp1Vert m) = 7 + m ∧ ¬(sp1Family m).IsHamiltonian ∧
+      IsTough (sp1Family m) 1 ∧ ∀ t, IsTough (sp1Family m) t → t ≤ 1) ∧
+    (¬petersenGraph.IsHamiltonian ∧ IsTough petersenGraph (4 / 3) ∧
+      ∀ t, IsTough petersenGraph t → t ≤ 4 / 3) ∧
+    -- (3) Unconditional structural reduction for n = 10, 11:
+    (∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ},
+      (Fintype.card V = 10 ∨ Fintype.card V = 11) → ¬G.IsHamiltonian → IsTough G t → 1 < t →
+      IsKConnected G 3 ∧ (∀ v : V, 3 ≤ G.degree v) ∧
+      (∃ I : Finset V, IsIndepFinset G I ∧ 4 ≤ I.card) ∧
+      (∀ I : Finset V, IsIndepFinset G I → 2 * I.card < Fintype.card V) ∧ t ≤ 3 / 2) := by
   sorry
 end ChvatalToughness

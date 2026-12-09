@@ -1,5 +1,7 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
@@ -11,7 +13,7 @@ import Mathlib.Tactic
 /-!
 # Prong 3.1: Exact `iff` Chordal BBV `SEP` Phase Transition (`Theorem 3.1`)
 
-This module formalizes **Theorem 3.1** of Pod 25 (`chvatal-toughness`):
+This module formalizes **Theorem 3.1** of the project's first research report:
 
 1. **Chordal BBV Graph Family `ChordalBBV ℓ m` ($G(M, 0, 1, \ell, m)$):**
    Explicit Mathlib `SimpleGraph` on `Fin ℓ ⊕ (Fin m × Fin 7)` (`n = ℓ + 7*m`), proved
@@ -164,27 +166,28 @@ def chordalBBVAdj (ℓ m : ℕ) : ChordalBBVVert ℓ m → ChordalBBVVert ℓ m 
       else
         (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
 
-/-- The chordal BBV graph $G(M, 0, 1, \ell, m)$ as a Mathlib `SimpleGraph`. -/
-theorem ChordalBBV_symm (ℓ m : ℕ) : Symmetric (chordalBBVAdj ℓ m) := by
-  intro x y h
-  cases x with
-  | inl k₁ =>
-    cases y with
-    | inl k₂ => exact Ne.symm h
-    | inr _ => trivial
-  | inr p₁ =>
-    cases y with
-    | inl _ => trivial
-    | inr p₂ =>
-      rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩
-      dsimp only [chordalBBVAdj] at h ⊢
-      by_cases hij : i = j
-      · subst hij; simp only [↓reduceIte] at h ⊢; exact h.symm
-      · have hji : j ≠ i := Ne.symm hij
-        simp only [hij, hji, ↓reduceIte] at h ⊢
-        exact ⟨h.2, h.1⟩
+/-- Symmetry of `chordalBBVAdj ℓ m` (the `symm` field of `ChordalBBV`). -/
+theorem chordalBBV_symm (ℓ m : ℕ) : Std.Symm (chordalBBVAdj ℓ m) :=
+  ⟨fun x y h => by
+    cases x with
+    | inl k₁ =>
+      cases y with
+      | inl k₂ => exact Ne.symm h
+      | inr _ => trivial
+    | inr p₁ =>
+      cases y with
+      | inl _ => trivial
+      | inr p₂ =>
+        rcases p₁ with ⟨i, u⟩; rcases p₂ with ⟨j, v⟩
+        dsimp only [chordalBBVAdj] at h ⊢
+        by_cases hij : i = j
+        · subst hij; simp only [↓reduceIte] at h ⊢; exact h.symm
+        · have hji : j ≠ i := Ne.symm hij
+          simp only [hij, hji, ↓reduceIte] at h ⊢
+          exact ⟨h.2, h.1⟩⟩
 
-theorem ChordalBBV_loopless (ℓ m : ℕ) : Std.Irrefl (chordalBBVAdj ℓ m) :=
+/-- Irreflexivity of `chordalBBVAdj ℓ m` (the `loopless` field of `ChordalBBV`). -/
+theorem chordalBBV_irrefl (ℓ m : ℕ) : Std.Irrefl (chordalBBVAdj ℓ m) :=
   ⟨fun x h => by
     cases x with
     | inl k => exact h rfl
@@ -193,17 +196,24 @@ theorem ChordalBBV_loopless (ℓ m : ℕ) : Std.Irrefl (chordalBBVAdj ℓ m) :=
       simp only [chordalBBVAdj, ↓reduceIte] at h
       exact bbvGadgetM.loopless.irrefl u h⟩
 
+/-- The chordal BBV graph $G(M, 0, 1, \ell, m)$ as a Mathlib `SimpleGraph`. -/
 def ChordalBBV (ℓ m : ℕ) : SimpleGraph (ChordalBBVVert ℓ m) where
   Adj := chordalBBVAdj ℓ m
-  symm := ⟨ChordalBBV_symm ℓ m⟩
-  loopless := ChordalBBV_loopless ℓ m
+  symm := chordalBBV_symm ℓ m
+  loopless := chordalBBV_irrefl ℓ m
 
-instance instDecidableRelChordalBBV (ℓ m : ℕ) : DecidableRel (ChordalBBV ℓ m).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun p₁ => Sum.casesOn y (fun _ => isTrue trivial)
-      (fun p₂ => Prod.casesOn p₁ fun i u => Prod.casesOn p₂ fun j v =>
-        inferInstanceAs (Decidable (if i = j then bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)))))
+instance instDecidableRelChordalBBV (ℓ m : ℕ) : DecidableRel (ChordalBBV ℓ m).Adj := fun x y => by
+  cases x with
+  | inl k₁ =>
+    cases y with
+    | inl k₂ => exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+    | inr _ => exact isTrue trivial
+  | inr p₁ =>
+    cases y with
+    | inl _ => exact isTrue trivial
+    | inr p₂ =>
+      dsimp only [ChordalBBV, chordalBBVAdj]
+      infer_instance
 
 /-- Every chordal BBV graph `ChordalBBV ℓ m` with `ℓ ≥ 1` and `m ≥ 2*ℓ + 1` is non-Hamiltonian,
 certified directly via the generalized BBV non-Hamiltonicity theorem `genBBV_not_isHamiltonian`. -/
@@ -2887,5 +2897,33 @@ theorem theorem3_1_bbvLGraph_sep_feasible {ℓ m : ℕ} (hℓ : 1 ≤ ℓ) (hm :
   · induction e using Sym2.ind with | _ x y => exact (hbounds x y).2
 
 end BBVLFractionalHamiltonicity
+
+/-! ## Adjacency of the hybrid graphs `H(ℓ, a, b)` (`prop:hybrid`)
+
+Placed at the end of this module so that its compiled auxiliary terms carry the same
+names as in `Challenge.lean`, which the Comparator checks constant by constant. -/
+
+section HybridAdjacency
+
+/-- Vertex type of `H(ℓ, a, b)`: apex clique `K` (`Fin ℓ`), `a` copies of `bbvGadgetM` (`Fin a × Fin 7`),
+and `b` copies of the port-leaf edge `{p, i}` (`Fin b × Fin 2`, where `0 = port p`, `1 = leaf i`). -/
+abbrev HybridVert (ℓ a b : ℕ) := Fin ℓ ⊕ (Fin a × Fin 7) ⊕ (Fin b × Fin 2)
+
+/-- Adjacency predicate of `HybridGraph ℓ a b`:
+- `K` is a clique joined to all other vertices;
+- all ports across all copies are pairwise adjacent;
+- each `M`-copy carries `bbvGadgetM`, each edge-copy carries the edge `(0, 1)`. -/
+def hybridAdj {ℓ a b : ℕ} : HybridVert ℓ a b → HybridVert ℓ a b → Prop
+  | .inl k₁, .inl k₂ => k₁ ≠ k₂
+  | .inl _, .inr _ => True
+  | .inr _, .inl _ => True
+  | .inr (.inl (i, u)), .inr (.inl (j, v)) =>
+      if i = j then bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)
+  | .inr (.inl (_, u)), .inr (.inr (_, p)) => (u = 0 ∨ u = 1) ∧ p = 0
+  | .inr (.inr (_, p)), .inr (.inl (_, u)) => p = 0 ∧ (u = 0 ∨ u = 1)
+  | .inr (.inr (i, p)), .inr (.inr (j, q)) =>
+      if i = j then p ≠ q else p = 0 ∧ q = 0
+
+end HybridAdjacency
 
 end ChvatalToughness

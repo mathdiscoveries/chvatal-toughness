@@ -3,18 +3,7 @@ version: "v0.4"
 
 project:
   name: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
-  description: >-
-    Proves the tree discharging inequality and equality family, chordal bounded-leafage
-    Hamiltonicity and traceability parameterized by the atomic hypothesis HuangTheorem1_1
-    (Theorem 1.1 of Huang, arXiv:2608.10193v2), hybrid chordal leafage and toughness tables, least
-    orders 25, 42, 59 for non-Hamiltonian two-port graphs, the fractional Hamiltonicity threshold
-    m <= 4l for G(M; l, m), subtour LP optimum n + 1/2 for Chvatal's split graphs Sp_l, and exact
-    non-Hamiltonian toughness for orders 3..9 with witnesses and structural reductions for 10, 11.
-    Pure-kernel Lean 4.35 + Mathlib formalization covering 7 of 8 main results and 17 of 18 total
-    preprint claims completely (285 audited declarations, 42 compared theorems, zero sorry, zero
-    native_decide, standard axioms only). Exhaustive n = 10, 11 upper bounds stay external.
-    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
-    archive: https://mathdiscoveries.org/results/chvatal-toughness.
+  description: "Chv\\'atal's open conjecture posits a constant $t_0$ forcing Hamiltonicity ($n\\ge 3$). Tree discharging and Huang's 2026 Hall theorem show a chordal graph ($n\\ge 3$) with an $L$-leaf host tree is Hamiltonian if $4$-tough ($L\\le 6$) or $\\tau>5-7/L$ ($L\\ge 7$), and has a Hamilton path if $4$-tough ($L\\le 11$). In non-Hamiltonian Bauer--Broersma--Veldman two-port graphs, least orders for $3/2$-tough, $2$-tough, and $(>2)$-tough graphs are 25, 42, and 59. Chordal $G(M;\\ell,m)$ ($m\\ge 2\\ell+1$) are fractionally Hamiltonian exactly when $m\\le 4\\ell$, so for every $\\varepsilon>0$ some $(13/8-\\varepsilon)$-tough chordal graph is not fractionally Hamiltonian; Chv\\'atal's split graphs of order $n$ have subtour optimum $n+1/2$. Maximum non-Hamiltonian toughness for $n=3,\\dots,11$ is $1/2,1/2,2/3,2/3,1,1,1,4/3,1$ (Petersen uniquely above $1$). Of 8 main theorems, 5 are unconditional in Lean 4, 2 assume Huang's Theorem 1.1, and 1 combines Lean proofs (bounds for orders 3--9, witnesses, and orders 10--11 structural reduction) with externally reported exhaustive computations for orders 10--11 and Petersen uniqueness outside this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion paper and verification archive: https://mathdiscoveries.org/results/chvatal-toughness."
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -22,7 +11,7 @@ project:
     - "Tyler B. Hughes"
 
 classification:
-  arxiv: ["math.CO"]
+  arxiv: ["math.CO", "math.OC"]
   msc2020: ["05C45", "05C42", "05C85", "90C27", "68V20"]
 
 sources:
@@ -34,11 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/chvatal-toughness"
     relationship: formalizes
     author_endorsement: participated
-    note: >-
-      Companion Draft 2 preprint. Covers 7/8 main results and 17/18 total claims completely plus
-      partial formalization of the small-order census (285 audited declarations in
-      ChvatalToughness.VerifyDraft2, 42 compared theorems). Generated and checked by AI research
-      agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Tough graphs and Hamiltonian circuits"
     authors:
       - "V. Chvátal"
@@ -47,7 +32,7 @@ sources:
     location: "Discrete Mathematics 5 (1973), 215-228"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Toughness, the conjecture, and the split graphs Sp_l (Sec. 1)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Toughness, the conjecture, and the split graphs Sp_l."
   - title: "A Necessary and Sufficient Hall Condition for Hypergraphs"
     authors:
       - "X. Huang"
@@ -57,221 +42,126 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1.1 (Hall theorem for tree-structured systems) and Lemma 3.3 are used in the proofs of the theorems on bounded leafage and on Hamilton paths; for the base tree and for the cover; 5-tough."
+  - title: "Tough spiders"
+    authors:
+      - "T. Kaiser"
+      - "D. Král'"
+      - "L. Stacho"
+    id: "https://doi.org/10.1002/jgt.20244"
+    type: paper
+    location: "Journal of Graph Theory 56 (2007), 23-40"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 3/2-tough spider graphs are Hamiltonian; definition of spider graphs."
+  - title: "A note on Hamiltonian circuits"
+    authors:
+      - "V. Chvátal"
+      - "P. Erdős"
+    id: "https://doi.org/10.1016/0012-365X(72)90079-9"
+    type: paper
+    location: "Discrete Mathematics 2(2) (1972), 111-113"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical alpha(G) <= kappa(G) Hamiltonicity criterion used as background for the Chvatal-Erdos toughness envelope in BBVRigidity.lean."
+  - title: "Not every 2-tough graph is Hamiltonian"
+    authors:
+      - "D. Bauer"
+      - "H. J. Broersma"
+      - "H. J. Veldman"
+    id: "https://doi.org/10.1016/S0166-218X(99)00141-9"
+    type: paper
+    location: "Discrete Applied Mathematics 99 (2000), 317-321 (Zbl 0934.05083)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Consulted via zbMATH review Zbl 0934.05083 and secondary citations (full text paywalled). Supplies the two-port graph construction G(J; l, m) and 7-vertex gadgets independently formalized from first principles in BBVRigidity.lean and SEPPhaseTransition.lean."
+  - title: "10-tough chordal graphs are Hamiltonian"
+    authors:
+      - "A. Kabela"
+      - "T. Kaiser"
+    id: "https://arxiv.org/abs/1508.02568"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 122 (2017), 417-427 (arXiv:1508.02568v3)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1508.02568v3). Establishes 10-tough chordal Hamiltonicity and introduces the tree-representation / base-tree framework built on here."
+  - title: "Toughness Bounds for Fractional Hamiltonicity and Resistance Positivity"
+    authors:
+      - "Z. Wang"
+    id: "https://arxiv.org/abs/2609.03412"
+    type: paper
+    location: "arXiv:2609.03412v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (v1). Background source for fractional Hamiltonicity, the subtour program, and toughness bounds for fractional Hamiltonicity."
 
 related_formalizations: []
 
 status:
-  scope: >-
-    All 42 compared theorems in comparator.json and all 285 public declarations in
-    ChvatalToughness.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
-    zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
-    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
-    which Solution.lean proves. Main Theorems 2 and 3 take HuangTheorem1_1 as an explicit
-    propositional hypothesis, and exhaustive upper bounds for n = 10, 11 in Theorem 8 remain
-    externally computed.
+  scope: "Lean 4 + Mathlib formalization of 19 compared theorems in comparator.json (Solution.lean and the audited ChvatalToughness library contain zero sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound] only, while Challenge.lean holds the 19 intentional Palomar Comparator sorry placeholders checked after submission). Verify.lean / VerifyDraft2.lean explicitly prints axioms for 402 listed declarations (covering 18 of the 19 compared theorems; the 19th compared theorem paper_lem_hall_chordal is a chordal bridge corollary of paper_lem_hall compiled in Solution.lean, mapped in fidelity.json, and checked mechanically by Palomar Comparator after submission, not separately queried in Verify.lean)."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean), with independent Palomar Comparator verification running after submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) performed local mechanical proof checking and independent Palomar Comparator verification runs after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Main Theorem 8 (n = 3..11 census): exact tau^NH(n) for 3 <= n <= 9, all non-Hamiltonian witnesses through n = 11, and 3-connected / min-degree >= 3 reductions for n = 10, 11 are proved in Lean, while exhaustive upper bounds for n = 10 (11,716,571 graphs) and n = 11 (577,050,233 graphs) remain external. Main Theorems 2 and 3 take HuangTheorem1_1 (arXiv:2608.10193v2 Theorem 1.1) as an explicit propositional hypothesis."
+  divergences: "paper_leafage and paper_trace take the cited published theorem HuangTheorem1_1 (arXiv:2608.10193v2, Theorem 1.1) as an explicit hypothesis. paper_small_order_census_maxlean covers only part of Theorem thm:census: the toughness values at orders 10 and 11 and the uniqueness of the Petersen graph are externally reported computational results outside this standalone Lean package."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: >-
-    All 17 Lean-proved claims passed statement-fidelity audits (8 Draft 2 backfill claims audited
-    cross-family by Anthropic against Google formalizer; 9 Draft 1 claims with unrecorded
-    formalizer family), plus all 285 declarations including paper_small_order_census_maxlean
-    passed axiom verification in ChvatalToughness/VerifyDraft2.lean. No human mathematician has
-    yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "Checked locally via ChvatalToughness/Verify.lean and VerifyDraft2.lean (402 explicitly listed declarations covering 18 of the 19 compared theorems; Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 19 intentional Palomar Comparator sorry placeholders; the 19th compared theorem paper_lem_hall_chordal is compiled in Solution.lean and mapped in ChvatalToughness/fidelity.json). Independent Palomar Comparator verification of Solution.lean against Challenge.lean and automated editorial review take place in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ChvatalToughness"
-  statements:
-    - source: "paper_discharge"
-      lean: "ChvatalToughness.paper_discharge"
-      module: "Solution"
-      status: proved
-    - source: "paper_leafage"
-      lean: "ChvatalToughness.paper_leafage"
-      module: "Solution"
-      status: proved
-    - source: "paper_trace"
-      lean: "ChvatalToughness.paper_trace"
-      module: "Solution"
-      status: proved
-    - source: "paper_bbv_orders"
-      lean: "ChvatalToughness.paper_bbv_orders"
-      module: "Solution"
-      status: proved
-    - source: "paper_chordalBBV"
-      lean: "ChvatalToughness.paper_chordalBBV"
-      module: "Solution"
-      status: proved
-    - source: "paper_chordal_not_fractional"
-      lean: "ChvatalToughness.paper_chordal_not_fractional"
-      module: "Solution"
-      status: proved
-    - source: "paper_split"
-      lean: "ChvatalToughness.paper_split"
-      module: "Solution"
-      status: proved
-    - source: "paper_small_order_census_maxlean"
-      lean: "ChvatalToughness.paper_small_order_census_maxlean"
-      module: "Solution"
-      status: proved
-    - source: "paper_sharp_discharging"
-      lean: "ChvatalToughness.paper_sharp_discharging"
-      module: "Solution"
-      status: proved
-    - source: "exists_reduced_treeRep"
-      lean: "ChvatalToughness.exists_reduced_treeRep"
-      module: "Solution"
-      status: proved
-    - source: "hall_separating_set_components"
-      lean: "ChvatalToughness.hall_separating_set_components"
-      module: "Solution"
-      status: proved
-    - source: "hall_failure_vertex_cover"
-      lean: "ChvatalToughness.hall_failure_vertex_cover"
-      module: "Solution"
-      status: proved
-    - source: "paper_lem_hall"
-      lean: "ChvatalToughness.paper_lem_hall"
-      module: "Solution"
-      status: proved
-    - source: "sdr_gives_isHamiltonian"
-      lean: "ChvatalToughness.sdr_gives_isHamiltonian"
-      module: "Solution"
-      status: proved
-    - source: "paper_hybrid"
-      lean: "ChvatalToughness.paper_hybrid"
-      module: "Solution"
-      status: proved
-    - source: "paper_hybrid_table_3_to_14"
-      lean: "ChvatalToughness.paper_hybrid_table_3_to_14"
-      module: "Solution"
-      status: proved
-    - source: "paper_hybrid_2_4_1"
-      lean: "ChvatalToughness.paper_hybrid_2_4_1"
-      module: "Solution"
-      status: proved
-    - source: "paper_hybridtau_all"
-      lean: "ChvatalToughness.paper_hybridtau_all"
-      module: "Solution"
-      status: proved
-    - source: "paper_gadget"
-      lean: "ChvatalToughness.paper_gadget"
-      module: "Solution"
-      status: proved
-    - source: "paper_gadgetL"
-      lean: "ChvatalToughness.paper_gadgetL"
-      module: "Solution"
-      status: proved
-    - source: "paper_bbvL_sep"
-      lean: "ChvatalToughness.paper_bbvL_sep"
-      module: "Solution"
-      status: proved
-    - source: "paper_petersen"
-      lean: "ChvatalToughness.paper_petersen"
-      module: "Solution"
-      status: proved
-
-    - source: "crosses_symm"
-      lean: "ChvatalToughness.crosses_symm"
-      module: "Solution"
-      status: proved
-    - source: "edgeListAdjBool_symm"
-      lean: "ChvatalToughness.edgeListAdjBool_symm"
-      module: "Solution"
-      status: proved
-    - source: "edgeListAdjBool_irrefl"
-      lean: "ChvatalToughness.edgeListAdjBool_irrefl"
-      module: "Solution"
-      status: proved
-    - source: "localGadgetGraph_symm"
-      lean: "ChvatalToughness.localGadgetGraph_symm"
-      module: "Solution"
-      status: proved
-    - source: "localGadgetGraph_loopless"
-      lean: "ChvatalToughness.localGadgetGraph_loopless"
-      module: "Solution"
-      status: proved
-    - source: "bbvLGraph_symm"
-      lean: "ChvatalToughness.bbvLGraph_symm"
-      module: "Solution"
-      status: proved
-    - source: "bbvLGraph_loopless"
-      lean: "ChvatalToughness.bbvLGraph_loopless"
-      module: "Solution"
-      status: proved
-    - source: "ChordalBBV_symm"
-      lean: "ChvatalToughness.ChordalBBV_symm"
-      module: "Solution"
-      status: proved
-    - source: "ChordalBBV_loopless"
-      lean: "ChvatalToughness.ChordalBBV_loopless"
-      module: "Solution"
-      status: proved
-    - source: "ChvatalSplit_symm"
-      lean: "ChvatalToughness.ChvatalSplit_symm"
-      module: "Solution"
-      status: proved
-    - source: "ChvatalSplit_loopless"
-      lean: "ChvatalToughness.ChvatalSplit_loopless"
-      module: "Solution"
-      status: proved
-    - source: "sharpBranchOf_lt"
-      lean: "ChvatalToughness.sharpBranchOf_lt"
-      module: "Solution"
-      status: proved
-    - source: "sharpTree_symm"
-      lean: "ChvatalToughness.sharpTree_symm"
-      module: "Solution"
-      status: proved
-    - source: "sharpTree_loopless"
-      lean: "ChvatalToughness.sharpTree_loopless"
-      module: "Solution"
-      status: proved
-    - source: "HybridGraph_symm"
-      lean: "ChvatalToughness.HybridGraph_symm"
-      module: "Solution"
-      status: proved
-    - source: "HybridGraph_loopless"
-      lean: "ChvatalToughness.HybridGraph_loopless"
-      module: "Solution"
-      status: proved
-    - source: "HybridHostTree_symm"
-      lean: "ChvatalToughness.HybridHostTree_symm"
-      module: "Solution"
-      status: proved
-    - source: "HybridHostTree_loopless"
-      lean: "ChvatalToughness.HybridHostTree_loopless"
-      module: "Solution"
-      status: proved
-    - source: "sp1Family_symm"
-      lean: "ChvatalToughness.sp1Family_symm"
-      module: "Solution"
-      status: proved
-    - source: "sp1Family_loopless"
-      lean: "ChvatalToughness.sp1Family_loopless"
-      module: "Solution"
-      status: proved
-
-acknowledgements: "Built on Lean 4 and Mathlib."
+  theorems:
+    - name: "paper_discharge"
+      informal: "Theorem thm:discharge (discharging inequality): for a tree with L leaves and b branch vertices, a valid gray matching, a nonempty edge set B and gray edges F_gray touching B, r + s = |B| + 1, r ≥ 2, s ≤ r − 2, s ≤ b ≤ L − 2, and Q = 2|B| + |F_gray| satisfies Q ≤ 4r + s − 4 − λ, Q ≤ 5r − 6, Q ≤ 4r + b − 4 and Q ≤ 4r + L − 6."
+    - name: "paper_leafage"
+      informal: "Theorem thm:leafage, conditional on the cited hypothesis HuangTheorem1_1 (Huang, arXiv:2608.10193v2, Theorem 1.1): a graph on at least three vertices with a tree representation whose host tree has L leaves and b branch vertices is Hamiltonian if 4-tough with L ≤ 6 or b ≤ 4, or if t-tough with t > 5 − 7/L and L ≥ 7; and Hamilton-connected if 4-tough with L ≤ 4 or b ≤ 2, or if t-tough with t > 5 − 5/L and L ≥ 5."
+    - name: "paper_trace"
+      informal: "Theorem thm:trace, conditional on the cited hypothesis HuangTheorem1_1: a nonempty graph with a tree representation whose host tree has L leaves has a Hamilton path if it is 4-tough and L ≤ 11, or t-tough with t > 5 − 7/(L − 5) and L ≥ 12."
+    - name: "paper_bbv_orders"
+      informal: "Theorem thm:orders: every two-port graph is non-Hamiltonian and has order at least 25, 42 or 59 when it is 3/2-tough, 2-tough or t-tough with t > 2; the graphs G(L; 1, 3), G(L; 2, 5), G(L; 3, 7) attain these orders and are 3/2-, 2- and 31/15-tough."
+    - name: "paper_chordalBBV"
+      informal: "Theorem thm:sepm: for ℓ ≥ 1, G(M; ℓ, m) has ℓ + 7m vertices and a perfect elimination ordering, every feasible point of its subtour program has total weight at least 29m/4, and for m ≥ 2ℓ + 1 it is non-Hamiltonian and fractionally Hamiltonian iff m ≤ 4ℓ."
+    - name: "paper_chordal_not_fractional"
+      informal: "Theorem thm:frac: for every rational ε > 0 some G(M; ℓ, 4ℓ + 1) with ℓ ≥ 2 has a perfect elimination ordering, is (13/8 − ε)-tough, and is not fractionally Hamiltonian."
+    - name: "paper_split"
+      informal: "Theorem thm:split: for ℓ ≥ 1 the split graph Sp_ℓ has 5ℓ + 2 vertices, is non-Hamiltonian, has toughness exactly 3ℓ/(2ℓ + 1), and its bounded and unbounded subtour programs both have optimum n + 1/2, so it is not fractionally Hamiltonian."
+    - name: "paper_small_order_census_maxlean"
+      informal: "Theorem thm:census, the Lean-proved part only: upper bounds on the toughness of non-Hamiltonian graphs of orders 3 to 9, exact witnesses (P3, P4, K_{2,3}, W6, the family sp1Family m of order 7 + m, and the Petersen graph with toughness 4/3), and for orders 10 and 11 a structural reduction of any non-Hamiltonian graph with toughness above 1. The values at orders 10 and 11 and the uniqueness of the Petersen graph rest on an external computation and are not claimed here."
+    - name: "paper_sharp_discharging"
+      informal: "Proposition prop:sharp: for every L ≥ 3 the tree sharpTree L with L leaves and L − 2 branch vertices carries a gray matching, B and F_gray with λ = 0 and Q = 5r − 6 = 4r + s − 4 = 4r + b − 4 = 4r + L − 6."
+    - name: "exists_reduced_treeRep"
+      informal: "Lemma lem:host: a tree representation with L leaves and b branch vertices can be replaced by one with at most L leaves and b branch vertices in which no bag lies in the bag of an adjacent node, and each leaf of the new host tree (with at least two nodes) is the whole subtree of some vertex."
+    - name: "paper_lem_hall"
+      informal: "Stronger abstract-BaseTree form of Lemma lem:hall: for any abstract base tree of a graph (without assuming chordality), (i) if the hypergraph A(F0) has no matching of size q(F0) with q ≥ 1 on F0, some C ⊆ U with |C| ≤ q(F0) − 1 meets every hyperedge; (ii) for the set S = C ∪ {i_e : e ∈ D} built from such a cover, |S| = |C| + |D| and G − S has at least r + |D| components."
+    - name: "paper_lem_hall_chordal"
+      informal: "Lemma lem:hall (exact chordal, non-complete bridge corollary): for a finite chordal, non-complete graph with a base tree (ChordalBaseTree G), both conclusions (i) and (ii) of paper_lem_hall hold."
+    - name: "sdr_gives_isHamiltonian"
+      informal: "Lemma lem:sdr: if the hypergraph system of a base tree has a q-SDR with q = 1 on gray and 2 on black edges and the graph has at least three vertices, it is Hamiltonian."
+    - name: "paper_hybrid"
+      informal: "Proposition prop:hybrid: for ℓ ≥ 1 and a + b = 2ℓ + 1, H(ℓ, a, b) has ℓ + 7a + 2b vertices, a perfect elimination ordering, is non-Hamiltonian, and has leafage exactly 2a + b."
+    - name: "paper_hybridtau_all"
+      informal: "Proposition prop:hybridtau: for 3 ≤ L ≤ 14 the Table 1 graph H(ℓ, a, b) with 2a + b = L has the listed order and toughness and maximizes toughness among all H(ℓ', a', b') with 2a' + b' = L, uniquely; in particular H(2, 4, 1) is a chordal non-Hamiltonian graph of order 32, leafage 9 and toughness exactly 3/2."
+    - name: "paper_gadget"
+      informal: "Proposition prop:gadget: a graph on at least 3 vertices with no Hamilton path between distinct ports u, v has a set S with ω'(S) ≥ 1 and |S| ≤ ω'(S) when it has at most 5 vertices, and with |S| + 1 ≤ 2ω'(S) when it has at most 7 vertices."
+    - name: "paper_gadgetL"
+      informal: "Proposition prop:gadgetl: the 8-vertex gadget L has no Hamilton path from port 0 to port 1 and satisfies |S| ≥ 2ω'(S) whenever ω'(S) ≥ 1."
+    - name: "paper_bbvL_sep"
+      informal: "Proposition prop:sepl: for ℓ ≥ 1 and m ≥ 2ℓ + 1, G(L; ℓ, m) has ℓ + 8m vertices, is non-Hamiltonian, and is fractionally Hamiltonian."
+    - name: "paper_petersen"
+      informal: "Proposition prop:petersen: the Petersen graph is non-Hamiltonian, has toughness exactly 4/3, and is fractionally Hamiltonian."

@@ -1,0 +1,1667 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BBVInteriorCutCond",
+      "type": "{V : Type u_1} → SimpleGraph V → V → V → Prop",
+      "value": "fun {V : Type u_1} (H : SimpleGraph V) (u v : V) =>\n  ∀ (S₀ : Finset V), 1 ≤ ChvatalToughness.omegaPrime H u v S₀ → 2 * ChvatalToughness.omegaPrime H u v S₀ ≤ S₀.card"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BBVLVert",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (ℓ m : ℕ) => Fin ℓ ⊕ Fin m × Fin 8"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "T",
+              "type": "SimpleGraph (Fin n)"
+            },
+            {
+              "binder": "inst_implicit",
+              "name": "decT",
+              "type": "DecidableRel T.Adj"
+            },
+            {
+              "binder": "explicit",
+              "name": "isTree",
+              "type": "T.IsTree"
+            },
+            {
+              "binder": "explicit",
+              "name": "card_ge_two",
+              "type": "2 ≤ n"
+            },
+            {
+              "binder": "explicit",
+              "name": "I",
+              "type": "Finset V"
+            },
+            {
+              "binder": "explicit",
+              "name": "I_indep",
+              "type": "ChvatalToughness.IsIndepFinset G I"
+            },
+            {
+              "binder": "explicit",
+              "name": "Q",
+              "type": "V → Finset (Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "Q_nonempty",
+              "type": "∀ (x : V), (Q x).Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "Q_conn",
+              "type": "∀ (x : V), (SimpleGraph.induce (↑(Q x)) T).Connected",
+              "type_typed": "∀ (x : V), (SimpleGraph.induce (↑(Q x) : Set (Fin n)) T).Connected"
+            },
+            {
+              "binder": "explicit",
+              "name": "I_disj",
+              "type": "∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (Q i) (Q j)"
+            },
+            {
+              "binder": "explicit",
+              "name": "I_card_le_two",
+              "type": "∀ i ∈ I, (Q i).card ≤ 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "I_card_two_deg",
+              "type": "∀ i ∈ I, (Q i).card = 2 → ∀ w ∈ Q i, T.degree w = 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "deg_le_two_in_I",
+              "type": "∀ (w : Fin n), T.degree w ≤ 2 → ∃ i ∈ I, w ∈ Q i"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_of_inter",
+              "type": "∀ (x y : V), x ≠ y → ¬Disjoint (Q x) (Q y) → G.Adj x y"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_bridge",
+              "type": "∀ (x y : V), G.Adj x y → ¬Disjoint (Q x) (Q y) ∨ ∃ (t : Fin n) (u : Fin n), T.Adj t u ∧ t ∈ Q x ∧ u ∈ Q y ∧ x ∉ I ∧ y ∉ I"
+            }
+          ],
+          "name": "ChvatalToughness.BaseTree.mk",
+          "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      {G : SimpleGraph V} →\n        (n : ℕ) →\n          (T : SimpleGraph (Fin n)) →\n            [decT : DecidableRel T.Adj] →\n              T.IsTree →\n                2 ≤ n →\n                  (I : Finset V) →\n                    ChvatalToughness.IsIndepFinset G I →\n                      (Q : V → Finset (Fin n)) →\n                        (∀ (x : V), (Q x).Nonempty) →\n                          (∀ (x : V), (SimpleGraph.induce (↑(Q x)) T).Connected) →\n                            (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (Q i) (Q j)) →\n                              (∀ i ∈ I, (Q i).card ≤ 2) →\n                                (∀ i ∈ I, (Q i).card = 2 → ∀ w ∈ Q i, T.degree w = 2) →\n                                  (∀ (w : Fin n), T.degree w ≤ 2 → ∃ i ∈ I, w ∈ Q i) →\n                                    (∀ (x y : V), x ≠ y → ¬Disjoint (Q x) (Q y) → G.Adj x y) →\n                                      (∀ (x y : V),\n                                          G.Adj x y →\n                                            ¬Disjoint (Q x) (Q y) ∨\n                                              ∃ (t : Fin n) (u : Fin n),\n                                                T.Adj t u ∧ t ∈ Q x ∧ u ∈ Q y ∧ x ∉ I ∧ y ∉ I) →\n                                        ChvatalToughness.BaseTree G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "ChvatalToughness.BaseTree.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "T",
+          "projection": "ChvatalToughness.BaseTree.T",
+          "type": "SimpleGraph (Fin n)"
+        },
+        {
+          "binder": "inst_implicit",
+          "name": "decT",
+          "projection": "ChvatalToughness.BaseTree.decT",
+          "type": "DecidableRel T.Adj"
+        },
+        {
+          "binder": "explicit",
+          "name": "isTree",
+          "projection": "ChvatalToughness.BaseTree.isTree",
+          "type": "T.IsTree"
+        },
+        {
+          "binder": "explicit",
+          "name": "card_ge_two",
+          "projection": "ChvatalToughness.BaseTree.card_ge_two",
+          "type": "2 ≤ n"
+        },
+        {
+          "binder": "explicit",
+          "name": "I",
+          "projection": "ChvatalToughness.BaseTree.I",
+          "type": "Finset V"
+        },
+        {
+          "binder": "explicit",
+          "name": "I_indep",
+          "projection": "ChvatalToughness.BaseTree.I_indep",
+          "type": "ChvatalToughness.IsIndepFinset G I"
+        },
+        {
+          "binder": "explicit",
+          "name": "Q",
+          "projection": "ChvatalToughness.BaseTree.Q",
+          "type": "V → Finset (Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "Q_nonempty",
+          "projection": "ChvatalToughness.BaseTree.Q_nonempty",
+          "type": "∀ (x : V), (Q x).Nonempty"
+        },
+        {
+          "binder": "explicit",
+          "name": "Q_conn",
+          "projection": "ChvatalToughness.BaseTree.Q_conn",
+          "type": "∀ (x : V), (SimpleGraph.induce (↑(Q x)) T).Connected",
+          "type_typed": "∀ (x : V), (SimpleGraph.induce (↑(Q x) : Set (Fin n)) T).Connected"
+        },
+        {
+          "binder": "explicit",
+          "name": "I_disj",
+          "projection": "ChvatalToughness.BaseTree.I_disj",
+          "type": "∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (Q i) (Q j)"
+        },
+        {
+          "binder": "explicit",
+          "name": "I_card_le_two",
+          "projection": "ChvatalToughness.BaseTree.I_card_le_two",
+          "type": "∀ i ∈ I, (Q i).card ≤ 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "I_card_two_deg",
+          "projection": "ChvatalToughness.BaseTree.I_card_two_deg",
+          "type": "∀ i ∈ I, (Q i).card = 2 → ∀ w ∈ Q i, T.degree w = 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "deg_le_two_in_I",
+          "projection": "ChvatalToughness.BaseTree.deg_le_two_in_I",
+          "type": "∀ (w : Fin n), T.degree w ≤ 2 → ∃ i ∈ I, w ∈ Q i"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_of_inter",
+          "projection": "ChvatalToughness.BaseTree.adj_of_inter",
+          "type": "∀ (x y : V), x ≠ y → ¬Disjoint (Q x) (Q y) → G.Adj x y"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_bridge",
+          "projection": "ChvatalToughness.BaseTree.adj_bridge",
+          "type": "∀ (x y : V), G.Adj x y → ¬Disjoint (Q x) (Q y) ∨ ∃ (t : Fin n) (u : Fin n), T.Adj t u ∧ t ∈ Q x ∧ u ∈ Q y ∧ x ∉ I ∧ y ∉ I"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.BaseTree",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.E_black",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → (bt : ChvatalToughness.BaseTree G) → Finset (Sym2 (Fin bt.n))",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) =>\n  bt.T.edgeFinset \\ bt.E_gray"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.E_gray",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → (bt : ChvatalToughness.BaseTree G) → Finset (Sym2 (Fin bt.n))",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) =>\n  {e ∈ bt.T.edgeFinset | ∃ i ∈ bt.I, ∀ (w : Fin bt.n), w ∈ bt.Q i ↔ w ∈ e}"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.U",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] → [inst_1 : DecidableEq V] → {G : SimpleGraph V} → ChvatalToughness.BaseTree G → Finset V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) =>\n  Finset.univ \\ bt.I"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.BaseTree.grayOwner.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) (e : ↥bt.E_gray), bt.grayOwner e = ⋯.choose"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.grayOwner",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → (bt : ChvatalToughness.BaseTree G) → ↥bt.E_gray → V",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G)\n    (e : ↥bt.E_gray) =>\n  ⋯.choose"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.hyperEdges",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      {G : SimpleGraph V} →\n        [DecidableRel G.Adj] →\n          (bt : ChvatalToughness.BaseTree G) → (Z : Finset V) → Sym2 (Fin bt.n) → Finset (Finset ↥(bt.U \\ Z))",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) =>\n  Finset.image (fun (x : ↥(bt.U \\ Z)) => {x}) {x : ↥(bt.U \\ Z) | ∀ w ∈ e, w ∈ bt.Q ↑x} ∪\n    Finset.image (fun (p : ↥(bt.U \\ Z) × ↥(bt.U \\ Z)) => {p.1, p.2})\n      ({p ∈ Finset.univ ×ˢ Finset.univ |\n        p.1 ≠ p.2 ∧ G.Adj ↑p.1 ↑p.2 ∧ ∃ (t : Fin bt.n) (u : Fin bt.n), e = s(t, u) ∧ t ∈ bt.Q ↑p.1 ∧ u ∈ bt.Q ↑p.2})",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) =>\n  Finset.image (fun (x : ↥(bt.U \\ Z)) => {x}) {x : ↥(bt.U \\ Z) | ∀ w ∈ e, w ∈ bt.Q (↑x : V)} ∪\n    Finset.image (fun (p : ↥(bt.U \\ Z) × ↥(bt.U \\ Z)) => {p.1, p.2})\n      ({p ∈ Finset.univ ×ˢ Finset.univ |\n        p.1 ≠ p.2 ∧\n          G.Adj (↑p.1 : V) (↑p.2 : V) ∧\n            ∃ (t : Fin bt.n) (u : Fin bt.n), e = s(t, u) ∧ t ∈ bt.Q (↑p.1 : V) ∧ u ∈ bt.Q (↑p.2 : V)})"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.BaseTree.hypergraphSystem.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G) (Z : Finset V), bt.hypergraphSystem Z = { sub := fun (x : ↥(bt.U \\ Z)) => bt.Q (↑x : V), sub_nonempty := ⋯, sub_conn := ⋯, edges := bt.hyperEdges Z, edges_valid := ⋯, loop_complete := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.BaseTree.hypergraphSystem",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      {G : SimpleGraph V} →\n        [DecidableRel G.Adj] →\n          (bt : ChvatalToughness.BaseTree G) → (Z : Finset V) → ChvatalToughness.TreeHypergraphSystem bt.T ↥(bt.U \\ Z)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    (bt : ChvatalToughness.BaseTree G) (Z : Finset V) =>\n  { sub := fun (x : ↥(bt.U \\ Z)) => bt.Q ↑x, sub_nonempty := ⋯, sub_conn := ⋯, edges := bt.hyperEdges Z,\n    edges_valid := ⋯, loop_complete := ⋯ }",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    (bt : ChvatalToughness.BaseTree G) (Z : Finset V) =>\n  { sub := fun (x : ↥(bt.U \\ Z)) => bt.Q (↑x : V), sub_nonempty := ⋯, sub_conn := ⋯, edges := bt.hyperEdges Z,\n    edges_valid := ⋯, loop_complete := ⋯ }"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.BaseTree.instDecidableRelT",
+      "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → (bt : ChvatalToughness.BaseTree G) → DecidableRel bt.T.Adj",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) => bt.decT"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.ChordalBBV",
+      "type": "(ℓ m : ℕ) → SimpleGraph (ChvatalToughness.ChordalBBVVert ℓ m)",
+      "value": "fun (ℓ m : ℕ) => { Adj := ChvatalToughness.chordalBBVAdj ℓ m, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.ChordalBBVVert",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (ℓ m : ℕ) => Fin ℓ ⊕ Fin m × Fin 7"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "bt",
+              "type": "ChvatalToughness.BaseTree G"
+            },
+            {
+              "binder": "explicit",
+              "name": "chordal",
+              "type": "ChvatalToughness.HasPerfectEliminationOrdering G"
+            },
+            {
+              "binder": "explicit",
+              "name": "not_complete",
+              "type": "∃ (x : V) (y : V), x ≠ y ∧ ¬G.Adj x y"
+            }
+          ],
+          "name": "ChvatalToughness.ChordalBaseTree.mk",
+          "type": "{V : Type u_1} →\n  [inst : Fintype V] →\n    [inst_1 : DecidableEq V] →\n      {G : SimpleGraph V} →\n        ChvatalToughness.BaseTree G →\n          ChvatalToughness.HasPerfectEliminationOrdering G →\n            (∃ (x : V) (y : V), x ≠ y ∧ ¬G.Adj x y) → ChvatalToughness.ChordalBaseTree G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "bt",
+          "projection": "ChvatalToughness.ChordalBaseTree.bt",
+          "type": "ChvatalToughness.BaseTree G"
+        },
+        {
+          "binder": "explicit",
+          "name": "chordal",
+          "projection": "ChvatalToughness.ChordalBaseTree.chordal",
+          "type": "ChvatalToughness.HasPerfectEliminationOrdering G"
+        },
+        {
+          "binder": "explicit",
+          "name": "not_complete",
+          "projection": "ChvatalToughness.ChordalBaseTree.not_complete",
+          "type": "∃ (x : V) (y : V), x ≠ y ∧ ¬G.Adj x y"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.ChordalBaseTree",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.ChvatalSplit",
+      "type": "(ℓ : ℕ) → SimpleGraph (ChvatalToughness.ChvatalSplitVert ℓ)",
+      "value": "fun (ℓ : ℕ) => { Adj := ChvatalToughness.chvatalSplitAdj ℓ, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.ChvatalSplitVert",
+      "type": "ℕ → Type",
+      "value": "fun (ℓ : ℕ) => Fin ℓ ⊕ Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.GenBBVVert",
+      "type": "ℕ → ℕ → (m : ℕ) → (Fin m → ℕ) → Type",
+      "value": "fun (ℓ c m : ℕ) (wSize : Fin m → ℕ) => Fin ℓ ⊕ Fin c ⊕ (i : Fin m) × Fin (wSize i)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HasHamiltonianPath",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) =>\n  ∃ (u : V) (v : V), ChvatalToughness.HasHamiltonianPathBetween G u v"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HasHamiltonianPathBetween",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → V → V → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (u v : V) => ∃ (p : G.Walk u v), p.IsHamiltonian"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HasMatchingOfSize",
+      "type": "{U : Type u_1} → [DecidableEq U] → Finset (Finset U) → ℕ → Prop",
+      "value": "fun {U : Type u_1} [DecidableEq U] (H : Finset (Finset U)) (k : ℕ) => ∃ M ⊆ H, k ≤ M.card ∧ (↑M).PairwiseDisjoint id",
+      "value_typed": "fun {U : Type u_1} [DecidableEq U] (H : Finset (Finset U)) (k : ℕ) =>\n  ∃ M ⊆ H, k ≤ M.card ∧ (↑M : Set (Finset U)).PairwiseDisjoint id"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HasPerfectEliminationOrdering",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∃ (rank : V → ℕ),\n    Function.Injective rank ∧\n      ∀ (u v w : V), G.Adj u v → G.Adj u w → v ≠ w → rank u < rank v → rank u < rank w → G.Adj v w"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HasQSDR",
+      "type": "{W : Type u_1} →\n  {U : Type u_2} →\n    [inst : Fintype W] →\n      [inst_1 : DecidableEq W] →\n        [inst_2 : Fintype U] →\n          [inst_3 : DecidableEq U] →\n            {T : SimpleGraph W} →\n              [inst_4 : DecidableRel T.Adj] → ChvatalToughness.TreeHypergraphSystem T U → (Sym2 W → ℕ) → Prop",
+      "value": "fun {W : Type u_1} {U : Type u_2} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U] {T : SimpleGraph W}\n    [DecidableRel T.Adj] (sys : ChvatalToughness.TreeHypergraphSystem T U) (q : Sym2 W → ℕ) =>\n  ∃ (M : Sym2 W → Finset (Finset U)),\n    (∀ e ∈ T.edgeFinset, M e ⊆ sys.edges e ∧ (M e).card = q e) ∧\n      (∀ e ∈ T.edgeFinset, (↑(M e)).PairwiseDisjoint id) ∧\n        ∀ e₁ ∈ T.edgeFinset, ∀ e₂ ∈ T.edgeFinset, e₁ ≠ e₂ → ∀ h₁ ∈ M e₁, ∀ h₂ ∈ M e₂, Disjoint h₁ h₂",
+      "value_typed": "fun {W : Type u_1} {U : Type u_2} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U] {T : SimpleGraph W}\n    [DecidableRel T.Adj] (sys : ChvatalToughness.TreeHypergraphSystem T U) (q : Sym2 W → ℕ) =>\n  ∃ (M : Sym2 W → Finset (Finset U)),\n    (∀ e ∈ T.edgeFinset, M e ⊆ sys.edges e ∧ (M e).card = q e) ∧\n      (∀ e ∈ T.edgeFinset, (↑(M e) : Set (Finset U)).PairwiseDisjoint id) ∧\n        ∀ e₁ ∈ T.edgeFinset, ∀ e₂ ∈ T.edgeFinset, e₁ ≠ e₂ → ∀ h₁ ∈ M e₁, ∀ h₂ ∈ M e₂, Disjoint h₁ h₂"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HuangTheorem1_1",
+      "type": "Prop",
+      "value": "∀ (m k : ℕ) (T : SimpleGraph (Fin m)) [inst : DecidableRel T.Adj],\n  T.IsTree →\n    ∀ (sys : ChvatalToughness.TreeHypergraphSystem T (Fin k)) (q : Sym2 (Fin m) → ℕ),\n      (∀ e ∈ T.edgeFinset, 1 ≤ q e) →\n        (∀ X ⊆ T.edgeFinset, ChvatalToughness.HasMatchingOfSize (sys.unionEdges X) (∑ e ∈ X, q e)) →\n          ChvatalToughness.HasQSDR sys q"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HybridGraph",
+      "type": "(ℓ a b : ℕ) → SimpleGraph (ChvatalToughness.HybridVert ℓ a b)",
+      "value": "fun (ℓ a b : ℕ) => { Adj := ChvatalToughness.hybridAdj, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HybridHostTree",
+      "type": "(a b : ℕ) → SimpleGraph (ChvatalToughness.HybridTreeVert a b)",
+      "value": "fun (a b : ℕ) => { Adj := ChvatalToughness.hybridTreeAdj, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HybridTreeVert",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (a b : ℕ) => Unit ⊕ Fin a × Fin 4 ⊕ Fin b"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.HybridVert",
+      "type": "ℕ → ℕ → ℕ → Type",
+      "value": "fun (ℓ a b : ℕ) => Fin ℓ ⊕ Fin a × Fin 7 ⊕ Fin b × Fin 2"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsBoundedSEP",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) =>\n  ChvatalToughness.IsUnboundedSEP G f ∧ ∀ e ∈ G.edgeFinset, f e ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsEdgeMatching",
+      "type": "{W : Type u_1} → Finset (Sym2 W) → Prop",
+      "value": "fun {W : Type u_1} (M : Finset (Sym2 W)) => ∀ e₁ ∈ M, ∀ e₂ ∈ M, ∀ v ∈ e₁, v ∈ e₂ → e₁ = e₂"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "ell_pos",
+              "type": "1 ≤ ℓ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c_ge_two",
+              "type": "2 ≤ c"
+            },
+            {
+              "binder": "explicit",
+              "name": "m_ge",
+              "type": "2 * ℓ + 1 ≤ m"
+            },
+            {
+              "binder": "explicit",
+              "name": "w_pos",
+              "type": "∀ (i : Fin m), 1 ≤ wSize i"
+            },
+            {
+              "binder": "explicit",
+              "name": "ports_ne",
+              "type": "∀ (i : Fin m), portU i ≠ portV i"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_inter_W",
+              "type": "∀ (i j : Fin m) (a : Fin (wSize i)) (b : Fin (wSize j)), i ≠ j → ¬G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inr ⟨j, b⟩))"
+            },
+            {
+              "binder": "explicit",
+              "name": "only_ports",
+              "type": "∀ (i : Fin m) (a : Fin (wSize i)) (x : Fin c), G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inl x)) → x = portU i ∨ x = portV i"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_ham_path",
+              "type": "∀ (i : Fin m), ¬ChvatalToughness.HasHamiltonianPathBetween (ChvatalToughness.localGadgetGraph G portU portV i) (Sum.inl false) (Sum.inl true)"
+            }
+          ],
+          "name": "ChvatalToughness.IsGenBBVGraph.mk",
+          "type": "∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)}\n  {portU portV : Fin m → Fin c},\n  1 ≤ ℓ →\n    2 ≤ c →\n      2 * ℓ + 1 ≤ m →\n        (∀ (i : Fin m), 1 ≤ wSize i) →\n          (∀ (i : Fin m), portU i ≠ portV i) →\n            (∀ (i j : Fin m) (a : Fin (wSize i)) (b : Fin (wSize j)),\n                i ≠ j → ¬G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inr ⟨j, b⟩))) →\n              (∀ (i : Fin m) (a : Fin (wSize i)) (x : Fin c),\n                  G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inl x)) → x = portU i ∨ x = portV i) →\n                (∀ (i : Fin m),\n                    ¬ChvatalToughness.HasHamiltonianPathBetween (ChvatalToughness.localGadgetGraph G portU portV i)\n                        (Sum.inl false) (Sum.inl true)) →\n                  ChvatalToughness.IsGenBBVGraph G portU portV"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "ell_pos",
+          "projection": "ChvatalToughness.IsGenBBVGraph.ell_pos",
+          "type": "1 ≤ ℓ"
+        },
+        {
+          "binder": "explicit",
+          "name": "c_ge_two",
+          "projection": "ChvatalToughness.IsGenBBVGraph.c_ge_two",
+          "type": "2 ≤ c"
+        },
+        {
+          "binder": "explicit",
+          "name": "m_ge",
+          "projection": "ChvatalToughness.IsGenBBVGraph.m_ge",
+          "type": "2 * ℓ + 1 ≤ m"
+        },
+        {
+          "binder": "explicit",
+          "name": "w_pos",
+          "projection": "ChvatalToughness.IsGenBBVGraph.w_pos",
+          "type": "∀ (i : Fin m), 1 ≤ wSize i"
+        },
+        {
+          "binder": "explicit",
+          "name": "ports_ne",
+          "projection": "ChvatalToughness.IsGenBBVGraph.ports_ne",
+          "type": "∀ (i : Fin m), portU i ≠ portV i"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_inter_W",
+          "projection": "ChvatalToughness.IsGenBBVGraph.no_inter_W",
+          "type": "∀ (i j : Fin m) (a : Fin (wSize i)) (b : Fin (wSize j)), i ≠ j → ¬G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inr ⟨j, b⟩))"
+        },
+        {
+          "binder": "explicit",
+          "name": "only_ports",
+          "projection": "ChvatalToughness.IsGenBBVGraph.only_ports",
+          "type": "∀ (i : Fin m) (a : Fin (wSize i)) (x : Fin c), G.Adj (Sum.inr (Sum.inr ⟨i, a⟩)) (Sum.inr (Sum.inl x)) → x = portU i ∨ x = portV i"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_ham_path",
+          "projection": "ChvatalToughness.IsGenBBVGraph.no_ham_path",
+          "type": "∀ (i : Fin m), ¬ChvatalToughness.HasHamiltonianPathBetween (ChvatalToughness.localGadgetGraph G portU portV i) (Sum.inl false) (Sum.inl true)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.IsGenBBVGraph",
+      "type": "{ℓ c m : ℕ} →\n  {wSize : Fin m → ℕ} → SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize) → (Fin m → Fin c) → (Fin m → Fin c) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsHamiltonConnected",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) =>\n  ∀ (u v : V), u ≠ v → ChvatalToughness.HasHamiltonianPathBetween G u v"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsIndepFinset",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (I : Finset V) => ∀ u ∈ I, ∀ v ∈ I, ¬G.Adj u v"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsKConnected",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) (k : ℕ) =>\n  k + 1 ≤ Fintype.card V ∧ ∀ (S : Finset V), S.card < k → (SimpleGraph.induce (↑S)ᶜ G).Connected",
+      "value_typed": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) (k : ℕ) =>\n  k + 1 ≤ Fintype.card V ∧ ∀ (S : Finset V), S.card < k → (SimpleGraph.induce (↑S : Set V)ᶜ G).Connected"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsSEPPolytope",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) =>\n  ChvatalToughness.IsBoundedSEP G f ∧ ∀ (v : V), ChvatalToughness.fracDeg G f v = 2"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsSeparatingSet",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) => 2 ≤ ChvatalToughness.compAfterDelete G S"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.IsTough",
+      "type": "{V : Type u_1} → SimpleGraph V → ℚ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (t : ℚ) =>\n  ∀ (S : Finset V), ChvatalToughness.IsSeparatingSet G S → t * ↑(ChvatalToughness.compAfterDelete G S) ≤ ↑S.card",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (t : ℚ) =>\n  ∀ (S : Finset V),\n    ChvatalToughness.IsSeparatingSet G S → t * (↑(ChvatalToughness.compAfterDelete G S) : ℚ) ≤ (↑S.card : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.IsUnboundedSEP",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) =>\n  (∀ e ∈ G.edgeFinset, 0 ≤ f e) ∧ ∀ (U : Finset V), U.Nonempty → U ≠ Finset.univ → 2 ≤ ChvatalToughness.cutWeight G f U"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.LocalGadgetVert",
+      "type": "ℕ → Type",
+      "value": "fun (w : ℕ) => Bool ⊕ Fin w"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.Sp1Vert",
+      "type": "ℕ → Type",
+      "value": "fun (m : ℕ) => Fin 3 ⊕ Fin (4 + m)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "sub",
+              "type": "U → Finset W"
+            },
+            {
+              "binder": "explicit",
+              "name": "sub_nonempty",
+              "type": "∀ (x : U), (sub x).Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "sub_conn",
+              "type": "∀ (x : U), (SimpleGraph.induce (↑(sub x)) T).Connected",
+              "type_typed": "∀ (x : U), (SimpleGraph.induce (↑(sub x) : Set W) T).Connected"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "Sym2 W → Finset (Finset U)"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges_valid",
+              "type": "∀ e ∈ T.edgeFinset, ∀ h ∈ edges e, (∃ (x : U), h = {x} ∧ ∀ w ∈ e, w ∈ sub x) ∨ ∃ (x : U) (y : U), x ≠ y ∧ h = {x, y} ∧ ∃ (t : W) (u : W), e = s(t, u) ∧ t ∈ sub x ∧ u ∈ sub y"
+            },
+            {
+              "binder": "explicit",
+              "name": "loop_complete",
+              "type": "∀ e ∈ T.edgeFinset, ∀ (x : U), (∀ w ∈ e, w ∈ sub x) → {x} ∈ edges e"
+            }
+          ],
+          "name": "ChvatalToughness.TreeHypergraphSystem.mk",
+          "type": "{W : Type u_1} →\n  [inst : Fintype W] →\n    [inst_1 : DecidableEq W] →\n      {T : SimpleGraph W} →\n        [inst_2 : DecidableRel T.Adj] →\n          {U : Type u_2} →\n            [inst_3 : Fintype U] →\n              [inst_4 : DecidableEq U] →\n                (sub : U → Finset W) →\n                  (∀ (x : U), (sub x).Nonempty) →\n                    (∀ (x : U), (SimpleGraph.induce (↑(sub x)) T).Connected) →\n                      (edges : Sym2 W → Finset (Finset U)) →\n                        (∀ e ∈ T.edgeFinset,\n                            ∀ h ∈ edges e,\n                              (∃ (x : U), h = {x} ∧ ∀ w ∈ e, w ∈ sub x) ∨\n                                ∃ (x : U) (y : U),\n                                  x ≠ y ∧ h = {x, y} ∧ ∃ (t : W) (u : W), e = s(t, u) ∧ t ∈ sub x ∧ u ∈ sub y) →\n                          (∀ e ∈ T.edgeFinset, ∀ (x : U), (∀ w ∈ e, w ∈ sub x) → {x} ∈ edges e) →\n                            ChvatalToughness.TreeHypergraphSystem T U"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "sub",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.sub",
+          "type": "U → Finset W"
+        },
+        {
+          "binder": "explicit",
+          "name": "sub_nonempty",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.sub_nonempty",
+          "type": "∀ (x : U), (sub x).Nonempty"
+        },
+        {
+          "binder": "explicit",
+          "name": "sub_conn",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.sub_conn",
+          "type": "∀ (x : U), (SimpleGraph.induce (↑(sub x)) T).Connected",
+          "type_typed": "∀ (x : U), (SimpleGraph.induce (↑(sub x) : Set W) T).Connected"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.edges",
+          "type": "Sym2 W → Finset (Finset U)"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges_valid",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.edges_valid",
+          "type": "∀ e ∈ T.edgeFinset, ∀ h ∈ edges e, (∃ (x : U), h = {x} ∧ ∀ w ∈ e, w ∈ sub x) ∨ ∃ (x : U) (y : U), x ≠ y ∧ h = {x, y} ∧ ∃ (t : W) (u : W), e = s(t, u) ∧ t ∈ sub x ∧ u ∈ sub y"
+        },
+        {
+          "binder": "explicit",
+          "name": "loop_complete",
+          "projection": "ChvatalToughness.TreeHypergraphSystem.loop_complete",
+          "type": "∀ e ∈ T.edgeFinset, ∀ (x : U), (∀ w ∈ e, w ∈ sub x) → {x} ∈ edges e"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.TreeHypergraphSystem",
+      "type": "{W : Type u_1} →\n  [Fintype W] →\n    [DecidableEq W] →\n      (T : SimpleGraph W) → [DecidableRel T.Adj] → (U : Type u_2) → [Fintype U] → [DecidableEq U] → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.TreeHypergraphSystem.unionEdges",
+      "type": "{W : Type u_1} →\n  {U : Type u_2} →\n    [inst : Fintype W] →\n      [inst_1 : DecidableEq W] →\n        [inst_2 : Fintype U] →\n          [inst_3 : DecidableEq U] →\n            {T : SimpleGraph W} →\n              [inst_4 : DecidableRel T.Adj] →\n                ChvatalToughness.TreeHypergraphSystem T U → Finset (Sym2 W) → Finset (Finset U)",
+      "value": "fun {W : Type u_1} {U : Type u_2} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U] {T : SimpleGraph W}\n    [DecidableRel T.Adj] (sys : ChvatalToughness.TreeHypergraphSystem T U) (X : Finset (Sym2 W)) =>\n  X.biUnion sys.edges"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "isTree",
+              "type": "T.IsTree"
+            },
+            {
+              "binder": "explicit",
+              "name": "sub",
+              "type": "V → Finset W"
+            },
+            {
+              "binder": "explicit",
+              "name": "sub_nonempty",
+              "type": "∀ (x : V), (sub x).Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "sub_conn",
+              "type": "∀ (x : V), (SimpleGraph.induce (↑(sub x)) T).Connected",
+              "type_typed": "∀ (x : V), (SimpleGraph.induce (↑(sub x) : Set W) T).Connected"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_iff",
+              "type": "∀ (x y : V), x ≠ y → (G.Adj x y ↔ ¬Disjoint (sub x) (sub y))"
+            }
+          ],
+          "name": "ChvatalToughness.TreeRep.mk",
+          "type": "{V : Type u_1} →\n  {W : Type u_2} →\n    [inst : Fintype V] →\n      [inst_1 : DecidableEq V] →\n        [inst_2 : Fintype W] →\n          [inst_3 : DecidableEq W] →\n            {G : SimpleGraph V} →\n              {T : SimpleGraph W} →\n                T.IsTree →\n                  (sub : V → Finset W) →\n                    (∀ (x : V), (sub x).Nonempty) →\n                      (∀ (x : V), (SimpleGraph.induce (↑(sub x)) T).Connected) →\n                        (∀ (x y : V), x ≠ y → (G.Adj x y ↔ ¬Disjoint (sub x) (sub y))) → ChvatalToughness.TreeRep G T"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "isTree",
+          "projection": "ChvatalToughness.TreeRep.isTree",
+          "type": "T.IsTree"
+        },
+        {
+          "binder": "explicit",
+          "name": "sub",
+          "projection": "ChvatalToughness.TreeRep.sub",
+          "type": "V → Finset W"
+        },
+        {
+          "binder": "explicit",
+          "name": "sub_nonempty",
+          "projection": "ChvatalToughness.TreeRep.sub_nonempty",
+          "type": "∀ (x : V), (sub x).Nonempty"
+        },
+        {
+          "binder": "explicit",
+          "name": "sub_conn",
+          "projection": "ChvatalToughness.TreeRep.sub_conn",
+          "type": "∀ (x : V), (SimpleGraph.induce (↑(sub x)) T).Connected",
+          "type_typed": "∀ (x : V), (SimpleGraph.induce (↑(sub x) : Set W) T).Connected"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_iff",
+          "projection": "ChvatalToughness.TreeRep.adj_iff",
+          "type": "∀ (x y : V), x ≠ y → (G.Adj x y ↔ ¬Disjoint (sub x) (sub y))"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.TreeRep",
+      "type": "{V : Type u_1} →\n  {W : Type u_2} →\n    [Fintype V] → [DecidableEq V] → [Fintype W] → [DecidableEq W] → SimpleGraph V → SimpleGraph W → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.TreeRep.bag",
+      "type": "{V : Type u_1} →\n  {W : Type u_2} →\n    [inst : Fintype V] →\n      [inst_1 : DecidableEq V] →\n        [inst_2 : Fintype W] →\n          [inst_3 : DecidableEq W] →\n            {G : SimpleGraph V} → {T : SimpleGraph W} → ChvatalToughness.TreeRep G T → W → Finset V",
+      "value": "fun {V : Type u_1} {W : Type u_2} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W] {G : SimpleGraph V}\n    {T : SimpleGraph W} (rep : ChvatalToughness.TreeRep G T) (z : W) =>\n  {x : V | z ∈ rep.sub x}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "subset_edges",
+              "type": "E_gray ⊆ T.edgeFinset"
+            },
+            {
+              "binder": "explicit",
+              "name": "is_matching",
+              "type": "ChvatalToughness.IsEdgeMatching E_gray"
+            },
+            {
+              "binder": "explicit",
+              "name": "endpoints_deg_two",
+              "type": "∀ e ∈ E_gray, ∀ v ∈ e, T.degree v = 2"
+            }
+          ],
+          "name": "ChvatalToughness.ValidGrayMatching.mk",
+          "type": "∀ {W : Type u_1} [inst : Fintype W] {T : SimpleGraph W} [inst_1 : DecidableRel T.Adj] {E_gray : Finset (Sym2 W)},\n  E_gray ⊆ T.edgeFinset →\n    ChvatalToughness.IsEdgeMatching E_gray →\n      (∀ e ∈ E_gray, ∀ v ∈ e, T.degree v = 2) → ChvatalToughness.ValidGrayMatching T E_gray"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "subset_edges",
+          "projection": "ChvatalToughness.ValidGrayMatching.subset_edges",
+          "type": "E_gray ⊆ T.edgeFinset"
+        },
+        {
+          "binder": "explicit",
+          "name": "is_matching",
+          "projection": "ChvatalToughness.ValidGrayMatching.is_matching",
+          "type": "ChvatalToughness.IsEdgeMatching E_gray"
+        },
+        {
+          "binder": "explicit",
+          "name": "endpoints_deg_two",
+          "projection": "ChvatalToughness.ValidGrayMatching.endpoints_deg_two",
+          "type": "∀ e ∈ E_gray, ∀ v ∈ e, T.degree v = 2"
+        }
+      ],
+      "kind": "structure",
+      "name": "ChvatalToughness.ValidGrayMatching",
+      "type": "{W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.activeCompCount",
+      "type": "{W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → ℕ",
+      "value": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) =>\n  Nat.card ↑{c : (T.deleteEdges ↑B).ConnectedComponent | ∃ v ∈ c, T.degree v ≤ 2}",
+      "value_typed": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) =>\n  Nat.card (↑{c : (T.deleteEdges (↑B : Set (Sym2 W))).ConnectedComponent | ∃ v ∈ c, T.degree v ≤ 2} : Type u_1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.bbvGadgetL",
+      "type": "SimpleGraph (Fin 8)",
+      "value": "ChvatalToughness.graphOfEdgeList 8 ChvatalToughness.bbvGadgetLEdges"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.bbvGadgetLEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (2, 5), (2, 7), (3, 4), (3, 7), (4, 5), (4, 6), (5, 6)]"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.bbvGadgetM",
+      "type": "SimpleGraph (Fin 7)",
+      "value": "ChvatalToughness.graphOfEdgeList 7 ChvatalToughness.bbvGadgetMEdges"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.bbvGadgetMEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (0, 2), (0, 4), (1, 2), (1, 4), (1, 5), (1, 6), (2, 4), (2, 5), (3, 4), (3, 6), (4, 6)]"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.bbvLAdj.eq_1",
+          "statement": "∀ (ℓ m : ℕ) (k₁ k₂ : Fin ℓ), ChvatalToughness.bbvLAdj ℓ m (Sum.inl k₁) (Sum.inl k₂) = (k₁ ≠ k₂)"
+        },
+        {
+          "name": "ChvatalToughness.bbvLAdj.eq_2",
+          "statement": "∀ (ℓ m : ℕ) (val : Fin ℓ) (val_1 : Fin m × Fin 8), ChvatalToughness.bbvLAdj ℓ m (Sum.inl val) (Sum.inr val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.bbvLAdj.eq_3",
+          "statement": "∀ (ℓ m : ℕ) (val : Fin m × Fin 8) (val_1 : Fin ℓ), ChvatalToughness.bbvLAdj ℓ m (Sum.inr val) (Sum.inl val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.bbvLAdj.eq_4",
+          "statement": "∀ (ℓ m : ℕ) (i : Fin m) (u : Fin 8) (j : Fin m) (v : Fin 8), ChvatalToughness.bbvLAdj ℓ m (Sum.inr (i, u)) (Sum.inr (j, v)) = if i = j then ChvatalToughness.bbvGadgetL.Adj u v ∨ u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0 else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.bbvLAdj",
+      "type": "(ℓ m : ℕ) → ChvatalToughness.BBVLVert ℓ m → ChvatalToughness.BBVLVert ℓ m → Prop",
+      "value": "fun (ℓ m : ℕ) (x x_1 : ChvatalToughness.BBVLVert ℓ m) =>\n  match x, x_1 with\n  | Sum.inl k₁, Sum.inl k₂ => k₁ ≠ k₂\n  | Sum.inl val, Sum.inr val_1 => True\n  | Sum.inr val, Sum.inl val_1 => True\n  | Sum.inr (i, u), Sum.inr (j, v) =>\n    if i = j then ChvatalToughness.bbvGadgetL.Adj u v ∨ u = 0 ∧ v = 1 ∨ u = 1 ∧ v = 0\n    else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.bbvLGraph",
+      "type": "(ℓ m : ℕ) → SimpleGraph (ChvatalToughness.BBVLVert ℓ m)",
+      "value": "fun (ℓ m : ℕ) => { Adj := ChvatalToughness.bbvLAdj ℓ m, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.branchCount",
+      "type": "{W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → ℕ",
+      "value": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] => {v : W | 3 ≤ T.degree v}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.chordalBBVAdj.eq_1",
+          "statement": "∀ (ℓ m : ℕ) (k₁ k₂ : Fin ℓ), ChvatalToughness.chordalBBVAdj ℓ m (Sum.inl k₁) (Sum.inl k₂) = (k₁ ≠ k₂)"
+        },
+        {
+          "name": "ChvatalToughness.chordalBBVAdj.eq_2",
+          "statement": "∀ (ℓ m : ℕ) (val : Fin ℓ) (val_1 : Fin m × Fin 7), ChvatalToughness.chordalBBVAdj ℓ m (Sum.inl val) (Sum.inr val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.chordalBBVAdj.eq_3",
+          "statement": "∀ (ℓ m : ℕ) (val : Fin m × Fin 7) (val_1 : Fin ℓ), ChvatalToughness.chordalBBVAdj ℓ m (Sum.inr val) (Sum.inl val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.chordalBBVAdj.eq_4",
+          "statement": "∀ (ℓ m : ℕ) (i : Fin m) (u : Fin 7) (j : Fin m) (v : Fin 7), ChvatalToughness.chordalBBVAdj ℓ m (Sum.inr (i, u)) (Sum.inr (j, v)) = if i = j then ChvatalToughness.bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.chordalBBVAdj",
+      "type": "(ℓ m : ℕ) → ChvatalToughness.ChordalBBVVert ℓ m → ChvatalToughness.ChordalBBVVert ℓ m → Prop",
+      "value": "fun (ℓ m : ℕ) (x x_1 : ChvatalToughness.ChordalBBVVert ℓ m) =>\n  match x, x_1 with\n  | Sum.inl k₁, Sum.inl k₂ => k₁ ≠ k₂\n  | Sum.inl val, Sum.inr val_1 => True\n  | Sum.inr val, Sum.inl val_1 => True\n  | Sum.inr (i, u), Sum.inr (j, v) =>\n    if i = j then ChvatalToughness.bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.chvatalSplitAdj",
+      "type": "(ℓ : ℕ) → ChvatalToughness.ChvatalSplitVert ℓ → ChvatalToughness.ChvatalSplitVert ℓ → Prop",
+      "value": "fun (ℓ : ℕ) (x x_1 : ChvatalToughness.ChvatalSplitVert ℓ) =>\n  match x, x_1 with\n  | Sum.inl a₁, Sum.inl a₂ => a₁ ≠ a₂\n  | Sum.inl val, Sum.inr val_1 => True\n  | Sum.inr val, Sum.inl val_1 => True\n  | Sum.inr (Sum.inl r₁), Sum.inr (Sum.inl r₂) => r₁ ≠ r₂\n  | Sum.inr (Sum.inl r₁), Sum.inr (Sum.inr r₂) => r₁ = r₂\n  | Sum.inr (Sum.inr r₁), Sum.inr (Sum.inl r₂) => r₁ = r₂\n  | Sum.inr (Sum.inr val), Sum.inr (Sum.inr val_1) => False"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.compAfterDelete",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) => ChvatalToughness.numComponents (SimpleGraph.induce (↑S)ᶜ G)",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (S : Finset V) =>\n  ChvatalToughness.numComponents (SimpleGraph.induce (↑S : Set V)ᶜ G)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.crosses",
+      "type": "{V : Type u_1} → [DecidableEq V] → Finset V → Sym2 V → Bool",
+      "value": "fun {V : Type u_1} [DecidableEq V] (U : Finset V) => Sym2.lift ⟨fun (u v : V) => decide (u ∈ U) != decide (v ∈ U), ⋯⟩",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] (U : Finset V) =>\n  (Sym2.lift : { f : V → V → Bool // ∀ (a₁ a₂ : V), f a₁ a₂ = f a₂ a₁ } → Sym2 V → Bool)\n    ⟨fun (u v : V) => decide (u ∈ U) != decide (v ∈ U), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.cutWeight",
+      "type": "{V : Type u_1} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Finset V → ℚ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ)\n    (U : Finset V) =>\n  ∑ e ∈ G.edgeFinset with ChvatalToughness.crosses U e = true, f e"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.edgeListAdjBool",
+      "type": "List (ℕ × ℕ) → ℕ → ℕ → Bool",
+      "value": "fun (edges : List (ℕ × ℕ)) (u v : ℕ) =>\n  u != v && edges.any fun (p : ℕ × ℕ) => p.1 == u && p.2 == v || p.1 == v && p.2 == u"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.edgeSubsetDeg",
+      "type": "{W : Type u_1} → [DecidableEq W] → Finset (Sym2 W) → W → ℕ",
+      "value": "fun {W : Type u_1} [DecidableEq W] (B : Finset (Sym2 W)) (v : W) => {e ∈ B | v ∈ e}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.fracDeg",
+      "type": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → V → ℚ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) (v : V) =>\n  ∑ e ∈ G.incidenceFinset v, f e"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.graphOfEdgeList.eq_1",
+          "statement": "∀ (n : ℕ) (edges : List (ℕ × ℕ)), ChvatalToughness.graphOfEdgeList n edges = { Adj := fun (u v : Fin n) => ChvatalToughness.edgeListAdjBool edges (↑u : ℕ) (↑v : ℕ) = true, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.graphOfEdgeList",
+      "type": "(n : ℕ) → List (ℕ × ℕ) → SimpleGraph (Fin n)",
+      "value": "fun (n : ℕ) (edges : List (ℕ × ℕ)) =>\n  { Adj := fun (u v : Fin n) => ChvatalToughness.edgeListAdjBool edges ↑u ↑v = true, symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (n : ℕ) (edges : List (ℕ × ℕ)) =>\n  { Adj := fun (u v : Fin n) => ChvatalToughness.edgeListAdjBool edges (↑u : ℕ) (↑v : ℕ) = true, symm := ⋯,\n    loopless := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_1",
+          "statement": "∀ {ℓ a b : ℕ} (k₁ k₂ : Fin ℓ), ChvatalToughness.hybridAdj (Sum.inl k₁) (Sum.inl k₂) = (k₁ ≠ k₂)"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_2",
+          "statement": "∀ {ℓ a b : ℕ} (val : Fin ℓ) (val_1 : Fin a × Fin 7 ⊕ Fin b × Fin 2), ChvatalToughness.hybridAdj (Sum.inl val) (Sum.inr val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_3",
+          "statement": "∀ {ℓ a b : ℕ} (val : Fin a × Fin 7 ⊕ Fin b × Fin 2) (val_1 : Fin ℓ), ChvatalToughness.hybridAdj (Sum.inr val) (Sum.inl val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_4",
+          "statement": "∀ {ℓ a b : ℕ} (i : Fin a) (u : Fin 7) (j : Fin a) (v : Fin 7), ChvatalToughness.hybridAdj (Sum.inr (Sum.inl (i, u))) (Sum.inr (Sum.inl (j, v))) = if i = j then ChvatalToughness.bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_5",
+          "statement": "∀ {ℓ a b : ℕ} (fst : Fin a) (u : Fin 7) (fst_1 : Fin b) (p : Fin 2), ChvatalToughness.hybridAdj (Sum.inr (Sum.inl (fst, u))) (Sum.inr (Sum.inr (fst_1, p))) = ((u = 0 ∨ u = 1) ∧ p = 0)"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_6",
+          "statement": "∀ {ℓ a b : ℕ} (fst : Fin b) (p : Fin 2) (fst_1 : Fin a) (u : Fin 7), ChvatalToughness.hybridAdj (Sum.inr (Sum.inr (fst, p))) (Sum.inr (Sum.inl (fst_1, u))) = (p = 0 ∧ (u = 0 ∨ u = 1))"
+        },
+        {
+          "name": "ChvatalToughness.hybridAdj.eq_7",
+          "statement": "∀ {ℓ a b : ℕ} (i : Fin b) (p : Fin 2) (j : Fin b) (q : Fin 2), ChvatalToughness.hybridAdj (Sum.inr (Sum.inr (i, p))) (Sum.inr (Sum.inr (j, q))) = if i = j then p ≠ q else p = 0 ∧ q = 0"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.hybridAdj",
+      "type": "{ℓ a b : ℕ} → ChvatalToughness.HybridVert ℓ a b → ChvatalToughness.HybridVert ℓ a b → Prop",
+      "value": "fun {ℓ a b : ℕ} (x x_1 : ChvatalToughness.HybridVert ℓ a b) =>\n  match x, x_1 with\n  | Sum.inl k₁, Sum.inl k₂ => k₁ ≠ k₂\n  | Sum.inl val, Sum.inr val_1 => True\n  | Sum.inr val, Sum.inl val_1 => True\n  | Sum.inr (Sum.inl (i, u)), Sum.inr (Sum.inl (j, v)) =>\n    if i = j then ChvatalToughness.bbvGadgetM.Adj u v else (u = 0 ∨ u = 1) ∧ (v = 0 ∨ v = 1)\n  | Sum.inr (Sum.inl (fst, u)), Sum.inr (Sum.inr (fst_1, p)) => (u = 0 ∨ u = 1) ∧ p = 0\n  | Sum.inr (Sum.inr (fst, p)), Sum.inr (Sum.inl (fst_1, u)) => p = 0 ∧ (u = 0 ∨ u = 1)\n  | Sum.inr (Sum.inr (i, p)), Sum.inr (Sum.inr (j, q)) => if i = j then p ≠ q else p = 0 ∧ q = 0"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.hybridTableRow",
+      "type": "ℕ → (ℕ × ℕ × ℕ) × ℕ × ℚ",
+      "value": "fun (L : ℕ) =>\n  match L with\n  | 3 => ((1, 0, 3), 7, 1)\n  | 4 => ((1, 1, 2), 12, 1)\n  | 5 => ((2, 0, 5), 12, 6 / 5)\n  | 6 => ((1, 3, 0), 22, 4 / 3)\n  | 7 => ((3, 0, 7), 17, 9 / 7)\n  | 8 => ((2, 3, 2), 27, 4 / 3)\n  | 9 => ((2, 4, 1), 32, 3 / 2)\n  | 10 => ((2, 5, 0), 37, 17 / 11)\n  | 11 => ((3, 4, 3), 37, 3 / 2)\n  | 12 => ((3, 5, 2), 42, 20 / 13)\n  | 13 => ((3, 6, 1), 47, 11 / 7)\n  | 14 => ((3, 7, 0), 52, 8 / 5)\n  | x => ((1, 0, 3), 7, 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_1",
+          "statement": "∀ {a b : ℕ} (val : Unit) (fst : Fin a) (t : Fin 4), ChvatalToughness.hybridTreeAdj (Sum.inl val) (Sum.inr (Sum.inl (fst, t))) = (t = 0)"
+        },
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_2",
+          "statement": "∀ {a b : ℕ} (fst : Fin a) (t : Fin 4) (val : Unit), ChvatalToughness.hybridTreeAdj (Sum.inr (Sum.inl (fst, t))) (Sum.inl val) = (t = 0)"
+        },
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_3",
+          "statement": "∀ {a b : ℕ} (val : Unit) (val_1 : Fin b), ChvatalToughness.hybridTreeAdj (Sum.inl val) (Sum.inr (Sum.inr val_1)) = True"
+        },
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_4",
+          "statement": "∀ {a b : ℕ} (val : Fin b) (val_1 : Unit), ChvatalToughness.hybridTreeAdj (Sum.inr (Sum.inr val)) (Sum.inl val_1) = True"
+        },
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_5",
+          "statement": "∀ {a b : ℕ} (i₁ : Fin a) (t₁ : Fin 4) (i₂ : Fin a) (t₂ : Fin 4), ChvatalToughness.hybridTreeAdj (Sum.inr (Sum.inl (i₁, t₁))) (Sum.inr (Sum.inl (i₂, t₂))) = (i₁ = i₂ ∧ (t₁ = 0 ∧ t₂ = 1 ∨ t₁ = 1 ∧ t₂ = 0 ∨ t₁ = 0 ∧ t₂ = 2 ∨ t₁ = 2 ∧ t₂ = 0 ∨ t₁ = 2 ∧ t₂ = 3 ∨ t₁ = 3 ∧ t₂ = 2))"
+        },
+        {
+          "name": "ChvatalToughness.hybridTreeAdj.eq_6",
+          "statement": "∀ {a b : ℕ} (x x_1 : ChvatalToughness.HybridTreeVert a b), (∀ (val : Unit) (fst : Fin a) (t : Fin 4), x = Sum.inl val → x_1 = Sum.inr (Sum.inl (fst, t)) → False) → (∀ (fst : Fin a) (t : Fin 4) (val : Unit), x = Sum.inr (Sum.inl (fst, t)) → x_1 = Sum.inl val → False) → (∀ (val : Unit) (val_1 : Fin b), x = Sum.inl val → x_1 = Sum.inr (Sum.inr val_1) → False) → (∀ (val : Fin b) (val_1 : Unit), x = Sum.inr (Sum.inr val) → x_1 = Sum.inl val_1 → False) → (∀ (i₁ : Fin a) (t₁ : Fin 4) (i₂ : Fin a) (t₂ : Fin 4), x = Sum.inr (Sum.inl (i₁, t₁)) → x_1 = Sum.inr (Sum.inl (i₂, t₂)) → False) → ChvatalToughness.hybridTreeAdj x x_1 = False"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.hybridTreeAdj",
+      "type": "{a b : ℕ} → ChvatalToughness.HybridTreeVert a b → ChvatalToughness.HybridTreeVert a b → Prop",
+      "value": "fun {a b : ℕ} (x x_1 : ChvatalToughness.HybridTreeVert a b) =>\n  match x, x_1 with\n  | Sum.inl val, Sum.inr (Sum.inl (fst, t)) => t = 0\n  | Sum.inr (Sum.inl (fst, t)), Sum.inl val => t = 0\n  | Sum.inl val, Sum.inr (Sum.inr val_1) => True\n  | Sum.inr (Sum.inr val), Sum.inl val_1 => True\n  | Sum.inr (Sum.inl (i₁, t₁)), Sum.inr (Sum.inl (i₂, t₂)) =>\n    i₁ = i₂ ∧\n      (t₁ = 0 ∧ t₂ = 1 ∨ t₁ = 1 ∧ t₂ = 0 ∨ t₁ = 0 ∧ t₂ = 2 ∨ t₁ = 2 ∧ t₂ = 0 ∨ t₁ = 2 ∧ t₂ = 3 ∨ t₁ = 3 ∧ t₂ = 2)\n  | x, x_2 => False"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.inactiveCompCount",
+      "type": "{W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → ℕ",
+      "value": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) =>\n  Nat.card ↑{c : (T.deleteEdges ↑B).ConnectedComponent | ∀ v ∈ c, 3 ≤ T.degree v}",
+      "value_typed": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) =>\n  Nat.card (↑{c : (T.deleteEdges (↑B : Set (Sym2 W))).ConnectedComponent | ∀ v ∈ c, 3 ≤ T.degree v} : Type u_1)"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelBBVGadgetL",
+      "type": "DecidableRel ChvatalToughness.bbvGadgetL.Adj",
+      "value": "ChvatalToughness.instDecidableRelGraphOfEdgeList 8 ChvatalToughness.bbvGadgetLEdges"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelBBVGadgetM",
+      "type": "DecidableRel ChvatalToughness.bbvGadgetM.Adj",
+      "value": "ChvatalToughness.instDecidableRelGraphOfEdgeList 7 ChvatalToughness.bbvGadgetMEdges"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.instDecidableRelBBVLGraph.eq_1",
+          "statement": "∀ (ℓ m : ℕ) (x y : ChvatalToughness.BBVLVert ℓ m), ChvatalToughness.instDecidableRelBBVLGraph ℓ m x y = Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) => x = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj x y)) x (fun (k₁ : Fin ℓ) (h : x = Sum.inl k₁) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) => y = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj (Sum.inl k₁) y)) y (fun (k₂ : Fin ℓ) (h : y = Sum.inl k₂) => ⋯ ▸ { decide := !decide (k₁ = k₂), reflects_decide := ⋯ }) (fun (val : Fin m × Fin 8) (h : y = Sum.inr val) => ⋯ ▸ isTrue trivial) ⋯) (fun (p₁ : Fin m × Fin 8) (h : x = Sum.inr p₁) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) => y = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj (Sum.inr p₁) y)) y (fun (val : Fin ℓ) (h : y = Sum.inl val) => ⋯ ▸ isTrue trivial) (fun (p₂ : Fin m × Fin 8) (h : y = Sum.inr p₂) => ⋯ ▸ id inferInstance) ⋯) ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelBBVLGraph",
+      "type": "(ℓ m : ℕ) → DecidableRel (ChvatalToughness.bbvLGraph ℓ m).Adj",
+      "value": "fun (ℓ m : ℕ) (x y : ChvatalToughness.BBVLVert ℓ m) =>\n  Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) =>\n    x = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj x y)) x\n    (fun (k₁ : Fin ℓ) (h : x = Sum.inl k₁) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) =>\n          y = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj (Sum.inl k₁) y)) y\n          (fun (k₂ : Fin ℓ) (h : y = Sum.inl k₂) => ⋯ ▸ { decide := !decide (k₁ = k₂), reflects_decide := ⋯ })\n          (fun (val : Fin m × Fin 8) (h : y = Sum.inr val) => ⋯ ▸ isTrue trivial) ⋯)\n    (fun (p₁ : Fin m × Fin 8) (h : x = Sum.inr p₁) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 8) =>\n          y = t → Decidable ((ChvatalToughness.bbvLGraph ℓ m).Adj (Sum.inr p₁) y)) y\n          (fun (val : Fin ℓ) (h : y = Sum.inl val) => ⋯ ▸ isTrue trivial)\n          (fun (p₂ : Fin m × Fin 8) (h : y = Sum.inr p₂) => ⋯ ▸ id inferInstance) ⋯)\n    ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.instDecidableRelChordalBBV.eq_1",
+          "statement": "∀ (ℓ m : ℕ) (x y : ChvatalToughness.ChordalBBVVert ℓ m), ChvatalToughness.instDecidableRelChordalBBV ℓ m x y = Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) => x = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj x y)) x (fun (k₁ : Fin ℓ) (h : x = Sum.inl k₁) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) => y = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj (Sum.inl k₁) y)) y (fun (k₂ : Fin ℓ) (h : y = Sum.inl k₂) => ⋯ ▸ { decide := !decide (k₁ = k₂), reflects_decide := ⋯ }) (fun (val : Fin m × Fin 7) (h : y = Sum.inr val) => ⋯ ▸ isTrue trivial) ⋯) (fun (p₁ : Fin m × Fin 7) (h : x = Sum.inr p₁) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) => y = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj (Sum.inr p₁) y)) y (fun (val : Fin ℓ) (h : y = Sum.inl val) => ⋯ ▸ isTrue trivial) (fun (p₂ : Fin m × Fin 7) (h : y = Sum.inr p₂) => ⋯ ▸ id inferInstance) ⋯) ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelChordalBBV",
+      "type": "(ℓ m : ℕ) → DecidableRel (ChvatalToughness.ChordalBBV ℓ m).Adj",
+      "value": "fun (ℓ m : ℕ) (x y : ChvatalToughness.ChordalBBVVert ℓ m) =>\n  Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) =>\n    x = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj x y)) x\n    (fun (k₁ : Fin ℓ) (h : x = Sum.inl k₁) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) =>\n          y = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj (Sum.inl k₁) y)) y\n          (fun (k₂ : Fin ℓ) (h : y = Sum.inl k₂) => ⋯ ▸ { decide := !decide (k₁ = k₂), reflects_decide := ⋯ })\n          (fun (val : Fin m × Fin 7) (h : y = Sum.inr val) => ⋯ ▸ isTrue trivial) ⋯)\n    (fun (p₁ : Fin m × Fin 7) (h : x = Sum.inr p₁) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin ℓ ⊕ Fin m × Fin 7) =>\n          y = t → Decidable ((ChvatalToughness.ChordalBBV ℓ m).Adj (Sum.inr p₁) y)) y\n          (fun (val : Fin ℓ) (h : y = Sum.inl val) => ⋯ ▸ isTrue trivial)\n          (fun (p₂ : Fin m × Fin 7) (h : y = Sum.inr p₂) => ⋯ ▸ id inferInstance) ⋯)\n    ⋯"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelChvatalSplit",
+      "type": "(ℓ : ℕ) → DecidableRel (ChvatalToughness.ChvatalSplit ℓ).Adj",
+      "value": "fun (ℓ : ℕ) (x y : ChvatalToughness.ChvatalSplitVert ℓ) =>\n  Sum.casesOn x\n    (fun (a₁ : Fin ℓ) =>\n      Sum.casesOn y (fun (a₂ : Fin ℓ) => id inferInstance) fun (val : Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)) =>\n        Sum.casesOn val (fun (b₂ : Fin (2 * ℓ + 1)) => id inferInstance) fun (i₂ : Fin (2 * ℓ + 1)) => id inferInstance)\n    fun (val : Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)) =>\n    Sum.casesOn val\n      (fun (b₁ : Fin (2 * ℓ + 1)) =>\n        Sum.casesOn y (fun (a₂ : Fin ℓ) => id inferInstance) fun (val : Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)) =>\n          Sum.casesOn val (fun (b₂ : Fin (2 * ℓ + 1)) => id inferInstance) fun (i₂ : Fin (2 * ℓ + 1)) =>\n            id inferInstance)\n      fun (i₁ : Fin (2 * ℓ + 1)) =>\n      Sum.casesOn y (fun (a₂ : Fin ℓ) => id inferInstance) fun (val : Fin (2 * ℓ + 1) ⊕ Fin (2 * ℓ + 1)) =>\n        Sum.casesOn val (fun (b₂ : Fin (2 * ℓ + 1)) => id inferInstance) fun (i₂ : Fin (2 * ℓ + 1)) => id inferInstance"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.instDecidableRelGraphOfEdgeList.eq_1",
+          "statement": "∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n), ChvatalToughness.instDecidableRelGraphOfEdgeList n edges u v = ChvatalToughness.instDecidableRelGraphOfEdgeList._aux_1 n edges u v"
+        }
+      ],
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelGraphOfEdgeList",
+      "type": "(n : ℕ) → (edges : List (ℕ × ℕ)) → DecidableRel (ChvatalToughness.graphOfEdgeList n edges).Adj",
+      "value": "fun (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n) => ChvatalToughness.instDecidableRelGraphOfEdgeList._aux_1 n edges u v"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelHybridHostTree",
+      "type": "(a b : ℕ) → DecidableRel (ChvatalToughness.HybridHostTree a b).Adj",
+      "value": "fun (a b : ℕ) (x y : ChvatalToughness.HybridTreeVert a b) =>\n  Sum.casesOn x\n    (fun (val : Unit) =>\n      Sum.casesOn y (fun (val_1 : Unit) => id inferInstance) fun (val_1 : Fin a × Fin 4 ⊕ Fin b) =>\n        Sum.casesOn val_1\n          (fun (val_2 : Fin a × Fin 4) => Prod.casesOn val_2 fun (i₂ : Fin a) (t₂ : Fin 4) => id inferInstance)\n          fun (j₂ : Fin b) => id inferInstance)\n    fun (val : Fin a × Fin 4 ⊕ Fin b) =>\n    Sum.casesOn val\n      (fun (val : Fin a × Fin 4) =>\n        Prod.casesOn val fun (i₁ : Fin a) (t₁ : Fin 4) =>\n          Sum.casesOn y (fun (val : Unit) => id inferInstance) fun (val : Fin a × Fin 4 ⊕ Fin b) =>\n            Sum.casesOn val\n              (fun (val : Fin a × Fin 4) => Prod.casesOn val fun (i₂ : Fin a) (t₂ : Fin 4) => id inferInstance)\n              fun (j₂ : Fin b) => id inferInstance)\n      fun (j₁ : Fin b) =>\n      Sum.casesOn y (fun (val : Unit) => id inferInstance) fun (val : Fin a × Fin 4 ⊕ Fin b) =>\n        Sum.casesOn val\n          (fun (val : Fin a × Fin 4) => Prod.casesOn val fun (i₂ : Fin a) (t₂ : Fin 4) => id inferInstance)\n          fun (j₂ : Fin b) => id inferInstance"
+    },
+    {
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelPetersen",
+      "type": "DecidableRel ChvatalToughness.petersenGraph.Adj",
+      "value": "ChvatalToughness.instDecidableRelGraphOfEdgeList 10 ChvatalToughness.petersenEdges"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.instDecidableRelSharpTree.eq_1",
+          "statement": "∀ (L : ℕ) (hL : 3 ≤ L) (x y : Fin (L - 2) ⊕ Fin L × Fin 3), ChvatalToughness.instDecidableRelSharpTree L hL x y = Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) => x = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj x y)) x (fun (i : Fin (L - 2)) (h : x = Sum.inl i) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) => y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inl i) y)) y (fun (j : Fin (L - 2)) (h : y = Sum.inl j) => ⋯ ▸ { decide := decide ((↑i : ℕ) + 1 = (↑j : ℕ)) || decide ((↑j : ℕ) + 1 = (↑i : ℕ)), reflects_decide := ⋯ }) (fun (kp : Fin L × Fin 3) (h : y = Sum.inr kp) => ⋯ ▸ { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1), reflects_decide := ⋯ }) ⋯) (fun (kp : Fin L × Fin 3) (h : x = Sum.inr kp) => ⋯ ▸ Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) => y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inr kp) y)) y (fun (i : Fin (L - 2)) (h : y = Sum.inl i) => ⋯ ▸ { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1), reflects_decide := ⋯ }) (fun (kp2 : Fin L × Fin 3) (h : y = Sum.inr kp2) => ⋯ ▸ { decide := decide (kp.1 = kp2.1) && decide (kp.2 = 0 ∧ kp2.2 = 1 ∨ kp.2 = 1 ∧ kp2.2 = 0 ∨ kp.2 = 1 ∧ kp2.2 = 2 ∨ kp.2 = 2 ∧ kp2.2 = 1), reflects_decide := ⋯ }) ⋯) ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ChvatalToughness.instDecidableRelSharpTree",
+      "type": "(L : ℕ) → (hL : 3 ≤ L) → DecidableRel (ChvatalToughness.sharpTree L hL).Adj",
+      "value": "fun (L : ℕ) (hL : 3 ≤ L) (x y : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n  Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n    x = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj x y)) x\n    (fun (i : Fin (L - 2)) (h : x = Sum.inl i) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n          y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inl i) y)) y\n          (fun (j : Fin (L - 2)) (h : y = Sum.inl j) =>\n            ⋯ ▸ { decide := decide (↑i + 1 = ↑j) || decide (↑j + 1 = ↑i), reflects_decide := ⋯ })\n          (fun (kp : Fin L × Fin 3) (h : y = Sum.inr kp) =>\n            ⋯ ▸\n              { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1),\n                reflects_decide := ⋯ })\n          ⋯)\n    (fun (kp : Fin L × Fin 3) (h : x = Sum.inr kp) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n          y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inr kp) y)) y\n          (fun (i : Fin (L - 2)) (h : y = Sum.inl i) =>\n            ⋯ ▸\n              { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1),\n                reflects_decide := ⋯ })\n          (fun (kp2 : Fin L × Fin 3) (h : y = Sum.inr kp2) =>\n            ⋯ ▸\n              {\n                decide :=\n                  decide (kp.1 = kp2.1) &&\n                    decide (kp.2 = 0 ∧ kp2.2 = 1 ∨ kp.2 = 1 ∧ kp2.2 = 0 ∨ kp.2 = 1 ∧ kp2.2 = 2 ∨ kp.2 = 2 ∧ kp2.2 = 1),\n                reflects_decide := ⋯ })\n          ⋯)\n    ⋯",
+      "value_typed": "fun (L : ℕ) (hL : 3 ≤ L) (x y : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n  Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n    x = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj x y)) x\n    (fun (i : Fin (L - 2)) (h : x = Sum.inl i) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n          y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inl i) y)) y\n          (fun (j : Fin (L - 2)) (h : y = Sum.inl j) =>\n            ⋯ ▸\n              { decide := decide ((↑i : ℕ) + 1 = (↑j : ℕ)) || decide ((↑j : ℕ) + 1 = (↑i : ℕ)), reflects_decide := ⋯ })\n          (fun (kp : Fin L × Fin 3) (h : y = Sum.inr kp) =>\n            ⋯ ▸\n              { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1),\n                reflects_decide := ⋯ })\n          ⋯)\n    (fun (kp : Fin L × Fin 3) (h : x = Sum.inr kp) =>\n      ⋯ ▸\n        Sum.casesOn (motive := fun (t : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n          y = t → Decidable ((ChvatalToughness.sharpTree L hL).Adj (Sum.inr kp) y)) y\n          (fun (i : Fin (L - 2)) (h : y = Sum.inl i) =>\n            ⋯ ▸\n              { decide := decide (kp.2 = 0) && decide (i = ChvatalToughness.sharpBranchOf L hL kp.1),\n                reflects_decide := ⋯ })\n          (fun (kp2 : Fin L × Fin 3) (h : y = Sum.inr kp2) =>\n            ⋯ ▸\n              {\n                decide :=\n                  decide (kp.1 = kp2.1) &&\n                    decide (kp.2 = 0 ∧ kp2.2 = 1 ∨ kp.2 = 1 ∧ kp2.2 = 0 ∨ kp.2 = 1 ∧ kp2.2 = 2 ∨ kp.2 = 2 ∧ kp2.2 = 1),\n                reflects_decide := ⋯ })\n          ⋯)\n    ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.k23Graph",
+      "type": "SimpleGraph (Fin 5)",
+      "value": "ChvatalToughness.graphOfEdgeList 5 [(0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.leafCount",
+      "type": "{W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → ℕ",
+      "value": "fun {W : Type u_1} [Fintype W] (T : SimpleGraph W) [DecidableRel T.Adj] => {v : W | T.degree v = 1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.leafIncidence",
+      "type": "{W : Type u_1} → [Fintype W] → [DecidableEq W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → ℕ",
+      "value": "fun {W : Type u_1} [Fintype W] [DecidableEq W] (T : SimpleGraph W) [DecidableRel T.Adj] (B : Finset (Sym2 W)) =>\n  ∑ v : W with T.degree v = 1, ChvatalToughness.edgeSubsetDeg B v"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.localGadgetGraph",
+      "type": "{ℓ c m : ℕ} →\n  {wSize : Fin m → ℕ} →\n    SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize) →\n      (Fin m → Fin c) → (Fin m → Fin c) → (i : Fin m) → SimpleGraph (ChvatalToughness.LocalGadgetVert (wSize i))",
+      "value": "fun {ℓ c m : ℕ} {wSize : Fin m → ℕ} (G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize))\n    (portU portV : Fin m → Fin c) (i : Fin m) =>\n  {\n    Adj := fun (x y : ChvatalToughness.LocalGadgetVert (wSize i)) =>\n      match x, y with\n      | Sum.inl val, Sum.inl val_1 => False\n      | x, y => G.Adj (ChvatalToughness.localToGen portU portV i x) (ChvatalToughness.localToGen portU portV i y),\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.localToGen",
+      "type": "{ℓ c m : ℕ} →\n  {wSize : Fin m → ℕ} →\n    (Fin m → Fin c) →\n      (Fin m → Fin c) →\n        (i : Fin m) → ChvatalToughness.LocalGadgetVert (wSize i) → ChvatalToughness.GenBBVVert ℓ c m wSize",
+      "value": "fun {ℓ c m : ℕ} {wSize : Fin m → ℕ} (portU portV : Fin m → Fin c) (i : Fin m)\n    (x : ChvatalToughness.LocalGadgetVert (wSize i)) =>\n  match x with\n  | Sum.inl false => Sum.inr (Sum.inl (portU i))\n  | Sum.inl true => Sum.inr (Sum.inl (portV i))\n  | Sum.inr w => Sum.inr (Sum.inr ⟨i, w⟩)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.numComponents",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => Nat.card G.ConnectedComponent"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.omegaPrime",
+      "type": "{V : Type u_1} → SimpleGraph V → V → V → Finset V → ℕ",
+      "value": "fun {V : Type u_1} (H : SimpleGraph V) (u v : V) (S₀ : Finset V) =>\n  Nat.card ↑{c : (SimpleGraph.induce (↑S₀)ᶜ H).ConnectedComponent | ∀ x ∈ c, ↑x ≠ u ∧ ↑x ≠ v}",
+      "value_typed": "fun {V : Type u_1} (H : SimpleGraph V) (u v : V) (S₀ : Finset V) =>\n  Nat.card\n    (↑{c : (SimpleGraph.induce (↑S₀ : Set V)ᶜ H).ConnectedComponent | ∀ x ∈ c, (↑x : V) ≠ u ∧ (↑x : V) ≠ v} : Type u_1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.path3Graph",
+      "type": "SimpleGraph (Fin 3)",
+      "value": "ChvatalToughness.graphOfEdgeList 3 [(0, 1), (1, 2)]"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.path4Graph",
+      "type": "SimpleGraph (Fin 4)",
+      "value": "ChvatalToughness.graphOfEdgeList 4 [(0, 1), (1, 2), (2, 3)]"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.petersenEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (5, 7), (7, 9), (9, 6), (6, 8), (8, 5), (0, 5), (1, 6), (2, 7), (3, 8), (4, 9)]"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.petersenGraph",
+      "type": "SimpleGraph (Fin 10)",
+      "value": "ChvatalToughness.graphOfEdgeList 10 ChvatalToughness.petersenEdges"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.sharpBranchOf",
+      "type": "(L : ℕ) → 3 ≤ L → Fin L → Fin (L - 2)",
+      "value": "fun (L : ℕ) (hL : 3 ≤ L) (k : Fin L) => ⟨min (L - 3) (↑k - 1), ⋯⟩",
+      "value_typed": "fun (L : ℕ) (hL : 3 ≤ L) (k : Fin L) => ⟨min (L - 3) ((↑k : ℕ) - 1), ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.sharpTree",
+      "type": "(L : ℕ) → 3 ≤ L → SimpleGraph (Fin (L - 2) ⊕ Fin L × Fin 3)",
+      "value": "fun (L : ℕ) (hL : 3 ≤ L) => { Adj := ChvatalToughness.sharpTreeAdj L hL, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChvatalToughness.sharpTreeAdj.eq_1",
+          "statement": "∀ (L : ℕ) (hL : 3 ≤ L) (i j : Fin (L - 2)), ChvatalToughness.sharpTreeAdj L hL (Sum.inl i) (Sum.inl j) = ((↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ))"
+        },
+        {
+          "name": "ChvatalToughness.sharpTreeAdj.eq_2",
+          "statement": "∀ (L : ℕ) (hL : 3 ≤ L) (i : Fin (L - 2)) (k : Fin L) (p : Fin 3), ChvatalToughness.sharpTreeAdj L hL (Sum.inl i) (Sum.inr (k, p)) = (p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k)"
+        },
+        {
+          "name": "ChvatalToughness.sharpTreeAdj.eq_3",
+          "statement": "∀ (L : ℕ) (hL : 3 ≤ L) (k : Fin L) (p : Fin 3) (i : Fin (L - 2)), ChvatalToughness.sharpTreeAdj L hL (Sum.inr (k, p)) (Sum.inl i) = (p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k)"
+        },
+        {
+          "name": "ChvatalToughness.sharpTreeAdj.eq_4",
+          "statement": "∀ (L : ℕ) (hL : 3 ≤ L) (k₁ : Fin L) (p₁ : Fin 3) (k₂ : Fin L) (p₂ : Fin 3), ChvatalToughness.sharpTreeAdj L hL (Sum.inr (k₁, p₁)) (Sum.inr (k₂, p₂)) = (k₁ = k₂ ∧ (p₁ = 0 ∧ p₂ = 1 ∨ p₁ = 1 ∧ p₂ = 0 ∨ p₁ = 1 ∧ p₂ = 2 ∨ p₁ = 2 ∧ p₂ = 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "ChvatalToughness.sharpTreeAdj",
+      "type": "(L : ℕ) → 3 ≤ L → Fin (L - 2) ⊕ Fin L × Fin 3 → Fin (L - 2) ⊕ Fin L × Fin 3 → Prop",
+      "value": "fun (L : ℕ) (hL : 3 ≤ L) (x x_1 : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n  match x, x_1 with\n  | Sum.inl i, Sum.inl j => ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i\n  | Sum.inl i, Sum.inr (k, p) => p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k\n  | Sum.inr (k, p), Sum.inl i => p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k\n  | Sum.inr (k₁, p₁), Sum.inr (k₂, p₂) =>\n    k₁ = k₂ ∧ (p₁ = 0 ∧ p₂ = 1 ∨ p₁ = 1 ∧ p₂ = 0 ∨ p₁ = 1 ∧ p₂ = 2 ∨ p₁ = 2 ∧ p₂ = 1)",
+      "value_typed": "fun (L : ℕ) (hL : 3 ≤ L) (x x_1 : Fin (L - 2) ⊕ Fin L × Fin 3) =>\n  match x, x_1 with\n  | Sum.inl i, Sum.inl j => (↑i : ℕ) + 1 = (↑j : ℕ) ∨ (↑j : ℕ) + 1 = (↑i : ℕ)\n  | Sum.inl i, Sum.inr (k, p) => p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k\n  | Sum.inr (k, p), Sum.inl i => p = 0 ∧ i = ChvatalToughness.sharpBranchOf L hL k\n  | Sum.inr (k₁, p₁), Sum.inr (k₂, p₂) =>\n    k₁ = k₂ ∧ (p₁ = 0 ∧ p₂ = 1 ∨ p₁ = 1 ∧ p₂ = 0 ∨ p₁ = 1 ∧ p₂ = 2 ∨ p₁ = 2 ∧ p₂ = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.sp1Adj",
+      "type": "(m : ℕ) → ChvatalToughness.Sp1Vert m → ChvatalToughness.Sp1Vert m → Prop",
+      "value": "fun (m : ℕ) (x x_1 : ChvatalToughness.Sp1Vert m) =>\n  match x, x_1 with\n  | Sum.inr u, Sum.inr v => u ≠ v\n  | Sum.inl j, Sum.inr v => ↑v = 0 ∨ ↑v = ↑j + 1\n  | Sum.inr v, Sum.inl j => ↑v = 0 ∨ ↑v = ↑j + 1\n  | Sum.inl val, Sum.inl val_1 => False",
+      "value_typed": "fun (m : ℕ) (x x_1 : ChvatalToughness.Sp1Vert m) =>\n  match x, x_1 with\n  | Sum.inr u, Sum.inr v => u ≠ v\n  | Sum.inl j, Sum.inr v => (↑v : ℕ) = 0 ∨ (↑v : ℕ) = (↑j : ℕ) + 1\n  | Sum.inr v, Sum.inl j => (↑v : ℕ) = 0 ∨ (↑v : ℕ) = (↑j : ℕ) + 1\n  | Sum.inl val, Sum.inl val_1 => False"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.sp1Family",
+      "type": "(m : ℕ) → SimpleGraph (ChvatalToughness.Sp1Vert m)",
+      "value": "fun (m : ℕ) => { Adj := ChvatalToughness.sp1Adj m, symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.totalWeight",
+      "type": "{V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → ℚ",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : Sym2 V → ℚ) => ∑ e ∈ G.edgeFinset, f e"
+    },
+    {
+      "kind": "def",
+      "name": "ChvatalToughness.w6Graph",
+      "type": "SimpleGraph (Fin 6)",
+      "value": "ChvatalToughness.graphOfEdgeList 6 [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (4, 5)]"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ChvatalToughness.BaseTree.grayOwner",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChvatalToughness.activeCompCount",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChvatalToughness.hybridTableRow",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.inactiveCompCount",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChvatalToughness.instDecidableRelSharpTree",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.numComponents",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChvatalToughness.omegaPrime",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_bbv_orders",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_chordalBBV",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_chordal_not_fractional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_hybridtau_all",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_leafage",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_lem_hall",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_lem_hall_chordal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_petersen",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_sharp_discharging",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_small_order_census_maxlean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_split",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.paper_trace",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpBranchOf",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpBranchOf_lt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpTree",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpTreeAdj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpTree_irrefl",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChvatalToughness.sharpTree_symm",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ChvatalToughness.BaseTree.existsUnique_grayOwner",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} (bt : ChvatalToughness.BaseTree G) {e : Sym2 (Fin bt.n)}, e ∈ bt.E_gray → ∃! i : V, i ∈ bt.I ∧ ∀ (w : Fin bt.n), w ∈ bt.Q i ↔ w ∈ e",
+      "statement_sha256": "7b25a3e82dfbe4c0f2227a51026afe07bf89fb06586a55c18d9e2b32274f2d2a"
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.hyperEdges_loop",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) (x : ↥(bt.U \\ Z)), (∀ w ∈ e, w ∈ bt.Q ↑x) → {x} ∈ bt.hyperEdges Z e",
+      "statement_sha256": "e18b269baba55cc10373faa8e65382c80ff565f29491247c88f5f6441714a5a1",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) (x : ↥(bt.U \\ Z)), (∀ w ∈ e, w ∈ bt.Q (↑x : V)) → {x} ∈ bt.hyperEdges Z e"
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.hyperEdges_valid",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)), ∀ h ∈ bt.hyperEdges Z e, (∃ (x : ↥(bt.U \\ Z)), h = {x} ∧ ∀ w ∈ e, w ∈ bt.Q ↑x) ∨ ∃ (x : ↥(bt.U \\ Z)) (y : ↥(bt.U \\ Z)), x ≠ y ∧ h = {x, y} ∧ ∃ (t : Fin bt.n) (u : Fin bt.n), e = s(t, u) ∧ t ∈ bt.Q ↑x ∧ u ∈ bt.Q ↑y",
+      "statement_sha256": "042afc96623d969901a9b2ee3b7e71b284f3ea3f03bd901adf134d6d105f2119",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)), ∀ h ∈ bt.hyperEdges Z e, (∃ (x : ↥(bt.U \\ Z)), h = {x} ∧ ∀ w ∈ e, w ∈ bt.Q (↑x : V)) ∨ ∃ (x : ↥(bt.U \\ Z)) (y : ↥(bt.U \\ Z)), x ≠ y ∧ h = {x, y} ∧ ∃ (t : Fin bt.n) (u : Fin bt.n), e = s(t, u) ∧ t ∈ bt.Q (↑x : V) ∧ u ∈ bt.Q (↑y : V)"
+    },
+    {
+      "name": "ChvatalToughness.bbvLGraph_irrefl",
+      "statement": "∀ (ℓ m : ℕ), Std.Irrefl (ChvatalToughness.bbvLAdj ℓ m)",
+      "statement_sha256": "630fa71c4603d80b31b7f74bb3391248bb7a8de0fdb44816255d855c4aaad929"
+    },
+    {
+      "name": "ChvatalToughness.bbvLGraph_symm",
+      "statement": "∀ (ℓ m : ℕ), Std.Symm (ChvatalToughness.bbvLAdj ℓ m)",
+      "statement_sha256": "dea46463f35c161172f99c6357477a3fd75590cf52a951f23cd3cc5f0ca439d2"
+    },
+    {
+      "name": "ChvatalToughness.chordalBBV_irrefl",
+      "statement": "∀ (ℓ m : ℕ), Std.Irrefl (ChvatalToughness.chordalBBVAdj ℓ m)",
+      "statement_sha256": "e4c9a66ccdc140f3ab09f7abf50f4e69f0ea7c3640c2ce20c173a5e9d8dff62d"
+    },
+    {
+      "name": "ChvatalToughness.chordalBBV_symm",
+      "statement": "∀ (ℓ m : ℕ), Std.Symm (ChvatalToughness.chordalBBVAdj ℓ m)",
+      "statement_sha256": "980109b0b943be0a3021c64c08591b5b685cde5ed2c3020ca9d418e2a698b35a"
+    },
+    {
+      "name": "ChvatalToughness.chvatalSplit_irrefl",
+      "statement": "∀ (ℓ : ℕ), Std.Irrefl (ChvatalToughness.chvatalSplitAdj ℓ)",
+      "statement_sha256": "adc0ab0baf6d6fcd57b8a98cc4523b78725fef539520abe69f4544ed278bb302"
+    },
+    {
+      "name": "ChvatalToughness.chvatalSplit_symm",
+      "statement": "∀ (ℓ : ℕ), Std.Symm (ChvatalToughness.chvatalSplitAdj ℓ)",
+      "statement_sha256": "30045180c0e244d9be8dab889270e68005e3f969c9b9f816d7ad64024839ab61"
+    },
+    {
+      "name": "ChvatalToughness.crosses_comm",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (U : Finset V) (u v : V), (decide (u ∈ U) != decide (v ∈ U)) = (decide (v ∈ U) != decide (u ∈ U))",
+      "statement_sha256": "e163cccbdf806dc2b0edc05c31532a5215680db6f9c467bea5a133c8b04f9ffe"
+    },
+    {
+      "name": "ChvatalToughness.edgeListAdjBool_irrefl",
+      "statement": "∀ (edges : List (ℕ × ℕ)) (u : ℕ), ChvatalToughness.edgeListAdjBool edges u u = false",
+      "statement_sha256": "8b81ea929da86faf86e0414d91a096266dad7aec555374a6ae991ea2b4bf6994"
+    },
+    {
+      "name": "ChvatalToughness.edgeListAdjBool_symm",
+      "statement": "∀ (edges : List (ℕ × ℕ)) (u v : ℕ), ChvatalToughness.edgeListAdjBool edges u v = ChvatalToughness.edgeListAdjBool edges v u",
+      "statement_sha256": "cfe679efa464a310a763ff29903e656c5a182e6961476c1ef925ace95607a05f"
+    },
+    {
+      "name": "ChvatalToughness.exists_reduced_treeRep",
+      "statement": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W] [inst_3 : DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [inst_4 : DecidableRel T.Adj] (rep : ChvatalToughness.TreeRep G T), ∃ (n : ℕ) (T' : SimpleGraph (Fin n)) (x : DecidableRel T'.Adj) (rep' : ChvatalToughness.TreeRep G T'), ChvatalToughness.leafCount T' ≤ ChvatalToughness.leafCount T ∧ ChvatalToughness.branchCount T' ≤ ChvatalToughness.branchCount T ∧ (∀ (y z : Fin n), T'.Adj y z → ¬rep'.bag z ⊆ rep'.bag y) ∧ (2 ≤ n → ∀ (z : Fin n), T'.degree z = 1 → ∃ (x : V), rep'.sub x = {z})",
+      "statement_sha256": "d841fd3d44950c312ca7fdf2190f369744a2f7dd9a1f71f9cd16699ea8fcc709"
+    },
+    {
+      "name": "ChvatalToughness.graphOfEdgeList_adj_irrefl",
+      "statement": "∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u : Fin n), ¬ChvatalToughness.edgeListAdjBool edges ↑u ↑u = true",
+      "statement_sha256": "99e9817c98b48ec8c1e3d209700e667f5a30d71cf30fa7664ed43f6e1830fa1e",
+      "statement_typed": "∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u : Fin n), ¬ChvatalToughness.edgeListAdjBool edges (↑u : ℕ) (↑u : ℕ) = true"
+    },
+    {
+      "name": "ChvatalToughness.graphOfEdgeList_adj_symm",
+      "statement": "∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n), ChvatalToughness.edgeListAdjBool edges ↑u ↑v = true → ChvatalToughness.edgeListAdjBool edges ↑v ↑u = true",
+      "statement_sha256": "49342d5043f00995950276ade85fbef70fe44e5819665b0ca6bf3102298779aa",
+      "statement_typed": "∀ (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n), ChvatalToughness.edgeListAdjBool edges (↑u : ℕ) (↑v : ℕ) = true → ChvatalToughness.edgeListAdjBool edges (↑v : ℕ) (↑u : ℕ) = true"
+    },
+    {
+      "name": "ChvatalToughness.hybridGraph_irrefl",
+      "statement": "∀ (ℓ a b : ℕ), Std.Irrefl ChvatalToughness.hybridAdj",
+      "statement_sha256": "7bc9e53b9103fc4217d6f6513047a7b22444b53fe010b183321ce999554b00c1"
+    },
+    {
+      "name": "ChvatalToughness.hybridGraph_symm",
+      "statement": "∀ (ℓ a b : ℕ), Std.Symm ChvatalToughness.hybridAdj",
+      "statement_sha256": "c979fcfcf146559d4283ff05e08319ef3abee58b6694c50c5d1ab9f35faeb81b"
+    },
+    {
+      "name": "ChvatalToughness.hybridHostTree_irrefl",
+      "statement": "∀ (a b : ℕ), Std.Irrefl ChvatalToughness.hybridTreeAdj",
+      "statement_sha256": "12bef61c445f63f59459b28ffcf0bc065c3ee3d8ba09e39e13aedb11d0aa74a8"
+    },
+    {
+      "name": "ChvatalToughness.hybridHostTree_symm",
+      "statement": "∀ (a b : ℕ), Std.Symm ChvatalToughness.hybridTreeAdj",
+      "statement_sha256": "0e3dc1d8178c52d773250cec3b3a6f17df31fa773dd26c95aa987f444cb494f5"
+    },
+    {
+      "name": "ChvatalToughness.localGadgetGraph_irrefl",
+      "statement": "∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} (G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)) (portU portV : Fin m → Fin c) (i : Fin m),\n  Std.Irrefl fun (x y : ChvatalToughness.LocalGadgetVert (wSize i)) =>\n    match x, y with\n    | Sum.inl val, Sum.inl val_1 => False\n    | x, y => G.Adj (ChvatalToughness.localToGen portU portV i x) (ChvatalToughness.localToGen portU portV i y)",
+      "statement_sha256": "03c9ea916c20f3bd5b1bf050fa69d3d0cfdf71540ab2db919114e996d5d8a87c"
+    },
+    {
+      "name": "ChvatalToughness.localGadgetGraph_symm",
+      "statement": "∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} (G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)) (portU portV : Fin m → Fin c) (i : Fin m),\n  Std.Symm fun (x y : ChvatalToughness.LocalGadgetVert (wSize i)) =>\n    match x, y with\n    | Sum.inl val, Sum.inl val_1 => False\n    | x, y => G.Adj (ChvatalToughness.localToGen portU portV i x) (ChvatalToughness.localToGen portU portV i y)",
+      "statement_sha256": "2b16c67223eb22687d76255d4084b2ebac616366d8c079d2cc9f85e802f1bf34"
+    },
+    {
+      "name": "ChvatalToughness.paper_bbvL_sep",
+      "statement": "∀ {ℓ m : ℕ}, 1 ≤ ℓ → 2 * ℓ + 1 ≤ m → Fintype.card (ChvatalToughness.BBVLVert ℓ m) = ℓ + 8 * m ∧ ¬(ChvatalToughness.bbvLGraph ℓ m).IsHamiltonian ∧ ∃ (f : Sym2 (ChvatalToughness.BBVLVert ℓ m) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.bbvLGraph ℓ m) f",
+      "statement_sha256": "b4c2aa3cf8d8a14284430f4a98f9dd2dddd38162837f4477657acba952898b88"
+    },
+    {
+      "name": "ChvatalToughness.paper_bbv_orders",
+      "statement": "(∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c}, ChvatalToughness.IsGenBBVGraph G portU portV → ¬G.IsHamiltonian ∧ (ChvatalToughness.IsTough G (3 / 2) → 25 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)) ∧ (ChvatalToughness.IsTough G 2 → 42 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)) ∧ ∀ (t : ℚ), 2 < t → ChvatalToughness.IsTough G t → 59 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)) ∧ (Fintype.card (ChvatalToughness.BBVLVert 1 3) = 25 ∧ ¬(ChvatalToughness.bbvLGraph 1 3).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 1 3) (3 / 2)) ∧ (Fintype.card (ChvatalToughness.BBVLVert 2 5) = 42 ∧ ¬(ChvatalToughness.bbvLGraph 2 5).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 2 5) 2) ∧ Fintype.card (ChvatalToughness.BBVLVert 3 7) = 59 ∧ ¬(ChvatalToughness.bbvLGraph 3 7).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 3 7) (31 / 15) ∧ 2 < 31 / 15",
+      "statement_sha256": "01be5594db8f11149f860a47071b1ff82293679137cb0c3bce1812a31d59823e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ChvatalToughness.paper_chordalBBV",
+      "statement": "∀ {ℓ m : ℕ}, 1 ≤ ℓ → Fintype.card (ChvatalToughness.ChordalBBVVert ℓ m) = ℓ + 7 * m ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.ChordalBBV ℓ m) ∧ (∀ (f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ), ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChordalBBV ℓ m) f → 29 * ↑m / 4 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChordalBBV ℓ m) f) ∧ (2 * ℓ + 1 ≤ m → ¬(ChvatalToughness.ChordalBBV ℓ m).IsHamiltonian ∧ ((∃ (f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) f) ↔ m ≤ 4 * ℓ))",
+      "statement_sha256": "5c7f2c41c9ce90c17e29c7932d3d6fa97c3d1c6d862099e01e62c8edada0a70e",
+      "statement_typed": "∀ {ℓ m : ℕ}, 1 ≤ ℓ → Fintype.card (ChvatalToughness.ChordalBBVVert ℓ m) = ℓ + 7 * m ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.ChordalBBV ℓ m) ∧ (∀ (f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ), ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChordalBBV ℓ m) f → 29 * (↑m : ℚ) / 4 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChordalBBV ℓ m) f) ∧ (2 * ℓ + 1 ≤ m → ¬(ChvatalToughness.ChordalBBV ℓ m).IsHamiltonian ∧ ((∃ (f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) f) ↔ m ≤ 4 * ℓ))"
+    },
+    {
+      "name": "ChvatalToughness.paper_chordal_not_fractional",
+      "statement": "∀ (ε : ℚ), 0 < ε → ∃ (ℓ : ℕ) (m : ℕ), 2 ≤ ℓ ∧ m = 4 * ℓ + 1 ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.ChordalBBV ℓ m) ∧ ChvatalToughness.IsTough (ChvatalToughness.ChordalBBV ℓ m) (13 / 8 - ε) ∧ ¬∃ (f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) f",
+      "statement_sha256": "45dac79b7c64098b0c556618933fa1d1bea4909cdf3d70abe534152459694c87"
+    },
+    {
+      "name": "ChvatalToughness.paper_discharge",
+      "statement": "∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],\n  T.IsTree →\n    2 ≤ Fintype.card W →\n      ∀ {E_gray B F_gray : Finset (Sym2 W)},\n        ChvatalToughness.ValidGrayMatching T E_gray →\n          B ⊆ T.edgeFinset →\n            B.Nonempty →\n              F_gray ⊆ E_gray →\n                (∀ g ∈ F_gray, ∃ b ∈ B, ∃ v ∈ g, v ∈ b) →\n                  have r := ChvatalToughness.activeCompCount T B;\n                  have s := ChvatalToughness.inactiveCompCount T B;\n                  have Q := 2 * B.card + F_gray.card;\n                  r + s = B.card + 1 ∧ 2 ≤ r ∧ s + 2 ≤ r ∧ s ≤ ChvatalToughness.branchCount T ∧ ChvatalToughness.branchCount T + 2 ≤ ChvatalToughness.leafCount T ∧ Q + 4 + ChvatalToughness.leafIncidence T B ≤ 4 * r + s ∧ Q + 6 ≤ 5 * r ∧ Q + 4 ≤ 4 * r + ChvatalToughness.branchCount T ∧ Q + 6 ≤ 4 * r + ChvatalToughness.leafCount T",
+      "statement_sha256": "32d75beb7e91e86e3e63139c61cfc788f925aae66d36e915a62001b5164b3fc9"
+    },
+    {
+      "name": "ChvatalToughness.paper_gadget",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V} {u v : V}, u ≠ v → 3 ≤ Fintype.card V → ¬ChvatalToughness.HasHamiltonianPathBetween H u v → (Fintype.card V ≤ 5 → ∃ (S₀ : Finset V), 1 ≤ ChvatalToughness.omegaPrime H u v S₀ ∧ S₀.card ≤ ChvatalToughness.omegaPrime H u v S₀) ∧ (Fintype.card V ≤ 7 → ∃ (S₀ : Finset V), 1 ≤ ChvatalToughness.omegaPrime H u v S₀ ∧ S₀.card + 1 ≤ 2 * ChvatalToughness.omegaPrime H u v S₀)",
+      "statement_sha256": "383c2bcaec1476df6346eb137f60abc0304c1fba5ec767d9c840cf8a8856b22f"
+    },
+    {
+      "name": "ChvatalToughness.paper_gadgetL",
+      "statement": "¬ChvatalToughness.HasHamiltonianPathBetween ChvatalToughness.bbvGadgetL 0 1 ∧ ChvatalToughness.BBVInteriorCutCond ChvatalToughness.bbvGadgetL 0 1",
+      "statement_sha256": "e2d465d15038057f434c1c63522bdf214771176465d31d106dcbf5812dcba1d6"
+    },
+    {
+      "name": "ChvatalToughness.paper_hybrid",
+      "statement": "∀ {ℓ a b : ℕ}, 1 ≤ ℓ → a + b = 2 * ℓ + 1 → Fintype.card (ChvatalToughness.HybridVert ℓ a b) = ℓ + 7 * a + 2 * b ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.HybridGraph ℓ a b) ∧ ¬(ChvatalToughness.HybridGraph ℓ a b).IsHamiltonian ∧ (∃ (rep : ChvatalToughness.TreeRep (ChvatalToughness.HybridGraph ℓ a b) (ChvatalToughness.HybridHostTree a b)), ChvatalToughness.leafCount (ChvatalToughness.HybridHostTree a b) = 2 * a + b) ∧ ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (T : SimpleGraph W) [inst_2 : DecidableRel T.Adj] (a_1 : ChvatalToughness.TreeRep (ChvatalToughness.HybridGraph ℓ a b) T), 2 * a + b ≤ ChvatalToughness.leafCount T",
+      "statement_sha256": "7f8c2bbf7a76990eb8575c5575b8c9363d61b5a7e9b9a8ab5e4ad95673ce24f4"
+    },
+    {
+      "name": "ChvatalToughness.paper_hybridtau_all",
+      "statement": "(∀ (L : ℕ),\n    3 ≤ L →\n      L ≤ 14 →\n        have row := ChvatalToughness.hybridTableRow L;\n        have ℓs := row.1.1;\n        have as := row.1.2.1;\n        have bs := row.1.2.2;\n        have ords := row.2.1;\n        have τs := row.2.2;\n        (1 ≤ ℓs ∧ as + bs = 2 * ℓs + 1 ∧ 2 * as + bs = L ∧ Fintype.card (ChvatalToughness.HybridVert ℓs as bs) = ords ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.HybridGraph ℓs as bs) ∧ ¬(ChvatalToughness.HybridGraph ℓs as bs).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.HybridGraph ℓs as bs) τs ∧ ∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.HybridGraph ℓs as bs) t → t ≤ τs) ∧ ∀ (ℓ a b : ℕ), 1 ≤ ℓ → a + b = 2 * ℓ + 1 → 2 * a + b = L → (∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.HybridGraph ℓ a b) t → t ≤ τs) ∧ ((ℓ, a, b) ≠ (ℓs, as, bs) → ¬ChvatalToughness.IsTough (ChvatalToughness.HybridGraph ℓ a b) τs)) ∧\n  Fintype.card (ChvatalToughness.HybridVert 2 4 1) = 32 ∧ ChvatalToughness.HasPerfectEliminationOrdering (ChvatalToughness.HybridGraph 2 4 1) ∧ ¬(ChvatalToughness.HybridGraph 2 4 1).IsHamiltonian ∧ (∃ (rep : ChvatalToughness.TreeRep (ChvatalToughness.HybridGraph 2 4 1) (ChvatalToughness.HybridHostTree 4 1)), ChvatalToughness.leafCount (ChvatalToughness.HybridHostTree 4 1) = 9) ∧ (∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (T : SimpleGraph W) [inst_2 : DecidableRel T.Adj] (a : ChvatalToughness.TreeRep (ChvatalToughness.HybridGraph 2 4 1) T), 9 ≤ ChvatalToughness.leafCount T) ∧ ChvatalToughness.IsTough (ChvatalToughness.HybridGraph 2 4 1) (3 / 2) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.HybridGraph 2 4 1) t → t ≤ 3 / 2",
+      "statement_sha256": "2cf970e3c2a65dab6ce76be546b794b13deb7a3438dc5a8b6020f97c761f009b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ChvatalToughness.paper_leafage",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {W : Type u_2} [inst_2 : Fintype W] [inst_3 : DecidableEq W] {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [inst_5 : DecidableRel T₀.Adj], ChvatalToughness.HuangTheorem1_1 → ∀ (rep : ChvatalToughness.TreeRep G T₀), 3 ≤ Fintype.card V → (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 6 ∨ ChvatalToughness.branchCount T₀ ≤ 4 → G.IsHamiltonian) ∧ (∀ (t : ℚ), 7 ≤ ChvatalToughness.leafCount T₀ → 5 - 7 / ↑(ChvatalToughness.leafCount T₀) < t → ChvatalToughness.IsTough G t → G.IsHamiltonian) ∧ (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 4 ∨ ChvatalToughness.branchCount T₀ ≤ 2 → ChvatalToughness.IsHamiltonConnected G) ∧ ∀ (t : ℚ), 5 ≤ ChvatalToughness.leafCount T₀ → 5 - 5 / ↑(ChvatalToughness.leafCount T₀) < t → ChvatalToughness.IsTough G t → ChvatalToughness.IsHamiltonConnected G",
+      "statement_sha256": "4ca28ac85a22adf2c786a376c7e05da81897c1082ab7c59c4c953d445bec645e",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {W : Type u_2} [inst_2 : Fintype W] [inst_3 : DecidableEq W] {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [inst_5 : DecidableRel T₀.Adj], ChvatalToughness.HuangTheorem1_1 → ∀ (rep : ChvatalToughness.TreeRep G T₀), 3 ≤ Fintype.card V → (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 6 ∨ ChvatalToughness.branchCount T₀ ≤ 4 → G.IsHamiltonian) ∧ (∀ (t : ℚ), 7 ≤ ChvatalToughness.leafCount T₀ → 5 - 7 / (↑(ChvatalToughness.leafCount T₀) : ℚ) < t → ChvatalToughness.IsTough G t → G.IsHamiltonian) ∧ (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 4 ∨ ChvatalToughness.branchCount T₀ ≤ 2 → ChvatalToughness.IsHamiltonConnected G) ∧ ∀ (t : ℚ), 5 ≤ ChvatalToughness.leafCount T₀ → 5 - 5 / (↑(ChvatalToughness.leafCount T₀) : ℚ) < t → ChvatalToughness.IsTough G t → ChvatalToughness.IsHamiltonConnected G"
+    },
+    {
+      "name": "ChvatalToughness.paper_lem_hall",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G),\n  (∀ {F₀ : Finset (Sym2 (Fin bt.n))}, F₀ ⊆ bt.T.edgeFinset → ∀ {q : Sym2 (Fin bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) → ¬ChvatalToughness.HasMatchingOfSize ((bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) → ∃ C ⊆ bt.U, C.card ≤ ∑ e ∈ F₀, q e - 1 ∧ ∀ h ∈ (bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, ↑x ∈ C) ∧\n    ∀ {C : Finset V},\n      C ⊆ bt.U →\n        ∀ {B D : Finset (Sym2 (Fin bt.n))},\n          B ⊆ bt.E_black →\n            (∀ e ∈ bt.E_black, e ∈ B ↔ ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, ↑x ∈ C) →\n              ∀ (hD_sub : D ⊆ bt.E_gray),\n                (∀ e ∈ D, ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, ↑x ∈ C) →\n                  (∀ d ∈ D, ∀ b ∈ B, ∀ w ∈ d, w ∉ b) →\n                    have D_owners := Finset.image (fun (d : ↥D) => bt.grayOwner ⟨↑d, ⋯⟩) D.attach;\n                    have S := C ∪ D_owners;\n                    S.card = C.card + D.card ∧ ChvatalToughness.activeCompCount bt.T B + D.card ≤ ChvatalToughness.compAfterDelete G S",
+      "statement_sha256": "21ff8229c92e21cbb61ea3b9970bb0a2fec3e99703c79f0cad352794afbd52f0",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G),\n  (∀ {F₀ : Finset (Sym2 (Fin bt.n))}, F₀ ⊆ bt.T.edgeFinset → ∀ {q : Sym2 (Fin bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) → ¬ChvatalToughness.HasMatchingOfSize ((bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) → ∃ C ⊆ bt.U, C.card ≤ ∑ e ∈ F₀, q e - 1 ∧ ∀ h ∈ (bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, (↑x : V) ∈ C) ∧\n    ∀ {C : Finset V},\n      C ⊆ bt.U →\n        ∀ {B D : Finset (Sym2 (Fin bt.n))},\n          B ⊆ bt.E_black →\n            (∀ e ∈ bt.E_black, e ∈ B ↔ ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, (↑x : V) ∈ C) →\n              ∀ (hD_sub : D ⊆ bt.E_gray),\n                (∀ e ∈ D, ∀ h ∈ (bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, (↑x : V) ∈ C) →\n                  (∀ d ∈ D, ∀ b ∈ B, ∀ w ∈ d, w ∉ b) →\n                    have D_owners := Finset.image (fun (d : ↥D) => bt.grayOwner ⟨(↑d : Sym2 (Fin bt.n)), ⋯⟩) D.attach;\n                    have S := C ∪ D_owners;\n                    S.card = C.card + D.card ∧ ChvatalToughness.activeCompCount bt.T B + D.card ≤ ChvatalToughness.compAfterDelete G S"
+    },
+    {
+      "name": "ChvatalToughness.paper_lem_hall_chordal",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (cbt : ChvatalToughness.ChordalBaseTree G),\n  (∀ {F₀ : Finset (Sym2 (Fin cbt.bt.n))}, F₀ ⊆ cbt.bt.T.edgeFinset → ∀ {q : Sym2 (Fin cbt.bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) → ¬ChvatalToughness.HasMatchingOfSize ((cbt.bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) → ∃ C ⊆ cbt.bt.U, C.card ≤ ∑ e ∈ F₀, q e - 1 ∧ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, ↑x ∈ C) ∧\n    ∀ {C : Finset V},\n      C ⊆ cbt.bt.U →\n        ∀ {B D : Finset (Sym2 (Fin cbt.bt.n))},\n          B ⊆ cbt.bt.E_black →\n            (∀ e ∈ cbt.bt.E_black, e ∈ B ↔ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, ↑x ∈ C) →\n              ∀ (hD_sub : D ⊆ cbt.bt.E_gray),\n                (∀ e ∈ D, ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, ↑x ∈ C) →\n                  (∀ d ∈ D, ∀ b ∈ B, ∀ w ∈ d, w ∉ b) →\n                    have D_owners := Finset.image (fun (d : ↥D) => cbt.bt.grayOwner ⟨↑d, ⋯⟩) D.attach;\n                    have S := C ∪ D_owners;\n                    S.card = C.card + D.card ∧ ChvatalToughness.activeCompCount cbt.bt.T B + D.card ≤ ChvatalToughness.compAfterDelete G S",
+      "statement_sha256": "e0c8bbb5c1abca4eb3dd8f9c87b922c0d39f591497eb137c106834002c442c79",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (cbt : ChvatalToughness.ChordalBaseTree G),\n  (∀ {F₀ : Finset (Sym2 (Fin cbt.bt.n))}, F₀ ⊆ cbt.bt.T.edgeFinset → ∀ {q : Sym2 (Fin cbt.bt.n) → ℕ}, (∀ e ∈ F₀, 1 ≤ q e) → ¬ChvatalToughness.HasMatchingOfSize ((cbt.bt.hypergraphSystem ∅).unionEdges F₀) (∑ e ∈ F₀, q e) → ∃ C ⊆ cbt.bt.U, C.card ≤ ∑ e ∈ F₀, q e - 1 ∧ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, (↑x : V) ∈ C) ∧\n    ∀ {C : Finset V},\n      C ⊆ cbt.bt.U →\n        ∀ {B D : Finset (Sym2 (Fin cbt.bt.n))},\n          B ⊆ cbt.bt.E_black →\n            (∀ e ∈ cbt.bt.E_black, e ∈ B ↔ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, (↑x : V) ∈ C) →\n              ∀ (hD_sub : D ⊆ cbt.bt.E_gray),\n                (∀ e ∈ D, ∀ h ∈ (cbt.bt.hypergraphSystem ∅).edges e, ∃ x ∈ h, (↑x : V) ∈ C) →\n                  (∀ d ∈ D, ∀ b ∈ B, ∀ w ∈ d, w ∉ b) →\n                    have D_owners := Finset.image (fun (d : ↥D) => cbt.bt.grayOwner ⟨(↑d : Sym2 (Fin cbt.bt.n)), ⋯⟩) D.attach;\n                    have S := C ∪ D_owners;\n                    S.card = C.card + D.card ∧ ChvatalToughness.activeCompCount cbt.bt.T B + D.card ≤ ChvatalToughness.compAfterDelete G S"
+    },
+    {
+      "name": "ChvatalToughness.paper_petersen",
+      "statement": "¬ChvatalToughness.petersenGraph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.petersenGraph (4 / 3) ∧ (∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.petersenGraph t → t ≤ 4 / 3) ∧ ∃ (f : Sym2 (Fin 10) → ℚ), ChvatalToughness.IsSEPPolytope ChvatalToughness.petersenGraph f",
+      "statement_sha256": "7613559c56d88183cdd9fc1d68c6379afc8ed9f2e6baf1d32920f1b385b0c029"
+    },
+    {
+      "name": "ChvatalToughness.paper_sharp_discharging",
+      "statement": "∀ (L : ℕ) (hL : 3 ≤ L),\n  let T := ChvatalToughness.sharpTree L hL;\n  ∃ (E_gray : Finset (Sym2 (Fin (L - 2) ⊕ Fin L × Fin 3))) (B : Finset (Sym2 (Fin (L - 2) ⊕ Fin L × Fin 3))) (F_gray : Finset (Sym2 (Fin (L - 2) ⊕ Fin L × Fin 3))),\n    T.IsTree ∧\n      ChvatalToughness.leafCount T = L ∧\n        ChvatalToughness.branchCount T = L - 2 ∧\n          ChvatalToughness.ValidGrayMatching T E_gray ∧\n            B ⊆ T.edgeFinset ∧\n              Disjoint B E_gray ∧\n                B.Nonempty ∧\n                  F_gray ⊆ E_gray ∧\n                    (∀ g ∈ F_gray, ∃ b ∈ B, ∃ v ∈ g, v ∈ b) ∧\n                      ChvatalToughness.activeCompCount T B = L ∧\n                        ChvatalToughness.inactiveCompCount T B = L - 2 ∧\n                          ChvatalToughness.leafIncidence T B = 0 ∧\n                            have r := ChvatalToughness.activeCompCount T B;\n                            have s := ChvatalToughness.inactiveCompCount T B;\n                            have b := ChvatalToughness.branchCount T;\n                            have Q := 2 * B.card + F_gray.card;\n                            Q = 5 * r - 6 ∧ Q = 4 * r + s - 4 ∧ Q = 4 * r + b - 4 ∧ Q = 4 * r + L - 6",
+      "statement_sha256": "22c4f18d94563d2be975fd9d5f4870016cac5bde154b35574436d88643338e1d"
+    },
+    {
+      "name": "ChvatalToughness.paper_small_order_census_maxlean",
+      "statement": "(∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ}, ¬G.IsHamiltonian → ChvatalToughness.IsTough G t → (Fintype.card V = 3 → t ≤ 1 / 2) ∧ (Fintype.card V = 4 → t ≤ 1 / 2) ∧ (Fintype.card V = 5 → t ≤ 2 / 3) ∧ (Fintype.card V = 6 → t ≤ 2 / 3) ∧ (Fintype.card V = 7 → t ≤ 1) ∧ (Fintype.card V = 8 → t ≤ 1) ∧ (Fintype.card V = 9 → t ≤ 1)) ∧ (¬ChvatalToughness.path3Graph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.path3Graph (1 / 2) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.path3Graph t → t ≤ 1 / 2) ∧ (¬ChvatalToughness.path4Graph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.path4Graph (1 / 2) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.path4Graph t → t ≤ 1 / 2) ∧ (¬ChvatalToughness.k23Graph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.k23Graph (2 / 3) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.k23Graph t → t ≤ 2 / 3) ∧ (¬ChvatalToughness.w6Graph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.w6Graph (2 / 3) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.w6Graph t → t ≤ 2 / 3) ∧ (∀ (m : ℕ), Fintype.card (ChvatalToughness.Sp1Vert m) = 7 + m ∧ ¬(ChvatalToughness.sp1Family m).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.sp1Family m) 1 ∧ ∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.sp1Family m) t → t ≤ 1) ∧ (¬ChvatalToughness.petersenGraph.IsHamiltonian ∧ ChvatalToughness.IsTough ChvatalToughness.petersenGraph (4 / 3) ∧ ∀ (t : ℚ), ChvatalToughness.IsTough ChvatalToughness.petersenGraph t → t ≤ 4 / 3) ∧ ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {t : ℚ}, Fintype.card V = 10 ∨ Fintype.card V = 11 → ¬G.IsHamiltonian → ChvatalToughness.IsTough G t → 1 < t → ChvatalToughness.IsKConnected G 3 ∧ (∀ (v : V), 3 ≤ G.degree v) ∧ (∃ (I : Finset V), ChvatalToughness.IsIndepFinset G I ∧ 4 ≤ I.card) ∧ (∀ (I : Finset V), ChvatalToughness.IsIndepFinset G I → 2 * I.card < Fintype.card V) ∧ t ≤ 3 / 2",
+      "statement_sha256": "79f1c90737593a7cc826dd85184ae8cfb2a543317a0970dfdb3b3b44fc6dc6d4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ChvatalToughness.paper_split",
+      "statement": "∀ {ℓ : ℕ}, 1 ≤ ℓ → Fintype.card (ChvatalToughness.ChvatalSplitVert ℓ) = 5 * ℓ + 2 ∧ ¬(ChvatalToughness.ChvatalSplit ℓ).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) (3 * ↑ℓ / (2 * ↑ℓ + 1)) ∧ (∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) t → t ≤ 3 * ↑ℓ / (2 * ↑ℓ + 1)) ∧ (∃ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit ℓ) f ∧ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f = 5 * ↑ℓ + 2 + 1 / 2) ∧ (∀ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit ℓ) f → 5 * ↑ℓ + 2 + 1 / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f) ∧ ¬∃ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChvatalSplit ℓ) f",
+      "statement_sha256": "7e96df95668907a2df6304e11f66f4f8e23ee6fb81191904e630bc2615459ef4",
+      "statement_typed": "∀ {ℓ : ℕ}, 1 ≤ ℓ → Fintype.card (ChvatalToughness.ChvatalSplitVert ℓ) = 5 * ℓ + 2 ∧ ¬(ChvatalToughness.ChvatalSplit ℓ).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) (3 * (↑ℓ : ℚ) / (2 * (↑ℓ : ℚ) + 1)) ∧ (∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) t → t ≤ 3 * (↑ℓ : ℚ) / (2 * (↑ℓ : ℚ) + 1)) ∧ (∃ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit ℓ) f ∧ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f = 5 * (↑ℓ : ℚ) + 2 + 1 / 2) ∧ (∀ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit ℓ) f → 5 * (↑ℓ : ℚ) + 2 + 1 / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f) ∧ ¬∃ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ), ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChvatalSplit ℓ) f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ChvatalToughness.paper_trace",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {W : Type u_2} [inst_2 : Fintype W] [inst_3 : DecidableEq W] {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [inst_5 : DecidableRel T₀.Adj], ChvatalToughness.HuangTheorem1_1 → ∀ (rep : ChvatalToughness.TreeRep G T₀), 1 ≤ Fintype.card V → (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 11 → ChvatalToughness.HasHamiltonianPath G) ∧ ∀ (t : ℚ), 12 ≤ ChvatalToughness.leafCount T₀ → 5 - 7 / (↑(ChvatalToughness.leafCount T₀) - 5) < t → ChvatalToughness.IsTough G t → ChvatalToughness.HasHamiltonianPath G",
+      "statement_sha256": "b24b78087612e171b6c34270db1b1a035fbbba7130f794f57a034a17fd909192",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {W : Type u_2} [inst_2 : Fintype W] [inst_3 : DecidableEq W] {G : SimpleGraph V} [DecidableRel G.Adj] {T₀ : SimpleGraph W} [inst_5 : DecidableRel T₀.Adj], ChvatalToughness.HuangTheorem1_1 → ∀ (rep : ChvatalToughness.TreeRep G T₀), 1 ≤ Fintype.card V → (ChvatalToughness.IsTough G 4 → ChvatalToughness.leafCount T₀ ≤ 11 → ChvatalToughness.HasHamiltonianPath G) ∧ ∀ (t : ℚ), 12 ≤ ChvatalToughness.leafCount T₀ → 5 - 7 / ((↑(ChvatalToughness.leafCount T₀) : ℚ) - 5) < t → ChvatalToughness.IsTough G t → ChvatalToughness.HasHamiltonianPath G"
+    },
+    {
+      "name": "ChvatalToughness.sdr_gives_isHamiltonian",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (bt : ChvatalToughness.BaseTree G), 3 ≤ Fintype.card V → (ChvatalToughness.HasQSDR (bt.hypergraphSystem ∅) fun (e : Sym2 (Fin bt.n)) => if e ∈ bt.E_gray then 1 else 2) → G.IsHamiltonian",
+      "statement_sha256": "4e4b98a7bd92134bed6a898bbc564fe20f8032dcc07508c296f0bd1e6989ee10"
+    },
+    {
+      "name": "ChvatalToughness.sharpBranchOf_lt",
+      "statement": "∀ (L : ℕ), 3 ≤ L → ∀ (k : Fin L), min (L - 3) (↑k - 1) < L - 2",
+      "statement_sha256": "940d264539bb07c5bfb8e41dfd836223361123270c85bd4b700e225c5b163a5e",
+      "statement_typed": "∀ (L : ℕ), 3 ≤ L → ∀ (k : Fin L), min (L - 3) ((↑k : ℕ) - 1) < L - 2"
+    },
+    {
+      "name": "ChvatalToughness.sharpTree_irrefl",
+      "statement": "∀ (L : ℕ) (hL : 3 ≤ L), Std.Irrefl (ChvatalToughness.sharpTreeAdj L hL)",
+      "statement_sha256": "8f2c55f16e44a10f097c3a77d64718e3c55beca67e703d97028df1b9740a8e8e"
+    },
+    {
+      "name": "ChvatalToughness.sharpTree_symm",
+      "statement": "∀ (L : ℕ) (hL : 3 ≤ L), Std.Symm (ChvatalToughness.sharpTreeAdj L hL)",
+      "statement_sha256": "cc07099d5e0ee35d578e0de8490b4a1a962887d73dc9d84c29cee3f8f0d02645"
+    },
+    {
+      "name": "ChvatalToughness.sp1Family_irrefl",
+      "statement": "∀ (m : ℕ), Std.Irrefl (ChvatalToughness.sp1Adj m)",
+      "statement_sha256": "c6e1ed0fa5fbbc57bc5963733d8c10733332cf81020d433e29e2d86d29522e02"
+    },
+    {
+      "name": "ChvatalToughness.sp1Family_symm",
+      "statement": "∀ (m : ℕ), Std.Symm (ChvatalToughness.sp1Adj m)",
+      "statement_sha256": "3cd132aa868e375a115e1ac46042dabef3c0e09b0f01315c4140a1b4862d71f1"
+    }
+  ]
+}

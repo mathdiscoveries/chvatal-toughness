@@ -1,12 +1,16 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
 public import ChvatalToughness.PaperDraft1
 
--- Axiom audit of every public theorem and lemma in the import closure of
--- `ChvatalToughness.PaperDraft1`. Each line must report a subset of
+-- Historical Draft 1 axiom audit (176 explicitly listed queries in the import closure of
+-- `ChvatalToughness.PaperDraft1`; note that `axioms-draft1.out` is an earlier 165-declaration
+-- historical snapshot, whereas the current authoritative 402-query audit is `Verify.lean` /
+-- `axioms.out` / `receipt.json`). Each line must report a subset of
 -- [propext, Classical.choice, Quot.sound].
 
 #print axioms ChvatalToughness.IsSEPPolytope.totalWeight_eq_card
@@ -26,11 +30,13 @@ public import ChvatalToughness.PaperDraft1
 #print axioms ChvatalToughness.bbvGadgetM_no_ham_path
 #print axioms ChvatalToughness.bbvGadgetM_violates_cut_cond
 #print axioms ChvatalToughness.bbvLGraph_attainment_25_42_59
+#print axioms ChvatalToughness.bbvLGraph_irrefl
 #print axioms ChvatalToughness.bbvLGraph_isTough_ell1
 #print axioms ChvatalToughness.bbvLGraph_isTough_ell2
 #print axioms ChvatalToughness.bbvLGraph_isTough_ell_ge3
 #print axioms ChvatalToughness.bbvLGraph_not_isHamiltonian
 #print axioms ChvatalToughness.bbvLGraph_separating_cut_bounds
+#print axioms ChvatalToughness.bbvLGraph_symm
 #print axioms ChvatalToughness.bbvLPrimalW_supp
 #print axioms ChvatalToughness.bbvLPrimalW_symm
 #print axioms ChvatalToughness.card_bbvLVert
@@ -50,27 +56,32 @@ public import ChvatalToughness.PaperDraft1
 #print axioms ChvatalToughness.chordalBBVRank_le
 #print axioms ChvatalToughness.chordalBBV_benchmark_instances
 #print axioms ChvatalToughness.chordalBBV_hasPEO
+#print axioms ChvatalToughness.chordalBBV_irrefl
 #print axioms ChvatalToughness.chordalBBV_isTough
 #print axioms ChvatalToughness.chordalBBV_not_isHamiltonian
 #print axioms ChvatalToughness.chordalBBV_not_sep_feasible
 #print axioms ChvatalToughness.chordalBBV_sep_dual_lower_bound
 #print axioms ChvatalToughness.chordalBBV_sep_feasible
 #print axioms ChvatalToughness.chordalBBV_separating_cut_bounds
+#print axioms ChvatalToughness.chordalBBV_symm
 #print axioms ChvatalToughness.chvatalErdosEnvelope_nonneg
 #print axioms ChvatalToughness.chvatalSplitDualCert_dualObj
 #print axioms ChvatalToughness.chvatalSplitPrimalW_supp
 #print axioms ChvatalToughness.chvatalSplitPrimalW_symm
 #print axioms ChvatalToughness.chvatalSplit_G1_G2_benchmarks
+#print axioms ChvatalToughness.chvatalSplit_irrefl
 #print axioms ChvatalToughness.chvatalSplit_isTough
 #print axioms ChvatalToughness.chvatalSplit_not_isHamiltonian
 #print axioms ChvatalToughness.chvatalSplit_not_sep_feasible
 #print axioms ChvatalToughness.chvatalSplit_sep_lower_bound
 #print axioms ChvatalToughness.chvatalSplit_sep_primal
+#print axioms ChvatalToughness.chvatalSplit_symm
 #print axioms ChvatalToughness.chvatalSplit_toughness_le
 #print axioms ChvatalToughness.chvatal_erdos_envelope_values_3_to_10
 #print axioms ChvatalToughness.chvatal_erdos_nonham_toughness_bound
 #print axioms ChvatalToughness.compAfterDelete_compl_indep
 #print axioms ChvatalToughness.connected_of_numComponents_eq_one
+#print axioms ChvatalToughness.crosses_comm
 #print axioms ChvatalToughness.crosses_compl
 #print axioms ChvatalToughness.crosses_mk
 #print axioms ChvatalToughness.crosses_singleton_iff
@@ -108,6 +119,8 @@ public import ChvatalToughness.PaperDraft1
 #print axioms ChvatalToughness.genBBV_cut_C4_multicopy
 #print axioms ChvatalToughness.genBBV_not_isHamiltonian
 #print axioms ChvatalToughness.genBBV_two_mul_m_le_c_of_no_shared
+#print axioms ChvatalToughness.graphOfEdgeList_adj_irrefl
+#print axioms ChvatalToughness.graphOfEdgeList_adj_symm
 #print axioms ChvatalToughness.hasHamPath_exists_order
 #print axioms ChvatalToughness.herschel_bipartite
 #print axioms ChvatalToughness.herschel_isTough_5_6
@@ -118,6 +131,8 @@ public import ChvatalToughness.PaperDraft1
 #print axioms ChvatalToughness.isHamiltonian_exists_cyclic_equiv
 #print axioms ChvatalToughness.isTough_kappa_div_alpha
 #print axioms ChvatalToughness.isTough_one_of_isHamiltonian
+#print axioms ChvatalToughness.localGadgetGraph_irrefl
+#print axioms ChvatalToughness.localGadgetGraph_symm
 #print axioms ChvatalToughness.localToGen_injective
 #print axioms ChvatalToughness.mul_step
 #print axioms ChvatalToughness.numComponents_eq_fintype_card

@@ -8,7 +8,6 @@ public import ChvatalToughness.ChordalLeafage
 public import ChvatalToughness.PaperDraft1
 
 import Mathlib.Tactic
-import ChvatalToughness.ChordalTraceable
 
 /-!
 # Sharp Discharging Trees (`prop:sharp`) and Hybrid Chordal Family `H(ℓ, a, b)` (`prop:hybrid`, `H(2,4,1)`)
@@ -28,7 +27,7 @@ Formalizes:
   3. is non-Hamiltonian (`¬(HybridGraph ℓ a b).IsHamiltonian`).
 - **Exact toughness `3/2` of `H(2, 4, 1)` (`paper_hybrid_2_4_1`)**: `HybridGraph 2 4 1` is a
   32-vertex chordal non-Hamiltonian graph of exact leafage `9` and exact toughness `3 / 2`
-  (answering Zhang's MathOverflow question in pure-kernel Lean 4).
+  (proved unconditionally in pure-kernel Lean 4).
 -/
 
 @[expose] public section
@@ -41,6 +40,7 @@ open Finset
 
 section SharpDischarging
 
+/-- Range bound behind `sharpBranchOf`. -/
 theorem sharpBranchOf_lt (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : min (L - 3) (k.val - 1) < L - 2 := by
   omega
 
@@ -57,20 +57,23 @@ def sharpTreeAdj (L : ℕ) (hL : 3 ≤ L) :
   | .inr (k₁, p₁), .inr (k₂, p₂) =>
       k₁ = k₂ ∧ ((p₁ = 0 ∧ p₂ = 1) ∨ (p₁ = 1 ∧ p₂ = 0) ∨ (p₁ = 1 ∧ p₂ = 2) ∨ (p₁ = 2 ∧ p₂ = 1))
 
-theorem sharpTree_symm (L : ℕ) (hL : 3 ≤ L) : Symmetric (sharpTreeAdj L hL) := by
-  rintro (i | ⟨k₁, p₁⟩) (j | ⟨k₂, p₂⟩) h
-  · exact h.symm
-  · exact h
-  · exact h
-  · rcases h with ⟨rfl, h'⟩
-    refine ⟨rfl, ?_⟩
-    rcases h' with h1 | h2 | h3 | h4
-    · exact Or.inr (Or.inl ⟨h1.2, h1.1⟩)
-    · exact Or.inl ⟨h2.2, h2.1⟩
-    · exact Or.inr (Or.inr (Or.inr ⟨h3.2, h3.1⟩))
-    · exact Or.inr (Or.inr (Or.inl ⟨h4.2, h4.1⟩))
+/-- Symmetry of `sharpTreeAdj L hL` (the `symm` field of `sharpTree`). -/
+theorem sharpTree_symm (L : ℕ) (hL : 3 ≤ L) : Std.Symm (sharpTreeAdj L hL) :=
+  ⟨by
+    rintro (i | ⟨k₁, p₁⟩) (j | ⟨k₂, p₂⟩) h
+    · exact h.symm
+    · exact h
+    · exact h
+    · rcases h with ⟨rfl, h'⟩
+      refine ⟨rfl, ?_⟩
+      rcases h' with h1 | h2 | h3 | h4
+      · exact Or.inr (Or.inl ⟨h1.2, h1.1⟩)
+      · exact Or.inl ⟨h2.2, h2.1⟩
+      · exact Or.inr (Or.inr (Or.inr ⟨h3.2, h3.1⟩))
+      · exact Or.inr (Or.inr (Or.inl ⟨h4.2, h4.1⟩))⟩
 
-theorem sharpTree_loopless (L : ℕ) (hL : 3 ≤ L) : Std.Irrefl (sharpTreeAdj L hL) :=
+/-- Irreflexivity of `sharpTreeAdj L hL` (the `loopless` field of `sharpTree`). -/
+theorem sharpTree_irrefl (L : ℕ) (hL : 3 ≤ L) : Std.Irrefl (sharpTreeAdj L hL) :=
   ⟨by
     rintro (i | ⟨k, p⟩) h
     · rcases h with h1 | h1 <;> omega
@@ -80,20 +83,23 @@ theorem sharpTree_loopless (L : ℕ) (hL : 3 ≤ L) : Std.Irrefl (sharpTreeAdj L
 /-- The `(4 L - 2)`-vertex equality tree for Proposition `prop:sharp` (`L ≥ 3`). -/
 def sharpTree (L : ℕ) (hL : 3 ≤ L) : SimpleGraph (Fin (L - 2) ⊕ (Fin L × Fin 3)) where
   Adj := sharpTreeAdj L hL
-  symm := ⟨sharpTree_symm L hL⟩
-  loopless := sharpTree_loopless L hL
+  symm := sharpTree_symm L hL
+  loopless := sharpTree_irrefl L hL
 
 instance instDecidableRelSharpTree (L : ℕ) (hL : 3 ≤ L) :
-    DecidableRel (sharpTree L hL).Adj := fun x y =>
-  Sum.casesOn x
-    (fun i => Sum.casesOn y
-      (fun j => inferInstanceAs (Decidable ((i.val + 1 = j.val) ∨ (j.val + 1 = i.val))))
-      (fun kp => inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))))
-    (fun kp => Sum.casesOn y
-      (fun i => inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1)))
-      (fun kp2 => inferInstanceAs (Decidable (kp.1 = kp2.1 ∧
+    DecidableRel (sharpTree L hL).Adj := fun x y => by
+  cases x with
+  | inl i =>
+    cases y with
+    | inl j => exact inferInstanceAs (Decidable ((i.val + 1 = j.val) ∨ (j.val + 1 = i.val)))
+    | inr kp => exact inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))
+  | inr kp =>
+    cases y with
+    | inl i => exact inferInstanceAs (Decidable (kp.2 = 0 ∧ i = sharpBranchOf L hL kp.1))
+    | inr kp2 =>
+      exact inferInstanceAs (Decidable (kp.1 = kp2.1 ∧
         ((kp.2 = 0 ∧ kp2.2 = 1) ∨ (kp.2 = 1 ∧ kp2.2 = 0) ∨
-         (kp.2 = 1 ∧ kp2.2 = 2) ∨ (kp.2 = 2 ∧ kp2.2 = 1))))))
+         (kp.2 = 1 ∧ kp2.2 = 2) ∨ (kp.2 = 2 ∧ kp2.2 = 1))))
 
 /-- Exact vertex degrees in `sharpTree L hL`: branch vertices have degree 3, neck nodes `(k,0), (k,1)`
 have degree 2, and leaves `(k,2)` have degree 1. -/
@@ -498,61 +504,36 @@ end SharpDischarging
 
 section HybridFamily
 
-/-- Vertex type of `H(ℓ, a, b)`: apex clique `K` (`Fin ℓ`), `a` copies of `bbvGadgetM` (`Fin a × Fin 7`),
-and `b` copies of the port-leaf edge `{p, i}` (`Fin b × Fin 2`, where `0 = port p`, `1 = leaf i`). -/
-abbrev HybridVert (ℓ a b : ℕ) := Fin ℓ ⊕ (Fin a × Fin 7) ⊕ (Fin b × Fin 2)
-
 /-- Whether a vertex of `HybridVert ℓ a b` is a port (`0, 1` in any `M`-copy, or `0` in any edge-copy). -/
 def isHybridPort {ℓ a b : ℕ} : HybridVert ℓ a b → Bool
   | .inl _ => false
   | .inr (.inl (_, v)) => v == 0 || v == 1
   | .inr (.inr (_, p)) => p == 0
 
-/-- Adjacency predicate of `HybridGraph ℓ a b`:
-- `K` is a clique joined to all other vertices;
-- all ports across all copies are pairwise adjacent;
-- each `M`-copy carries `bbvGadgetM`, each edge-copy carries the edge `(0, 1)`. -/
-theorem neZero7 : NeZero 7 := ⟨Nat.succ_ne_zero 6⟩
-theorem neZero2 : NeZero 2 := ⟨Nat.succ_ne_zero 1⟩
+/-- Symmetry of `@hybridAdj ℓ a b` (the `symm` field of `HybridGraph`). -/
+theorem hybridGraph_symm (ℓ a b : ℕ) : Std.Symm (@hybridAdj ℓ a b) :=
+  ⟨by
+    rintro (k₁ | ⟨i₁, u₁⟩ | ⟨i₁, p₁⟩) (k₂ | ⟨i₂, u₂⟩ | ⟨i₂, p₂⟩) h
+    · exact Ne.symm h
+    · trivial
+    · trivial
+    · trivial
+    · dsimp only [hybridAdj] at h ⊢
+      by_cases h1 : i₁ = i₂
+      · subst h1; simp only [↓reduceIte] at h ⊢; exact h.symm
+      · have h2 : i₂ ≠ i₁ := Ne.symm h1
+        simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩
+    · exact ⟨h.2, h.1⟩
+    · trivial
+    · exact ⟨h.2, h.1⟩
+    · dsimp only [hybridAdj] at h ⊢
+      by_cases h1 : i₁ = i₂
+      · subst h1; simp only [↓reduceIte] at h ⊢; exact Ne.symm h
+      · have h2 : i₂ ≠ i₁ := Ne.symm h1
+        simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩⟩
 
-@[simp] private theorem fin7_zero_eq : @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) = 0 := rfl
-@[simp] private theorem fin7_one_eq : @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1) = 1 := rfl
-@[simp] private theorem fin2_zero_eq : @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) = 0 := rfl
-
-def hybridAdj {ℓ a b : ℕ} (x y : HybridVert ℓ a b) : Prop :=
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => k₁ ≠ k₂) (fun _ => True))
-    (fun r₁ => Sum.casesOn r₁
-      (fun iu₁ => Sum.casesOn y (fun _ => True)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))
-          (fun ip₂ => (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))
-      (fun ip₁ => Sum.casesOn y (fun _ => True)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))
-          (fun ip₂ => if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))
-
-theorem HybridGraph_symm (ℓ a b : ℕ) : Symmetric (@hybridAdj ℓ a b) := by
-  rintro (k₁ | ⟨i₁, u₁⟩ | ⟨i₁, p₁⟩) (k₂ | ⟨i₂, u₂⟩ | ⟨i₂, p₂⟩) h
-  · exact Ne.symm h
-  · trivial
-  · trivial
-  · trivial
-  · dsimp only [hybridAdj] at h ⊢
-    by_cases h1 : i₁ = i₂
-    · subst h1; simp only [↓reduceIte] at h ⊢; exact h.symm
-    · have h2 : i₂ ≠ i₁ := Ne.symm h1
-      simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩
-  · exact ⟨h.2, h.1⟩
-  · trivial
-  · exact ⟨h.2, h.1⟩
-  · dsimp only [hybridAdj] at h ⊢
-    by_cases h1 : i₁ = i₂
-    · subst h1; simp only [↓reduceIte] at h ⊢; exact Ne.symm h
-    · have h2 : i₂ ≠ i₁ := Ne.symm h1
-      simp only [h1, h2, ↓reduceIte] at h ⊢; exact ⟨h.2, h.1⟩
-
-theorem HybridGraph_loopless (ℓ a b : ℕ) : Std.Irrefl (@hybridAdj ℓ a b) :=
+/-- Irreflexivity of `@hybridAdj ℓ a b` (the `loopless` field of `HybridGraph`). -/
+theorem hybridGraph_irrefl (ℓ a b : ℕ) : Std.Irrefl (@hybridAdj ℓ a b) :=
   ⟨by
     rintro (k | ⟨i, u⟩ | ⟨i, p⟩) h
     · exact h rfl
@@ -562,62 +543,41 @@ theorem HybridGraph_loopless (ℓ a b : ℕ) : Std.Irrefl (@hybridAdj ℓ a b) :
 /-- The hybrid chordal graph `H(ℓ, a, b)` of Draft 1 §3.4 (order `ℓ + 7 a + 2 b`). -/
 def HybridGraph (ℓ a b : ℕ) : SimpleGraph (HybridVert ℓ a b) where
   Adj := hybridAdj
-  symm := ⟨HybridGraph_symm ℓ a b⟩
-  loopless := HybridGraph_loopless ℓ a b
+  symm := hybridGraph_symm ℓ a b
+  loopless := hybridGraph_irrefl ℓ a b
 
-instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph ℓ a b).Adj := fun x y =>
-  Sum.casesOn x
-    (fun k₁ => Sum.casesOn y (fun k₂ => inferInstanceAs (Decidable (k₁ ≠ k₂))) (fun _ => isTrue trivial))
-    (fun r₁ => Sum.casesOn r₁
-      (fun iu₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (if iu₁.1 = iu₂.1 then bbvGadgetM.Adj iu₁.2 iu₂.2 else (iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
-          (fun ip₂ => inferInstanceAs (Decidable ((iu₁.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₁.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0))))))
-      (fun ip₁ => Sum.casesOn y (fun _ => isTrue trivial)
-        (fun r₂ => Sum.casesOn r₂
-          (fun iu₂ => inferInstanceAs (Decidable (ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ (iu₂.2 = @OfNat.ofNat (Fin 7) 0 (@Fin.instOfNat 7 neZero7 0) ∨ iu₂.2 = @OfNat.ofNat (Fin 7) 1 (@Fin.instOfNat 7 neZero7 1)))))
-          (fun ip₂ => inferInstanceAs (Decidable (if ip₁.1 = ip₂.1 then ip₁.2 ≠ ip₂.2 else ip₁.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0) ∧ ip₂.2 = @OfNat.ofNat (Fin 2) 0 (@Fin.instOfNat 2 neZero2 0)))))))
+instance instDecidableRelHybridGraph (ℓ a b : ℕ) : DecidableRel (HybridGraph ℓ a b).Adj := fun x y => by
+  rcases x with k₁ | ⟨i₁, u₁⟩ | ⟨i₁, p₁⟩ <;> rcases y with k₂ | ⟨i₂, u₂⟩ | ⟨i₂, p₂⟩
+  · exact inferInstanceAs (Decidable (k₁ ≠ k₂))
+  · exact isTrue trivial
+  · exact isTrue trivial
+  · exact isTrue trivial
+  · dsimp only [HybridGraph, hybridAdj]; split_ifs <;> infer_instance
+  · exact inferInstanceAs (Decidable ((u₁ = 0 ∨ u₁ = 1) ∧ p₂ = 0))
+  · exact isTrue trivial
+  · exact inferInstanceAs (Decidable (p₁ = 0 ∧ (u₂ = 0 ∨ u₂ = 1)))
+  · dsimp only [HybridGraph, hybridAdj]; split_ifs <;> infer_instance
 
 theorem card_hybridVert (ℓ a b : ℕ) :
     Fintype.card (HybridVert ℓ a b) = ℓ + 7 * a + 2 * b := by
   simp [HybridVert, Fintype.card_sum, Fintype.card_prod]; ring
 
-/-- Host tree vertex type for the `(2a + b)`-leaf tree representation of `H(ℓ, a, b)`:
-- `inl ()`: center bag `K ∪ all ports`
-- `inr (inl (i, 0))`: `K ∪ {0, 1, 2, 4}` (attached to center)
-- `inr (inl (i, 1))`: `K ∪ {1, 2, 5}` (leaf, attached to `(i, 0)`)
-- `inr (inl (i, 2))`: `K ∪ {1, 4, 6}` (attached to `(i, 0)`)
-- `inr (inl (i, 3))`: `K ∪ {3, 4, 6}` (leaf, attached to `(i, 2)`)
-- `inr (inr j)`: `K ∪ {p_j, i_j}` (leaf, attached to center). -/
-abbrev HybridTreeVert (a b : ℕ) := Unit ⊕ (Fin a × Fin 4) ⊕ Fin b
+/-- Symmetry of `@hybridTreeAdj a b` (the `symm` field of `HybridHostTree`). -/
+theorem hybridHostTree_symm (a b : ℕ) : Std.Symm (@hybridTreeAdj a b) :=
+  ⟨by
+    rintro (_ | ⟨i₁, t₁⟩ | j₁) (_ | ⟨i₂, t₂⟩ | j₂) h
+    · exact h
+    · exact h
+    · exact h
+    · exact h
+    · rcases h with ⟨rfl, h'⟩; refine ⟨rfl, ?_⟩; tauto
+    · exact h
+    · exact h
+    · exact h
+    · exact h⟩
 
-def hybridTreeAdj {a b : ℕ} (x y : HybridTreeVert a b) : Prop :=
-  Sum.casesOn x
-    (fun _ => Sum.casesOn y (fun _ => False)
-      (fun r₂ => Sum.casesOn r₂ (fun it₂ => it₂.2 = 0) (fun _ => True)))
-    (fun r₁ => Sum.casesOn r₁
-      (fun it₁ => Sum.casesOn y (fun _ => it₁.2 = 0)
-        (fun r₂ => Sum.casesOn r₂
-          (fun it₂ => it₁.1 = it₂.1 ∧
-            ((it₁.2 = 0 ∧ it₂.2 = 1) ∨ (it₁.2 = 1 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 0 ∧ it₂.2 = 2) ∨ (it₁.2 = 2 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 2 ∧ it₂.2 = 3) ∨ (it₁.2 = 3 ∧ it₂.2 = 2)))
-          (fun _ => False)))
-      (fun _ => Sum.casesOn y (fun _ => True) (fun _ => False)))
-
-theorem HybridHostTree_symm (a b : ℕ) : Symmetric (@hybridTreeAdj a b) := by
-  rintro (_ | ⟨i₁, t₁⟩ | j₁) (_ | ⟨i₂, t₂⟩ | j₂) h
-  · exact h
-  · exact h
-  · exact h
-  · exact h
-  · rcases h with ⟨rfl, h'⟩; refine ⟨rfl, ?_⟩; tauto
-  · exact h
-  · exact h
-  · exact h
-  · exact h
-
-theorem HybridHostTree_loopless (a b : ℕ) : Std.Irrefl (@hybridTreeAdj a b) :=
+/-- Irreflexivity of `@hybridTreeAdj a b` (the `loopless` field of `HybridHostTree`). -/
+theorem hybridHostTree_irrefl (a b : ℕ) : Std.Irrefl (@hybridTreeAdj a b) :=
   ⟨by
     rintro (_ | ⟨i, t⟩ | j) h
     · exact h
@@ -628,22 +588,12 @@ theorem HybridHostTree_loopless (a b : ℕ) : Std.Irrefl (@hybridTreeAdj a b) :=
 
 def HybridHostTree (a b : ℕ) : SimpleGraph (HybridTreeVert a b) where
   Adj := hybridTreeAdj
-  symm := ⟨HybridHostTree_symm a b⟩
-  loopless := HybridHostTree_loopless a b
+  symm := hybridHostTree_symm a b
+  loopless := hybridHostTree_irrefl a b
 
-instance instDecidableRelHybridHostTree (a b : ℕ) : DecidableRel (HybridHostTree a b).Adj := fun x y =>
-  Sum.casesOn x
-    (fun _ => Sum.casesOn y (fun _ => isFalse id)
-      (fun r₂ => Sum.casesOn r₂ (fun it₂ => inferInstanceAs (Decidable (it₂.2 = 0))) (fun _ => isTrue trivial)))
-    (fun r₁ => Sum.casesOn r₁
-      (fun it₁ => Sum.casesOn y (fun _ => inferInstanceAs (Decidable (it₁.2 = 0)))
-        (fun r₂ => Sum.casesOn r₂
-          (fun it₂ => inferInstanceAs (Decidable (it₁.1 = it₂.1 ∧
-            ((it₁.2 = 0 ∧ it₂.2 = 1) ∨ (it₁.2 = 1 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 0 ∧ it₂.2 = 2) ∨ (it₁.2 = 2 ∧ it₂.2 = 0) ∨
-             (it₁.2 = 2 ∧ it₂.2 = 3) ∨ (it₁.2 = 3 ∧ it₂.2 = 2)))))
-          (fun _ => isFalse id)))
-      (fun _ => Sum.casesOn y (fun _ => isTrue trivial) (fun _ => isFalse id)))
+instance instDecidableRelHybridHostTree (a b : ℕ) : DecidableRel (HybridHostTree a b).Adj := fun x y => by
+  rcases x with _ | ⟨i₁, t₁⟩ | j₁ <;> rcases y with _ | ⟨i₂, t₂⟩ | j₂ <;>
+    dsimp only [HybridHostTree, hybridTreeAdj] <;> infer_instance
 
 /-- Subtree assignment for `HybridGraph ℓ a b` on `HybridHostTree a b`. -/
 def hybridSub {ℓ a b : ℕ} : HybridVert ℓ a b → Finset (HybridTreeVert a b)
@@ -2515,10 +2465,10 @@ theorem hybrid_cut_bound {ℓ a b k y : ℕ} (hk : k ≤ a) (hy : y ≤ b)
       · rfl
       · rcases hu1 with h0 | h1
         · exact (hu0 h0).elim
-        · exact (hu_not (ha ▸ hmem_M i₁ u₁ hik (by dsimp only at h1; simp [h1]))).elim
+        · exact (hu_not (ha ▸ hmem_M i₁ u₁ hik (by simp [h1]))).elim
       · rcases hu1 with h0 | h1
         · exact (hu0 h0).elim
-        · exact (hu_not (ha ▸ hmem_M i₁ u₁ hik (by dsimp only at h1; simp [h1]))).elim
+        · exact (hu_not (ha ▸ hmem_M i₁ u₁ hik (by simp [h1]))).elim
       · rfl
     · exact (hv_not (hb ▸ hmem_K k₂)).elim
     · rw [ha, hb] at hab; rcases hab with ⟨rfl, hu2⟩
@@ -2528,10 +2478,10 @@ theorem hybrid_cut_bound {ℓ a b k y : ℕ} (hk : k ≤ a) (hy : y ≤ b)
       · rfl
       · rcases hu2 with h0 | h1
         · exact (hu0 h0).elim
-        · exact (hv_not (hb ▸ hmem_M i₂ u₂ hik (by dsimp only at h1; simp [h1]))).elim
+        · exact (hv_not (hb ▸ hmem_M i₂ u₂ hik (by simp [h1]))).elim
       · rcases hu2 with h0 | h1
         · exact (hu0 h0).elim
-        · exact (hv_not (hb ▸ hmem_M i₂ u₂ hik (by dsimp only at h1; simp [h1]))).elim
+        · exact (hv_not (hb ▸ hmem_M i₂ u₂ hik (by simp [h1]))).elim
       · rfl
     · rw [ha, hb] at hab
       dsimp only [lbl]; rw [ha, hb]

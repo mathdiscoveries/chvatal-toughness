@@ -1,0 +1,1045 @@
+ChvatalToughness.edgeListAdjBool : List (ℕ × ℕ) → ℕ → ℕ → Bool
+ChvatalToughness.edgeListAdjBool_symm : ∀ (edges : List (ℕ × ℕ)) (u v : ℕ),
+  ChvatalToughness.edgeListAdjBool edges u v = ChvatalToughness.edgeListAdjBool edges v u
+ChvatalToughness.edgeListAdjBool_irrefl : ∀ (edges : List (ℕ × ℕ)) (u : ℕ),
+  ChvatalToughness.edgeListAdjBool edges u u = false
+ChvatalToughness.graphOfEdgeList : (n : ℕ) → List (ℕ × ℕ) → SimpleGraph (Fin n)
+ChvatalToughness.instDecidableRelGraphOfEdgeList : (n : ℕ) →
+  (edges : List (ℕ × ℕ)) → DecidableRel (ChvatalToughness.graphOfEdgeList n edges).Adj
+@ChvatalToughness.numComponents : {V : Type u_1} → SimpleGraph V → ℕ
+@ChvatalToughness.compAfterDelete : {V : Type u_1} → SimpleGraph V → Finset V → ℕ
+@ChvatalToughness.numComponents_eq_fintype_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  ChvatalToughness.numComponents G = Fintype.card G.ConnectedComponent
+@ChvatalToughness.numComponents_eq_one_of_connected : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V},
+  G.Connected → ChvatalToughness.numComponents G = 1
+@ChvatalToughness.connected_of_numComponents_eq_one : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [Nonempty V], ChvatalToughness.numComponents G = 1 → G.Connected
+@ChvatalToughness.eq_of_reachable_of_adj_eq : ∀ {V : Type u_1} {β : Type u_2} {G : SimpleGraph V} (f : V → β),
+  (∀ (u v : V), G.Adj u v → f u = f v) → ∀ {u v : V}, G.Reachable u v → f u = f v
+@ChvatalToughness.card_image_le_numComponents_of_adj_eq : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {β : Type u_2} [inst_2 : DecidableEq β] {G : SimpleGraph V} (f : V → β),
+  (∀ (u v : V), G.Adj u v → f u = f v) → (Finset.image f Finset.univ).card ≤ ChvatalToughness.numComponents G
+@ChvatalToughness.card_le_numComponents_of_adj_eq : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {β : Type u_2}
+  [DecidableEq β] {G : SimpleGraph V} (f : V → β),
+  (∀ (u v : V), G.Adj u v → f u = f v) →
+    ∀ (T : Finset β), (∀ b ∈ T, ∃ v, f v = b) → T.card ≤ ChvatalToughness.numComponents G
+@ChvatalToughness.numComponents_le_card_of_cover : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  (T : Finset V), (∀ (v : V), ∃ t ∈ T, G.Reachable v t) → ChvatalToughness.numComponents G ≤ T.card
+@ChvatalToughness.IsIndepFinset : {V : Type u_1} → SimpleGraph V → Finset V → Prop
+@ChvatalToughness.exists_indepFinset_card_eq_numComponents : ∀ {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : SimpleGraph V), ∃ I, ChvatalToughness.IsIndepFinset G I ∧ I.card = ChvatalToughness.numComponents G
+@ChvatalToughness.compAfterDelete_compl_indep : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} {I : Finset V},
+  ChvatalToughness.IsIndepFinset G I → ChvatalToughness.compAfterDelete G Iᶜ = I.card
+@ChvatalToughness.IsSeparatingSet : {V : Type u_1} → SimpleGraph V → Finset V → Prop
+@ChvatalToughness.IsTough : {V : Type u_1} → SimpleGraph V → ℚ → Prop
+@ChvatalToughness.IsTough.mono : ∀ {V : Type u_1} {G : SimpleGraph V} {t₁ t₂ : ℚ},
+  t₁ ≤ t₂ → ChvatalToughness.IsTough G t₂ → ChvatalToughness.IsTough G t₁
+@ChvatalToughness.IsTough.le_div_of_separating : ∀ {V : Type u_1} {G : SimpleGraph V} {t : ℚ},
+  ChvatalToughness.IsTough G t →
+    ∀ {S : Finset V}, ChvatalToughness.IsSeparatingSet G S → t ≤ ↑S.card / ↑(ChvatalToughness.compAfterDelete G S)
+@ChvatalToughness.IsTough.not_isTough_of_cut : ∀ {V : Type u_1} {G : SimpleGraph V} {t : ℚ} {S : Finset V},
+  ChvatalToughness.IsSeparatingSet G S →
+    ↑S.card < t * ↑(ChvatalToughness.compAfterDelete G S) → ¬ChvatalToughness.IsTough G t
+@ChvatalToughness.IsTough.le_of_indepFinset : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {t : ℚ},
+  ChvatalToughness.IsTough G t →
+    ∀ {I : Finset V}, ChvatalToughness.IsIndepFinset G I → 2 ≤ I.card → t * ↑I.card ≤ ↑(Fintype.card V - I.card)
+@ChvatalToughness.isTough_kappa_div_alpha : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {κ α : ℕ},
+  1 ≤ α →
+    (∀ (S : Finset V), ChvatalToughness.IsSeparatingSet G S → κ ≤ S.card) →
+      (∀ (I : Finset V), ChvatalToughness.IsIndepFinset G I → I.card ≤ α) → ChvatalToughness.IsTough G (↑κ / ↑α)
+@ChvatalToughness.IsTough.connected_of_pos : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : ℚ},
+  0 < t → ∀ [Nonempty V], ChvatalToughness.IsTough G t → G.Connected
+@ChvatalToughness.HasHamiltonianPathBetween : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → V → V → Prop
+@ChvatalToughness.IsHamiltonConnected : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Prop
+@ChvatalToughness.cycNext : {n : ℕ} → Fin n → Fin n
+@ChvatalToughness.cycPrev : {n : ℕ} → Fin n → Fin n
+@ChvatalToughness.cycNext_cycPrev : ∀ {n : ℕ} (i : Fin n), ChvatalToughness.cycNext (ChvatalToughness.cycPrev i) = i
+@ChvatalToughness.cycPrev_cycNext : ∀ {n : ℕ} (i : Fin n), ChvatalToughness.cycPrev (ChvatalToughness.cycNext i) = i
+@ChvatalToughness.cycNext_injective : ∀ {n : ℕ}, Function.Injective ChvatalToughness.cycNext
+@ChvatalToughness.cycNext_ne_self : ∀ {n : ℕ}, 2 ≤ n → ∀ (i : Fin n), ChvatalToughness.cycNext i ≠ i
+@ChvatalToughness.isHamiltonian_exists_cyclic_equiv : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V},
+  3 ≤ Fintype.card V → G.IsHamiltonian → ∃ e, ∀ (i : Fin (Fintype.card V)), G.Adj (e i) (e (ChvatalToughness.cycNext i))
+@ChvatalToughness.isTough_one_of_isHamiltonian : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V}, 3 ≤ Fintype.card V → G.IsHamiltonian → ChvatalToughness.IsTough G 1
+@ChvatalToughness.even_card_of_bipartite_isHamiltonian : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V},
+  3 ≤ Fintype.card V →
+    ∀ (col : V → Bool), (∀ (u v : V), G.Adj u v → col u ≠ col v) → G.IsHamiltonian → Even (Fintype.card V)
+@ChvatalToughness.crosses : {V : Type u_1} → [DecidableEq V] → Finset V → Sym2 V → Bool
+@ChvatalToughness.crosses_mk : ∀ {V : Type u_1} [inst : DecidableEq V] (U : Finset V) (u v : V),
+  ChvatalToughness.crosses U s(u, v) = (decide (u ∈ U) != decide (v ∈ U))
+@ChvatalToughness.crosses_compl : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (U : Finset V)
+  (e : Sym2 V), ChvatalToughness.crosses Uᶜ e = ChvatalToughness.crosses U e
+@ChvatalToughness.crosses_singleton_iff : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (v : V)
+  {e : Sym2 V}, e ∈ G.edgeSet → (ChvatalToughness.crosses {v} e = true ↔ v ∈ e)
+@ChvatalToughness.cutWeight : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Finset V → ℚ
+@ChvatalToughness.fracDeg : {V : Type u_1} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → V → ℚ
+@ChvatalToughness.totalWeight : {V : Type u_1} →
+  [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → ℚ
+@ChvatalToughness.cutWeight_compl : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (f : Sym2 V → ℚ) (U : Finset V),
+  ChvatalToughness.cutWeight G f Uᶜ = ChvatalToughness.cutWeight G f U
+@ChvatalToughness.cutWeight_singleton : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (f : Sym2 V → ℚ) (v : V),
+  ChvatalToughness.cutWeight G f {v} = ChvatalToughness.fracDeg G f v
+@ChvatalToughness.cutWeight_eq_sum_ite : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (f : Sym2 V → ℚ) (U : Finset V),
+  ChvatalToughness.cutWeight G f U = ∑ e ∈ G.edgeFinset, if ChvatalToughness.crosses U e = true then f e else 0
+@ChvatalToughness.sum_fracDeg_eq_two_mul_totalWeight : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (f : Sym2 V → ℚ),
+  ∑ v, ChvatalToughness.fracDeg G f v = 2 * ChvatalToughness.totalWeight G f
+@ChvatalToughness.IsUnboundedSEP : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop
+@ChvatalToughness.IsBoundedSEP : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop
+@ChvatalToughness.IsSEPPolytope : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → ℚ) → Prop
+@ChvatalToughness.IsSEPPolytope.totalWeight_eq_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {f : Sym2 V → ℚ},
+  ChvatalToughness.IsSEPPolytope G f → ChvatalToughness.totalWeight G f = ↑(Fintype.card V)
+@ChvatalToughness.SEPDualCert : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Type (max 1 u_1)
+@ChvatalToughness.SEPDualCert.dualObj : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → [inst_2 : DecidableRel G.Adj] → ChvatalToughness.SEPDualCert G → ℚ
+@ChvatalToughness.SEPDualCert.weak_duality : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (D : ChvatalToughness.SEPDualCert G) {f : Sym2 V → ℚ},
+  ChvatalToughness.IsUnboundedSEP G f → D.dualObj ≤ ChvatalToughness.totalWeight G f
+@ChvatalToughness.SEPDualCert.not_sep_polytope_of_card_lt : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (D : ChvatalToughness.SEPDualCert G),
+  ↑(Fintype.card V) < D.dualObj → ¬∃ f, ChvatalToughness.IsSEPPolytope G f
+'ChvatalToughness.edgeListAdjBool' does not depend on any axioms
+'ChvatalToughness.edgeListAdjBool_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.edgeListAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.graphOfEdgeList' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelGraphOfEdgeList' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.numComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.compAfterDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.numComponents_eq_fintype_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.numComponents_eq_one_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.connected_of_numComponents_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.eq_of_reachable_of_adj_eq' does not depend on any axioms
+'ChvatalToughness.card_image_le_numComponents_of_adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.card_le_numComponents_of_adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.numComponents_le_card_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsIndepFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.exists_indepFinset_card_eq_numComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.compAfterDelete_compl_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsSeparatingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough.le_div_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough.not_isTough_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough.le_of_indepFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTough_kappa_div_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsTough.connected_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.HasHamiltonianPathBetween' does not depend on any axioms
+'ChvatalToughness.IsHamiltonConnected' does not depend on any axioms
+'ChvatalToughness.cycNext' does not depend on any axioms
+'ChvatalToughness.cycPrev' does not depend on any axioms
+'ChvatalToughness.cycNext_cycPrev' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.cycPrev_cycNext' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.cycNext_injective' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.cycNext_ne_self' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.isHamiltonian_exists_cyclic_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTough_one_of_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.even_card_of_bipartite_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.crosses_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.crosses_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.crosses_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cutWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.fracDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cutWeight_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cutWeight_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cutWeight_eq_sum_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sum_fracDeg_eq_two_mul_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsUnboundedSEP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsBoundedSEP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsSEPPolytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsSEPPolytope.totalWeight_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.SEPDualCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.SEPDualCert.dualObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.SEPDualCert.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.SEPDualCert.not_sep_polytope_of_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChvatalToughness.leafCount : {W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → ℕ
+@ChvatalToughness.branchCount : {W : Type u_1} → [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → ℕ
+@ChvatalToughness.tree_one_le_degree : ∀ {W : Type u_1} [inst : Fintype W] {T : SimpleGraph W}
+  [inst_1 : DecidableRel T.Adj], T.IsTree → 2 ≤ Fintype.card W → ∀ (v : W), 1 ≤ T.degree v
+@ChvatalToughness.tree_branchCount_add_two_le_leafCount : ∀ {W : Type u_1} [inst : Fintype W] {T : SimpleGraph W}
+  [inst_1 : DecidableRel T.Adj],
+  T.IsTree → 2 ≤ Fintype.card W → ChvatalToughness.branchCount T + 2 ≤ ChvatalToughness.leafCount T
+@ChvatalToughness.degree_connectedComponent_toSimpleGraph_eq : ∀ {W : Type u_1} [inst : Fintype W] {F : SimpleGraph W}
+  [inst_1 : DecidableRel F.Adj] (c : F.ConnectedComponent) [inst_2 : Fintype ↥c]
+  [inst_3 : DecidableRel c.toSimpleGraph.Adj] (v : ↥c), c.toSimpleGraph.degree v = F.degree ↑v
+@ChvatalToughness.acyclic_sum_degree_component : ∀ {W : Type u_1} [inst : Fintype W] {F : SimpleGraph W}
+  [inst_1 : DecidableRel F.Adj],
+  F.IsAcyclic → ∀ (c : F.ConnectedComponent) [inst_2 : Fintype ↥c], ∑ v, F.degree ↑v + 2 = 2 * Fintype.card ↥c
+@ChvatalToughness.sum_over_components : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] {F : SimpleGraph W}
+  [inst_2 : DecidableRel F.Adj] [inst_3 : (c : F.ConnectedComponent) → Fintype ↥c] (g : W → ℕ),
+  ∑ c, ∑ v, g ↑v = ∑ v, g v
+@ChvatalToughness.acyclic_card_edges_add_numComponents : ∀ {W : Type u_1} [inst : Fintype W] [DecidableEq W]
+  {F : SimpleGraph W} [inst_2 : DecidableRel F.Adj],
+  F.IsAcyclic → F.edgeFinset.card + ChvatalToughness.numComponents F = Fintype.card W
+@ChvatalToughness.tree_deleteEdges_numComponents : ∀ {W : Type u_1} [inst : Fintype W] [DecidableEq W]
+  {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree → ∀ {B : Finset (Sym2 W)}, B ⊆ T.edgeFinset → ChvatalToughness.numComponents (T.deleteEdges ↑B) = B.card + 1
+@ChvatalToughness.edgeSubsetDeg : {W : Type u_1} → [DecidableEq W] → Finset (Sym2 W) → W → ℕ
+@ChvatalToughness.sum_edgeSubsetDeg : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] {T : SimpleGraph W}
+  [inst_2 : DecidableRel T.Adj] {B : Finset (Sym2 W)},
+  B ⊆ T.edgeFinset → ∑ v, ChvatalToughness.edgeSubsetDeg B v = 2 * B.card
+@ChvatalToughness.deleteEdges_degree_add_edgeSubsetDeg : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W]
+  {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj] {B : Finset (Sym2 W)},
+  B ⊆ T.edgeFinset → ∀ (v : W), (T.deleteEdges ↑B).degree v + ChvatalToughness.edgeSubsetDeg B v = T.degree v
+@ChvatalToughness.activeCompCount : {W : Type u_1} →
+  [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → ℕ
+@ChvatalToughness.inactiveCompCount : {W : Type u_1} →
+  [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → ℕ
+@ChvatalToughness.IsEdgeMatching : {W : Type u_1} → Finset (Sym2 W) → Prop
+@ChvatalToughness.ValidGrayMatching : {W : Type u_1} →
+  [Fintype W] → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → Prop
+@ChvatalToughness.theorem1_1_core_tree_discharging : ∀ {W : Type u_1} [inst : Fintype W] [DecidableEq W]
+  {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray B F_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          B ⊆ T.edgeFinset →
+            B.Nonempty →
+              F_gray ⊆ E_gray →
+                (∀ g ∈ F_gray, ∃ b ∈ B, ∃ v ∈ g, v ∈ b) →
+                  have r := ChvatalToughness.activeCompCount T B;
+                  have s := ChvatalToughness.inactiveCompCount T B;
+                  have Q := 2 * B.card + F_gray.card;
+                  2 ≤ r ∧
+                    s + 2 ≤ r ∧
+                      s ≤ ChvatalToughness.branchCount T ∧
+                        ChvatalToughness.branchCount T + 2 ≤ ChvatalToughness.leafCount T ∧
+                          Q + 4 ≤ 4 * r + s ∧
+                            Q + 6 ≤ 5 * r ∧
+                              Q + 4 ≤ 4 * r + ChvatalToughness.branchCount T ∧
+                                Q + 6 ≤ 4 * r + ChvatalToughness.leafCount T
+@ChvatalToughness.HuangHallFailure : {V : Type u_1} →
+  {W : Type u_2} →
+    [Fintype W] →
+      SimpleGraph V → (T : SimpleGraph W) → [DecidableRel T.Adj] → Finset (Sym2 W) → Bool → Type (max u_1 u_2)
+@ChvatalToughness.huang_ham_failure_bounds : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype W] [DecidableEq W]
+  {G : SimpleGraph V} {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          ∀ (w : ChvatalToughness.HuangHallFailure G T E_gray false),
+            w.S.card + 1 ≤ 4 * ChvatalToughness.compAfterDelete G w.S ∧
+                w.S.card + 7 ≤ 5 * ChvatalToughness.compAfterDelete G w.S + 5 ∨
+              w.S.card + 7 ≤ 5 * ChvatalToughness.compAfterDelete G w.S ∧
+                w.S.card + 5 ≤ 4 * ChvatalToughness.compAfterDelete G w.S + ChvatalToughness.branchCount T ∧
+                  w.S.card + 7 ≤ 4 * ChvatalToughness.compAfterDelete G w.S + ChvatalToughness.leafCount T
+@ChvatalToughness.huang_hamconn_failure_bounds : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype W] [DecidableEq W]
+  {G : SimpleGraph V} {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          ∀ (w : ChvatalToughness.HuangHallFailure G T E_gray true),
+            w.S.card + 5 ≤ 5 * ChvatalToughness.compAfterDelete G w.S ∧
+              (w.S.card + 1 ≤ 4 * ChvatalToughness.compAfterDelete G w.S ∨
+                w.S.card + 3 ≤ 4 * ChvatalToughness.compAfterDelete G w.S + ChvatalToughness.branchCount T ∧
+                  w.S.card + 5 ≤ 4 * ChvatalToughness.compAfterDelete G w.S + ChvatalToughness.leafCount T)
+@ChvatalToughness.theorem1_2_no_ham_failure_4tough : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype W] [DecidableEq W]
+  {G : SimpleGraph V} {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          ChvatalToughness.IsTough G 4 →
+            ChvatalToughness.leafCount T ≤ 6 ∨ ChvatalToughness.branchCount T ≤ 4 →
+              IsEmpty (ChvatalToughness.HuangHallFailure G T E_gray false)
+@ChvatalToughness.theorem1_2_ham_4tough_leafage_le_6 : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V]
+  [inst_1 : DecidableEq V] [inst_2 : Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W}
+  [inst_4 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          (¬G.IsHamiltonian → Nonempty (ChvatalToughness.HuangHallFailure G T E_gray false)) →
+            ChvatalToughness.IsTough G 4 →
+              ChvatalToughness.leafCount T ≤ 6 ∨ ChvatalToughness.branchCount T ≤ 4 → G.IsHamiltonian
+@ChvatalToughness.theorem1_2_ham_general_leafage : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V]
+  [inst_1 : DecidableEq V] [inst_2 : Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W}
+  [inst_4 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          (¬G.IsHamiltonian → Nonempty (ChvatalToughness.HuangHallFailure G T E_gray false)) →
+            ∀ {L : ℕ},
+              7 ≤ L →
+                ChvatalToughness.leafCount T ≤ L →
+                  ∀ {t : ℚ}, 5 - 7 / ↑L < t → ChvatalToughness.IsTough G t → G.IsHamiltonian
+@ChvatalToughness.theorem1_2_no_hamconn_failure_4tough : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype W]
+  [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [inst_2 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          ChvatalToughness.IsTough G 4 →
+            ChvatalToughness.leafCount T ≤ 4 ∨ ChvatalToughness.branchCount T ≤ 2 →
+              IsEmpty (ChvatalToughness.HuangHallFailure G T E_gray true)
+@ChvatalToughness.theorem1_2_hamconn_4tough_leafage_le_4 : ∀ {V : Type u_1} {W : Type u_2} [inst : DecidableEq V]
+  [inst_1 : Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [inst_3 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          (¬ChvatalToughness.IsHamiltonConnected G → Nonempty (ChvatalToughness.HuangHallFailure G T E_gray true)) →
+            ChvatalToughness.IsTough G 4 →
+              ChvatalToughness.leafCount T ≤ 4 ∨ ChvatalToughness.branchCount T ≤ 2 →
+                ChvatalToughness.IsHamiltonConnected G
+@ChvatalToughness.theorem1_2_hamconn_general_leafage : ∀ {V : Type u_1} {W : Type u_2} [inst : DecidableEq V]
+  [inst_1 : Fintype W] [DecidableEq W] {G : SimpleGraph V} {T : SimpleGraph W} [inst_3 : DecidableRel T.Adj],
+  T.IsTree →
+    2 ≤ Fintype.card W →
+      ∀ {E_gray : Finset (Sym2 W)},
+        ChvatalToughness.ValidGrayMatching T E_gray →
+          (¬ChvatalToughness.IsHamiltonConnected G → Nonempty (ChvatalToughness.HuangHallFailure G T E_gray true)) →
+            ∀ {L : ℕ},
+              5 ≤ L →
+                ChvatalToughness.leafCount T ≤ L →
+                  ∀ {t : ℚ}, 5 - 5 / ↑L < t → ChvatalToughness.IsTough G t → ChvatalToughness.IsHamiltonConnected G
+ChvatalToughness.extremalLeafNeckEdges : List (ℕ × ℕ)
+ChvatalToughness.extremalLeafNeckTree : SimpleGraph (Fin 14)
+ChvatalToughness.instDecidableRelExtremalLeafNeckTree : DecidableRel ChvatalToughness.extremalLeafNeckTree.Adj
+ChvatalToughness.extremalBlackCut : Finset (Sym2 (Fin 14))
+ChvatalToughness.extremalGrayEdges : Finset (Sym2 (Fin 14))
+ChvatalToughness.extremalLeafNeckTree_leafCount : ChvatalToughness.leafCount ChvatalToughness.extremalLeafNeckTree = 4
+ChvatalToughness.extremalLeafNeckTree_branchCount : ChvatalToughness.branchCount ChvatalToughness.extremalLeafNeckTree =
+  2
+ChvatalToughness.extremalLeafNeckTree_validGray : ChvatalToughness.ValidGrayMatching
+  ChvatalToughness.extremalLeafNeckTree ChvatalToughness.extremalGrayEdges
+ChvatalToughness.extremalLeafNeckTree_sharp_discharging : ChvatalToughness.extremalBlackCut.card = 5 ∧
+  ChvatalToughness.extremalGrayEdges.card = 4 ∧
+    2 * ChvatalToughness.extremalBlackCut.card + ChvatalToughness.extremalGrayEdges.card = 14 ∧
+      ChvatalToughness.leafCount ChvatalToughness.extremalLeafNeckTree = 4 ∧
+        ChvatalToughness.branchCount ChvatalToughness.extremalLeafNeckTree = 2 ∧
+          ChvatalToughness.extremalBlackCut ⊆ ChvatalToughness.extremalLeafNeckTree.edgeFinset ∧
+            ∀ g ∈ ChvatalToughness.extremalGrayEdges, ∃ b ∈ ChvatalToughness.extremalBlackCut, ∃ v ∈ g, v ∈ b
+'ChvatalToughness.leafCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_one_le_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_branchCount_add_two_le_leafCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.degree_connectedComponent_toSimpleGraph_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.acyclic_sum_degree_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sum_over_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.acyclic_card_edges_add_numComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_deleteEdges_numComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.edgeSubsetDeg' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.sum_edgeSubsetDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.deleteEdges_degree_add_edgeSubsetDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.activeCompCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.inactiveCompCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsEdgeMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.ValidGrayMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_1_core_tree_discharging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.HuangHallFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.huang_ham_failure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.huang_hamconn_failure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_no_ham_failure_4tough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_ham_4tough_leafage_le_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_ham_general_leafage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_no_hamconn_failure_4tough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_hamconn_4tough_leafage_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem1_2_hamconn_general_leafage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.extremalLeafNeckEdges' does not depend on any axioms
+'ChvatalToughness.extremalLeafNeckTree' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelExtremalLeafNeckTree' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.extremalBlackCut' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.extremalGrayEdges' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.extremalLeafNeckTree_leafCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.extremalLeafNeckTree_branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.extremalLeafNeckTree_validGray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.extremalLeafNeckTree_sharp_discharging' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChvatalToughness.card_compl_set_finset : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] (S : Finset α)
+  [inst_2 : Fintype ↑(↑S)ᶜ], Fintype.card ↑(↑S)ᶜ = Fintype.card α - S.card
+ChvatalToughness.ceTerm : ℕ → ℕ → ℚ
+ChvatalToughness.chvatalErdosEnvelope : ℕ → ℚ
+ChvatalToughness.chvatalErdosEnvelope_nonneg : ∀ (n : ℕ), 0 ≤ ChvatalToughness.chvatalErdosEnvelope n
+@ChvatalToughness.ceTerm_le_chvatalErdosEnvelope : ∀ {n k : ℕ},
+  1 ≤ k → k ≤ n - 2 → ChvatalToughness.ceTerm n k ≤ ChvatalToughness.chvatalErdosEnvelope n
+@ChvatalToughness.chvatal_erdos_nonham_toughness_bound : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} {t : ℚ},
+  3 ≤ Fintype.card V →
+    (¬G.Connected ∨
+        ∃ S I,
+          ChvatalToughness.IsSeparatingSet G S ∧
+            1 ≤ S.card ∧ S.card ≤ Fintype.card V - 2 ∧ ChvatalToughness.IsIndepFinset G I ∧ S.card + 1 ≤ I.card) →
+      ChvatalToughness.IsTough G t → t ≤ ChvatalToughness.chvatalErdosEnvelope (Fintype.card V)
+ChvatalToughness.chvatal_erdos_envelope_values_3_to_10 : ChvatalToughness.chvatalErdosEnvelope 3 = 1 / 2 ∧
+  ChvatalToughness.chvatalErdosEnvelope 4 = 1 / 2 ∧
+    ChvatalToughness.chvatalErdosEnvelope 5 = 2 / 3 ∧
+      ChvatalToughness.chvatalErdosEnvelope 6 = 1 ∧
+        ChvatalToughness.chvatalErdosEnvelope 7 = 1 ∧
+          ChvatalToughness.chvatalErdosEnvelope 8 = 1 ∧
+            ChvatalToughness.chvatalErdosEnvelope 9 = 5 / 4 ∧ ChvatalToughness.chvatalErdosEnvelope 10 = 3 / 2
+ChvatalToughness.petersenEdges : List (ℕ × ℕ)
+ChvatalToughness.petersenGraph : SimpleGraph (Fin 10)
+ChvatalToughness.instDecidableRelPetersen : DecidableRel ChvatalToughness.petersenGraph.Adj
+ChvatalToughness.petersen_degree_three : ∀ (v : Fin 10), ChvatalToughness.petersenGraph.degree v = 3
+ChvatalToughness.petersen_card_edges : ChvatalToughness.petersenGraph.edgeFinset.card = 15
+ChvatalToughness.petersen_no_triangle : ∀ (u v w : Fin 10),
+  ChvatalToughness.petersenGraph.Adj u v →
+    ChvatalToughness.petersenGraph.Adj v w → ¬ChvatalToughness.petersenGraph.Adj u w
+ChvatalToughness.petersen_no_four_cycle : ∀ (a b c d : Fin 10),
+  a ≠ c →
+    b ≠ d →
+      ChvatalToughness.petersenGraph.Adj a b →
+        ChvatalToughness.petersenGraph.Adj b c →
+          ChvatalToughness.petersenGraph.Adj c d → ¬ChvatalToughness.petersenGraph.Adj d a
+ChvatalToughness.petersen_common_neighbors_le_one : ∀ (u v : Fin 10),
+  u ≠ v → (ChvatalToughness.petersenGraph.neighborFinset u ∩ ChvatalToughness.petersenGraph.neighborFinset v).card ≤ 1
+ChvatalToughness.petersen_alpha_le_four : ∀ (I : Finset (Fin 10)),
+  ChvatalToughness.IsIndepFinset ChvatalToughness.petersenGraph I → I.card ≤ 4
+ChvatalToughness.petersen_not_isHamiltonian : ¬ChvatalToughness.petersenGraph.IsHamiltonian
+@ChvatalToughness.petersen_toughness_le_four_thirds : ∀ {t : ℚ},
+  ChvatalToughness.IsTough ChvatalToughness.petersenGraph t → t ≤ 4 / 3
+ChvatalToughness.petersen_three_connected : ∀ (S : Finset (Fin 10)),
+  S.card ≤ 2 → (SimpleGraph.induce (↑S)ᶜ ChvatalToughness.petersenGraph).Connected
+ChvatalToughness.petersen_isTough_four_thirds : ChvatalToughness.IsTough ChvatalToughness.petersenGraph (4 / 3)
+@ChvatalToughness.omegaPrime : {V : Type u_1} → SimpleGraph V → V → V → Finset V → ℕ
+@ChvatalToughness.BBVInteriorCutCond : {V : Type u_1} → SimpleGraph V → V → V → Prop
+@ChvatalToughness.card_le_omegaPrime_of_adj_eq : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] {β : Type u_2}
+  [DecidableEq β] {H : SimpleGraph V} {u v : V} {S₀ : Finset V} (f : ↑(↑S₀)ᶜ → β),
+  (∀ (x y : ↑(↑S₀)ᶜ), (SimpleGraph.induce (↑S₀)ᶜ H).Adj x y → f x = f y) →
+    ∀ (T : Finset β),
+      (∀ (x : ↑(↑S₀)ᶜ), ↑x = u ∨ ↑x = v → f x ∉ T) →
+        (∀ b ∈ T, ∃ x, f x = b) → T.card ≤ ChvatalToughness.omegaPrime H u v S₀
+@ChvatalToughness.omegaPrime_add_card_le : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (H : SimpleGraph V)
+  (u v : V) (S₀ : Finset V), ChvatalToughness.omegaPrime H u v S₀ + S₀.card ≤ Fintype.card V
+@ChvatalToughness.omegaPrime_iso : ∀ {V : Type u_1} {W : Type u_2} [Fintype W] [DecidableEq W] {H₁ : SimpleGraph V}
+  {H₂ : SimpleGraph W} (e : H₁ ≃g H₂) (u v : V) (S₀ : Finset V),
+  ChvatalToughness.omegaPrime H₂ (e u) (e v) (Finset.map e.toEmbedding S₀) = ChvatalToughness.omegaPrime H₁ u v S₀
+@ChvatalToughness.theorem2_3_gadget_barrier_le_5 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {H : SimpleGraph V} {u v : V},
+  u ≠ v →
+    3 ≤ Fintype.card V →
+      Fintype.card V ≤ 5 →
+        ¬ChvatalToughness.HasHamiltonianPathBetween H u v →
+          ∃ S₀, 1 ≤ ChvatalToughness.omegaPrime H u v S₀ ∧ S₀.card ≤ ChvatalToughness.omegaPrime H u v S₀
+@ChvatalToughness.theorem2_3_7vertex_gadget_barrier : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {H : SimpleGraph V} {u v : V},
+  u ≠ v →
+    3 ≤ Fintype.card V →
+      Fintype.card V ≤ 7 →
+        ¬ChvatalToughness.HasHamiltonianPathBetween H u v →
+          ∃ S₀, 1 ≤ ChvatalToughness.omegaPrime H u v S₀ ∧ S₀.card + 1 ≤ 2 * ChvatalToughness.omegaPrime H u v S₀
+ChvatalToughness.bbvGadgetMEdges : List (ℕ × ℕ)
+ChvatalToughness.bbvGadgetM : SimpleGraph (Fin 7)
+ChvatalToughness.instDecidableRelBBVGadgetM : DecidableRel ChvatalToughness.bbvGadgetM.Adj
+ChvatalToughness.bbvGadgetLEdges : List (ℕ × ℕ)
+ChvatalToughness.bbvGadgetL : SimpleGraph (Fin 8)
+ChvatalToughness.instDecidableRelBBVGadgetL : DecidableRel ChvatalToughness.bbvGadgetL.Adj
+@ChvatalToughness.hasHamPath_exists_order : ∀ {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (Fin n)} {u v : Fin n},
+  ChvatalToughness.HasHamiltonianPathBetween G u v →
+    ∃ e, e ⟨0, ⋯⟩ = u ∧ e ⟨n - 1, ⋯⟩ = v ∧ ∀ (i : ℕ) (hi : i + 1 < n), G.Adj (e ⟨i, ⋯⟩) (e ⟨i + 1, hi⟩)
+ChvatalToughness.bbvGadgetM_no_ham_path : ¬ChvatalToughness.HasHamiltonianPathBetween ChvatalToughness.bbvGadgetM 0 1
+ChvatalToughness.bbvGadgetM_violates_cut_cond : ¬ChvatalToughness.BBVInteriorCutCond ChvatalToughness.bbvGadgetM 0 1
+ChvatalToughness.bbvGadgetL_no_ham_path : ¬ChvatalToughness.HasHamiltonianPathBetween ChvatalToughness.bbvGadgetL 0 1
+ChvatalToughness.bbvGadgetL_cut_profile : ∀ (S₀ : Finset (Fin 8)),
+  ChvatalToughness.omegaPrime ChvatalToughness.bbvGadgetL 0 1 S₀ ≤ 2 ∧
+    2 * ChvatalToughness.omegaPrime ChvatalToughness.bbvGadgetL 0 1 S₀ ≤ S₀.card
+ChvatalToughness.bbvGadgetL_interior_cut_cond : ChvatalToughness.BBVInteriorCutCond ChvatalToughness.bbvGadgetL 0 1
+ChvatalToughness.GenBBVVert : ℕ → ℕ → (m : ℕ) → (Fin m → ℕ) → Type
+ChvatalToughness.card_genBBVVert : ∀ (ℓ c m : ℕ) (wSize : Fin m → ℕ),
+  Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize) = ℓ + c + ∑ i, wSize i
+ChvatalToughness.LocalGadgetVert : ℕ → Type
+@ChvatalToughness.localToGen : {ℓ c m : ℕ} →
+  {wSize : Fin m → ℕ} →
+    (Fin m → Fin c) →
+      (Fin m → Fin c) →
+        (i : Fin m) → ChvatalToughness.LocalGadgetVert (wSize i) → ChvatalToughness.GenBBVVert ℓ c m wSize
+@ChvatalToughness.localToGen_injective : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ} {portU portV : Fin m → Fin c} {i : Fin m},
+  portU i ≠ portV i → Function.Injective (ChvatalToughness.localToGen portU portV i)
+@ChvatalToughness.localGadgetGraph : {ℓ c m : ℕ} →
+  {wSize : Fin m → ℕ} →
+    SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize) →
+      (Fin m → Fin c) → (Fin m → Fin c) → (i : Fin m) → SimpleGraph (ChvatalToughness.LocalGadgetVert (wSize i))
+@ChvatalToughness.IsGenBBVGraph : {ℓ c m : ℕ} →
+  {wSize : Fin m → ℕ} → SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize) → (Fin m → Fin c) → (Fin m → Fin c) → Prop
+@ChvatalToughness.genBBV_not_isHamiltonian : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV → ¬G.IsHamiltonian
+@ChvatalToughness.genBBV_cut_C1_port : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV → ∀ {t : ℚ}, ChvatalToughness.IsTough G t → t ≤ ↑(ℓ + 2) / 2
+@ChvatalToughness.genBBV_cut_C2_connector : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV → ∀ {t : ℚ}, ChvatalToughness.IsTough G t → t * ↑m ≤ ↑(ℓ + c)
+@ChvatalToughness.genBBV_cut_C3_shared_connector : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    ∀ {i j : Fin m},
+      i ≠ j →
+        portU i = portU j ∨ portU i = portV j ∨ portV i = portU j ∨ portV i = portV j →
+          ∀ {t : ℚ}, ChvatalToughness.IsTough G t → 3 * t ≤ ↑(ℓ + 3)
+@ChvatalToughness.genBBV_two_mul_m_le_c_of_no_shared : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV → ∀ {t : ℚ}, ChvatalToughness.IsTough G t → ↑(ℓ + 3) < 3 * t → 2 * m ≤ c
+@ChvatalToughness.genBBV_cut_C4_multicopy : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    ∀ {J : Finset (Fin m)},
+      J.Nonempty →
+        J.card < m →
+          ∀ (Sloc : (i : Fin m) → Finset (ChvatalToughness.LocalGadgetVert (wSize i))),
+            (∀ i ∈ J,
+                1 ≤
+                  ChvatalToughness.omegaPrime (ChvatalToughness.localGadgetGraph G portU portV i) (Sum.inl false)
+                    (Sum.inl true) (Sloc i)) →
+              ∃ S,
+                S.card ≤ ℓ + ∑ i ∈ J, (Sloc i).card ∧
+                  ∑ i ∈ J,
+                        ChvatalToughness.omegaPrime (ChvatalToughness.localGadgetGraph G portU portV i) (Sum.inl false)
+                          (Sum.inl true) (Sloc i) +
+                      1 ≤
+                    ChvatalToughness.compAfterDelete G S
+@ChvatalToughness.theorem2_4_bbv_min_order_25 : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    ChvatalToughness.IsTough G (3 / 2) → 25 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)
+@ChvatalToughness.theorem2_4_bbv_min_order_42 : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    ChvatalToughness.IsTough G 2 → 42 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)
+@ChvatalToughness.theorem2_4_bbv_min_order_59 : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    ∀ {t : ℚ}, 2 < t → ChvatalToughness.IsTough G t → 59 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)
+@ChvatalToughness.theorem2_4_bbv_unconditional_min_orders_25_42_59 : ∀ {ℓ c m : ℕ} {wSize : Fin m → ℕ}
+  {G : SimpleGraph (ChvatalToughness.GenBBVVert ℓ c m wSize)} {portU portV : Fin m → Fin c},
+  ChvatalToughness.IsGenBBVGraph G portU portV →
+    (ChvatalToughness.IsTough G (3 / 2) → 25 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)) ∧
+      (ChvatalToughness.IsTough G 2 → 42 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize)) ∧
+        ((∃ t, 2 < t ∧ ChvatalToughness.IsTough G t) → 59 ≤ Fintype.card (ChvatalToughness.GenBBVVert ℓ c m wSize))
+ChvatalToughness.BBVLVert : ℕ → ℕ → Type
+ChvatalToughness.card_bbvLVert : ∀ (ℓ m : ℕ), Fintype.card (ChvatalToughness.BBVLVert ℓ m) = ℓ + 8 * m
+ChvatalToughness.bbvLAdj : (ℓ m : ℕ) → ChvatalToughness.BBVLVert ℓ m → ChvatalToughness.BBVLVert ℓ m → Prop
+ChvatalToughness.bbvLGraph : (ℓ m : ℕ) → SimpleGraph (ChvatalToughness.BBVLVert ℓ m)
+ChvatalToughness.instDecidableRelBBVLGraph : (ℓ m : ℕ) → DecidableRel (ChvatalToughness.bbvLGraph ℓ m).Adj
+@ChvatalToughness.bbvLGraph_not_isHamiltonian : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ → 2 * ℓ + 1 ≤ m → ¬(ChvatalToughness.bbvLGraph ℓ m).IsHamiltonian
+@ChvatalToughness.bbvLGraph_separating_cut_bounds : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ →
+    1 ≤ m →
+      ∀ (S : Finset (ChvatalToughness.BBVLVert ℓ m)),
+        ChvatalToughness.IsSeparatingSet (ChvatalToughness.bbvLGraph ℓ m) S →
+          ChvatalToughness.compAfterDelete (ChvatalToughness.bbvLGraph ℓ m) S ≤ 2 * m + 1 ∧
+            ℓ + 2 * (ChvatalToughness.compAfterDelete (ChvatalToughness.bbvLGraph ℓ m) S - 1) ≤ S.card
+@ChvatalToughness.bbvLGraph_isTough_ell1 : ∀ {m : ℕ},
+  1 ≤ m → ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 1 m) (3 / 2)
+@ChvatalToughness.bbvLGraph_isTough_ell2 : ∀ {m : ℕ},
+  1 ≤ m → ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 2 m) 2
+@ChvatalToughness.bbvLGraph_isTough_ell_ge3 : ∀ {ℓ m : ℕ},
+  3 ≤ ℓ → 1 ≤ m → ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph ℓ m) (↑(ℓ + 4 * m) / ↑(2 * m + 1))
+ChvatalToughness.bbvLGraph_attainment_25_42_59 : (Fintype.card (ChvatalToughness.BBVLVert 1 3) = 25 ∧
+    ¬(ChvatalToughness.bbvLGraph 1 3).IsHamiltonian ∧
+      ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 1 3) (3 / 2)) ∧
+  (Fintype.card (ChvatalToughness.BBVLVert 2 5) = 42 ∧
+      ¬(ChvatalToughness.bbvLGraph 2 5).IsHamiltonian ∧ ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 2 5) 2) ∧
+    Fintype.card (ChvatalToughness.BBVLVert 3 7) = 59 ∧
+      ¬(ChvatalToughness.bbvLGraph 3 7).IsHamiltonian ∧
+        ChvatalToughness.IsTough (ChvatalToughness.bbvLGraph 3 7) (31 / 15) ∧ 2 < 31 / 15
+'ChvatalToughness.card_compl_set_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.ceTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalErdosEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalErdosEnvelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.ceTerm_le_chvatalErdosEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatal_erdos_nonham_toughness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatal_erdos_envelope_values_3_to_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersenEdges' does not depend on any axioms
+'ChvatalToughness.petersenGraph' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelPetersen' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.petersen_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_no_triangle' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.petersen_no_four_cycle' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.petersen_common_neighbors_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_alpha_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_toughness_le_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_three_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_isTough_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.omegaPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BBVInteriorCutCond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.card_le_omegaPrime_of_adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.omegaPrime_add_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.omegaPrime_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_3_gadget_barrier_le_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_3_7vertex_gadget_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetMEdges' does not depend on any axioms
+'ChvatalToughness.bbvGadgetM' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelBBVGadgetM' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.bbvGadgetLEdges' does not depend on any axioms
+'ChvatalToughness.bbvGadgetL' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelBBVGadgetL' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.hasHamPath_exists_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetM_no_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetM_violates_cut_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetL_no_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetL_cut_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvGadgetL_interior_cut_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.GenBBVVert' does not depend on any axioms
+'ChvatalToughness.card_genBBVVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.LocalGadgetVert' does not depend on any axioms
+'ChvatalToughness.localToGen' does not depend on any axioms
+'ChvatalToughness.localToGen_injective' depends on axioms: [propext]
+'ChvatalToughness.localGadgetGraph' depends on axioms: [propext]
+'ChvatalToughness.IsGenBBVGraph' depends on axioms: [propext]
+'ChvatalToughness.genBBV_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.genBBV_cut_C1_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.genBBV_cut_C2_connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.genBBV_cut_C3_shared_connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.genBBV_two_mul_m_le_c_of_no_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.genBBV_cut_C4_multicopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_4_bbv_min_order_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_4_bbv_min_order_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_4_bbv_min_order_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem2_4_bbv_unconditional_min_orders_25_42_59' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChvatalToughness.BBVLVert' does not depend on any axioms
+'ChvatalToughness.card_bbvLVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLAdj' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.bbvLGraph' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelBBVLGraph' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.bbvLGraph_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLGraph_separating_cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLGraph_isTough_ell1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLGraph_isTough_ell2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLGraph_isTough_ell_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLGraph_attainment_25_42_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChvatalToughness.sym2Weight : {V : Type u_1} → (w : V → V → ℚ) → (∀ (u v : V), w u v = w v u) → Sym2 V → ℚ
+@ChvatalToughness.sym2Weight_mk : ∀ {V : Type u_1} (w : V → V → ℚ) (hw : ∀ (u v : V), w u v = w v u) (u v : V),
+  ChvatalToughness.sym2Weight w hw s(u, v) = w u v
+@ChvatalToughness.fracDeg_sym2Weight : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V}
+  [inst_1 : DecidableRel G.Adj] (w : V → V → ℚ) (hw : ∀ (u v : V), w u v = w v u),
+  (∀ (u v : V), ¬G.Adj u v → w u v = 0) →
+    ∀ (v : V), ChvatalToughness.fracDeg G (ChvatalToughness.sym2Weight w hw) v = ∑ u, w v u
+@ChvatalToughness.cutWeight_sym2Weight : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (w : V → V → ℚ) (hw : ∀ (u v : V), w u v = w v u),
+  (∀ (u v : V), ¬G.Adj u v → w u v = 0) →
+    ∀ (U : Finset V),
+      ChvatalToughness.cutWeight G (ChvatalToughness.sym2Weight w hw) U = ∑ u, ∑ v, if u ∈ U ∧ v ∉ U then w u v else 0
+ChvatalToughness.ChordalBBVVert : ℕ → ℕ → Type
+ChvatalToughness.card_chordalBBVVert : ∀ (ℓ m : ℕ), Fintype.card (ChvatalToughness.ChordalBBVVert ℓ m) = ℓ + 7 * m
+ChvatalToughness.chordalBBVAdj : (ℓ m : ℕ) →
+  ChvatalToughness.ChordalBBVVert ℓ m → ChvatalToughness.ChordalBBVVert ℓ m → Prop
+ChvatalToughness.ChordalBBV : (ℓ m : ℕ) → SimpleGraph (ChvatalToughness.ChordalBBVVert ℓ m)
+ChvatalToughness.instDecidableRelChordalBBV : (ℓ m : ℕ) → DecidableRel (ChvatalToughness.ChordalBBV ℓ m).Adj
+@ChvatalToughness.chordalBBV_not_isHamiltonian : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ → 2 * ℓ + 1 ≤ m → ¬(ChvatalToughness.ChordalBBV ℓ m).IsHamiltonian
+ChvatalToughness.chordalDualLocalSet : Fin 12 → Finset (Fin 7)
+ChvatalToughness.chordalDualWeightNum : Fin 12 → ℕ
+ChvatalToughness.chordalDualWeight : Fin 12 → ℚ
+@ChvatalToughness.chordalBBVDualCert : {ℓ m : ℕ} →
+  1 ≤ ℓ → ChvatalToughness.SEPDualCert (ChvatalToughness.ChordalBBV ℓ m)
+@ChvatalToughness.chordalBBVDualCert_dualObj : ∀ {ℓ m : ℕ} (hℓ : 1 ≤ ℓ),
+  (ChvatalToughness.chordalBBVDualCert hℓ).dualObj = 29 * ↑m / 4
+@ChvatalToughness.chordalBBV_sep_dual_lower_bound : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ →
+    ∀ {f : Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ},
+      ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChordalBBV ℓ m) f →
+        29 * ↑m / 4 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChordalBBV ℓ m) f
+@ChvatalToughness.chordalBBV_not_sep_feasible : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ → 4 * ℓ + 1 ≤ m → ¬∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) f
+ChvatalToughness.bit7 : Fin 128 → Fin 7 → Bool
+ChvatalToughness.chordalW0Num : Fin 7 → Fin 7 → ℕ
+ChvatalToughness.chordalW1Num : Fin 7 → Fin 7 → ℕ
+ChvatalToughness.chordalCorner00 : Fin 128 → ℕ
+ChvatalToughness.chordalCorner01 : Fin 128 → ℕ
+ChvatalToughness.chordalCorner10 : Fin 128 → ℕ
+ChvatalToughness.chordalCorner11 : Fin 128 → ℕ
+ChvatalToughness.chordalTheta : ℕ → ℕ → ℚ
+ChvatalToughness.chordalBBVPrimalW : (ℓ m : ℕ) →
+  ChvatalToughness.ChordalBBVVert ℓ m → ChvatalToughness.ChordalBBVVert ℓ m → ℚ
+ChvatalToughness.chordalBBVPrimalW_symm : ∀ (ℓ m : ℕ) (x y : ChvatalToughness.ChordalBBVVert ℓ m),
+  ChvatalToughness.chordalBBVPrimalW ℓ m x y = ChvatalToughness.chordalBBVPrimalW ℓ m y x
+ChvatalToughness.chordalBBVPrimalW_supp : ∀ (ℓ m : ℕ) (x y : ChvatalToughness.ChordalBBVVert ℓ m),
+  ¬(ChvatalToughness.ChordalBBV ℓ m).Adj x y → ChvatalToughness.chordalBBVPrimalW ℓ m x y = 0
+ChvatalToughness.chordalBBVPrimal : (ℓ m : ℕ) → Sym2 (ChvatalToughness.ChordalBBVVert ℓ m) → ℚ
+@ChvatalToughness.chordalBBV_sep_feasible : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ →
+    2 * ℓ + 1 ≤ m →
+      m ≤ 4 * ℓ →
+        ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) (ChvatalToughness.chordalBBVPrimal ℓ m)
+@ChvatalToughness.theorem3_1_chordal_bbv_sep_iff : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ → 2 * ℓ + 1 ≤ m → ((∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV ℓ m) f) ↔ m ≤ 4 * ℓ)
+ChvatalToughness.chordalBBV_benchmark_instances : (Fintype.card (ChvatalToughness.ChordalBBVVert 2 5) = 37 ∧
+    ¬(ChvatalToughness.ChordalBBV 2 5).IsHamiltonian ∧
+      ∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV 2 5) f) ∧
+  (Fintype.card (ChvatalToughness.ChordalBBVVert 1 5) = 36 ∧
+      ¬(ChvatalToughness.ChordalBBV 1 5).IsHamiltonian ∧
+        (¬∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV 1 5) f) ∧
+          ∀ (f : Sym2 (ChvatalToughness.ChordalBBVVert 1 5) → ℚ),
+            ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChordalBBV 1 5) f →
+              145 / 4 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChordalBBV 1 5) f) ∧
+    Fintype.card (ChvatalToughness.ChordalBBVVert 2 9) = 65 ∧
+      ¬(ChvatalToughness.ChordalBBV 2 9).IsHamiltonian ∧
+        (¬∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChordalBBV 2 9) f) ∧
+          ∀ (f : Sym2 (ChvatalToughness.ChordalBBVVert 2 9) → ℚ),
+            ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChordalBBV 2 9) f →
+              261 / 4 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChordalBBV 2 9) f
+ChvatalToughness.bit8 : Fin 256 → Fin 8 → Bool
+ChvatalToughness.bbvLWLocNum : Fin 8 → Fin 8 → ℕ
+ChvatalToughness.bbvLLocalCut2 : Fin 256 → ℕ
+ChvatalToughness.bbvLPrimalW : (ℓ m : ℕ) → ChvatalToughness.BBVLVert ℓ m → ChvatalToughness.BBVLVert ℓ m → ℚ
+ChvatalToughness.bbvLPrimalW_symm : ∀ (ℓ m : ℕ) (x y : ChvatalToughness.BBVLVert ℓ m),
+  ChvatalToughness.bbvLPrimalW ℓ m x y = ChvatalToughness.bbvLPrimalW ℓ m y x
+ChvatalToughness.bbvLPrimalW_supp : ∀ (ℓ m : ℕ) (x y : ChvatalToughness.BBVLVert ℓ m),
+  ¬(ChvatalToughness.bbvLGraph ℓ m).Adj x y → ChvatalToughness.bbvLPrimalW ℓ m x y = 0
+ChvatalToughness.bbvLPrimal : (ℓ m : ℕ) → Sym2 (ChvatalToughness.BBVLVert ℓ m) → ℚ
+@ChvatalToughness.theorem3_1_bbvLGraph_sep_feasible : ∀ {ℓ m : ℕ},
+  1 ≤ ℓ →
+    2 * ℓ + 1 ≤ m → ChvatalToughness.IsSEPPolytope (ChvatalToughness.bbvLGraph ℓ m) (ChvatalToughness.bbvLPrimal ℓ m)
+'ChvatalToughness.sym2Weight' depends on axioms: [Quot.sound]
+'ChvatalToughness.sym2Weight_mk' depends on axioms: [Quot.sound]
+'ChvatalToughness.fracDeg_sym2Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cutWeight_sym2Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.ChordalBBVVert' does not depend on any axioms
+'ChvatalToughness.card_chordalBBVVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVAdj' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.ChordalBBV' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelChordalBBV' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chordalBBV_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalDualLocalSet' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chordalDualWeightNum' depends on axioms: [propext]
+'ChvatalToughness.chordalDualWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVDualCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVDualCert_dualObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_sep_dual_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_not_sep_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bit7' does not depend on any axioms
+'ChvatalToughness.chordalW0Num' does not depend on any axioms
+'ChvatalToughness.chordalW1Num' does not depend on any axioms
+'ChvatalToughness.chordalCorner00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalCorner01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalCorner10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalCorner11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVPrimalW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVPrimalW_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVPrimalW_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVPrimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_sep_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem3_1_chordal_bbv_sep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_benchmark_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bit8' does not depend on any axioms
+'ChvatalToughness.bbvLWLocNum' does not depend on any axioms
+'ChvatalToughness.bbvLLocalCut2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLPrimalW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLPrimalW_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLPrimalW_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.bbvLPrimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem3_1_bbvLGraph_sep_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChvatalToughness.ChvatalSplitVert : ℕ → Type
+ChvatalToughness.card_chvatalSplitVert : ∀ (ℓ : ℕ), Fintype.card (ChvatalToughness.ChvatalSplitVert ℓ) = 5 * ℓ + 2
+ChvatalToughness.chvatalSplitAdj : (ℓ : ℕ) →
+  ChvatalToughness.ChvatalSplitVert ℓ → ChvatalToughness.ChvatalSplitVert ℓ → Prop
+ChvatalToughness.ChvatalSplit : (ℓ : ℕ) → SimpleGraph (ChvatalToughness.ChvatalSplitVert ℓ)
+ChvatalToughness.instDecidableRelChvatalSplit : (ℓ : ℕ) → DecidableRel (ChvatalToughness.ChvatalSplit ℓ).Adj
+@ChvatalToughness.chvatalSplit_not_isHamiltonian : ∀ {ℓ : ℕ}, 1 ≤ ℓ → ¬(ChvatalToughness.ChvatalSplit ℓ).IsHamiltonian
+@ChvatalToughness.chvatalSplit_toughness_le : ∀ {ℓ : ℕ},
+  1 ≤ ℓ → ∀ {t : ℚ}, ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) t → t ≤ 3 * ↑ℓ / (2 * ↑ℓ + 1)
+@ChvatalToughness.chvatalSplit_isTough : ∀ {ℓ : ℕ},
+  1 ≤ ℓ → ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) (3 * ↑ℓ / (2 * ↑ℓ + 1))
+ChvatalToughness.chvatalDualSet : (ℓ : ℕ) → Fin (2 * ℓ + 1) → Fin 3 → Finset (ChvatalToughness.ChvatalSplitVert ℓ)
+ChvatalToughness.chvatalDualW : Fin 3 → ℚ
+@ChvatalToughness.chvatalSplitDualCert : {ℓ : ℕ} →
+  1 ≤ ℓ → ChvatalToughness.SEPDualCert (ChvatalToughness.ChvatalSplit ℓ)
+@ChvatalToughness.chvatalSplitDualCert_dualObj : ∀ {ℓ : ℕ} (hℓ : 1 ≤ ℓ),
+  (ChvatalToughness.chvatalSplitDualCert hℓ).dualObj = (10 * ↑ℓ + 5) / 2
+@ChvatalToughness.chvatalSplit_sep_lower_bound : ∀ {ℓ : ℕ},
+  1 ≤ ℓ →
+    ∀ {f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ},
+      ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit ℓ) f →
+        (10 * ↑ℓ + 5) / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f
+@ChvatalToughness.chvatalSplit_not_sep_feasible : ∀ {ℓ : ℕ},
+  1 ≤ ℓ → ¬∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChvatalSplit ℓ) f
+ChvatalToughness.chvatalSplitPrimalW : (ℓ : ℕ) →
+  ChvatalToughness.ChvatalSplitVert ℓ → ChvatalToughness.ChvatalSplitVert ℓ → ℚ
+ChvatalToughness.chvatalSplitPrimalW_symm : ∀ (ℓ : ℕ) (x y : ChvatalToughness.ChvatalSplitVert ℓ),
+  ChvatalToughness.chvatalSplitPrimalW ℓ x y = ChvatalToughness.chvatalSplitPrimalW ℓ y x
+@ChvatalToughness.chvatalSplitPrimalW_supp : ∀ {ℓ : ℕ},
+  1 ≤ ℓ →
+    ∀ (x y : ChvatalToughness.ChvatalSplitVert ℓ),
+      ¬(ChvatalToughness.ChvatalSplit ℓ).Adj x y → ChvatalToughness.chvatalSplitPrimalW ℓ x y = 0
+ChvatalToughness.chvatalSplitPrimal : (ℓ : ℕ) → Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ
+@ChvatalToughness.chvatalSplit_sep_primal : ∀ {ℓ : ℕ},
+  1 ≤ ℓ →
+    ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit ℓ) (ChvatalToughness.chvatalSplitPrimal ℓ) ∧
+      ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) (ChvatalToughness.chvatalSplitPrimal ℓ) =
+        (10 * ↑ℓ + 5) / 2
+@ChvatalToughness.theorem3_2_chvatalSplit_sep_opt : ∀ {ℓ : ℕ},
+  1 ≤ ℓ →
+    Fintype.card (ChvatalToughness.ChvatalSplitVert ℓ) = 5 * ℓ + 2 ∧
+      ¬(ChvatalToughness.ChvatalSplit ℓ).IsHamiltonian ∧
+        ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) (3 * ↑ℓ / (2 * ↑ℓ + 1)) ∧
+          (∀ (t : ℚ), ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit ℓ) t → t ≤ 3 * ↑ℓ / (2 * ↑ℓ + 1)) ∧
+            (∃ f,
+                ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit ℓ) f ∧
+                  ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f = (10 * ↑ℓ + 5) / 2) ∧
+              (∀ (f : Sym2 (ChvatalToughness.ChvatalSplitVert ℓ) → ℚ),
+                  ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit ℓ) f →
+                    (10 * ↑ℓ + 5) / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit ℓ) f) ∧
+                ¬∃ f, ChvatalToughness.IsSEPPolytope (ChvatalToughness.ChvatalSplit ℓ) f
+ChvatalToughness.chvatalSplit_G1_G2_benchmarks : (Fintype.card (ChvatalToughness.ChvatalSplitVert 1) = 7 ∧
+    ¬(ChvatalToughness.ChvatalSplit 1).IsHamiltonian ∧
+      ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit 1) 1 ∧
+        (∃ f,
+            ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit 1) f ∧
+              ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit 1) f = 15 / 2) ∧
+          ∀ (f : Sym2 (ChvatalToughness.ChvatalSplitVert 1) → ℚ),
+            ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit 1) f →
+              15 / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit 1) f) ∧
+  Fintype.card (ChvatalToughness.ChvatalSplitVert 2) = 12 ∧
+    ¬(ChvatalToughness.ChvatalSplit 2).IsHamiltonian ∧
+      ChvatalToughness.IsTough (ChvatalToughness.ChvatalSplit 2) (6 / 5) ∧
+        (∃ f,
+            ChvatalToughness.IsBoundedSEP (ChvatalToughness.ChvatalSplit 2) f ∧
+              ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit 2) f = 25 / 2) ∧
+          ∀ (f : Sym2 (ChvatalToughness.ChvatalSplitVert 2) → ℚ),
+            ChvatalToughness.IsUnboundedSEP (ChvatalToughness.ChvatalSplit 2) f →
+              25 / 2 ≤ ChvatalToughness.totalWeight (ChvatalToughness.ChvatalSplit 2) f
+ChvatalToughness.petersenPrimalW : Fin 10 → Fin 10 → ℚ
+ChvatalToughness.petersenPrimalW_symm : ∀ (u v : Fin 10),
+  ChvatalToughness.petersenPrimalW u v = ChvatalToughness.petersenPrimalW v u
+ChvatalToughness.petersenPrimal : Sym2 (Fin 10) → ℚ
+ChvatalToughness.petersen_three_edge_connected : ∀ (U : Finset (Fin 10)),
+  U.Nonempty → U ≠ Finset.univ → 3 ≤ ∑ u ∈ U, ∑ v ∈ Uᶜ, if ChvatalToughness.petersenGraph.Adj u v then 1 else 0
+ChvatalToughness.petersen_sep_feasible : ChvatalToughness.IsSEPPolytope ChvatalToughness.petersenGraph
+  ChvatalToughness.petersenPrimal
+ChvatalToughness.herschelEdges : List (ℕ × ℕ)
+ChvatalToughness.herschelGraph : SimpleGraph (Fin 11)
+ChvatalToughness.instDecidableRelHerschel : DecidableRel ChvatalToughness.herschelGraph.Adj
+ChvatalToughness.herschelColor : Fin 11 → Bool
+ChvatalToughness.herschel_bipartite : ∀ (u v : Fin 11),
+  ChvatalToughness.herschelGraph.Adj u v → ChvatalToughness.herschelColor u ≠ ChvatalToughness.herschelColor v
+ChvatalToughness.herschel_not_isHamiltonian : ¬ChvatalToughness.herschelGraph.IsHamiltonian
+@ChvatalToughness.herschel_toughness_le_5_6 : ∀ {t : ℚ},
+  ChvatalToughness.IsTough ChvatalToughness.herschelGraph t → t ≤ 5 / 6
+ChvatalToughness.herschel_isTough_5_6 : ChvatalToughness.IsTough ChvatalToughness.herschelGraph (5 / 6)
+'ChvatalToughness.ChvatalSplitVert' does not depend on any axioms
+'ChvatalToughness.card_chvatalSplitVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitAdj' does not depend on any axioms
+'ChvatalToughness.ChvatalSplit' does not depend on any axioms
+'ChvatalToughness.instDecidableRelChvatalSplit' does not depend on any axioms
+'ChvatalToughness.chvatalSplit_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_toughness_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_isTough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalDualSet' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chvatalDualW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitDualCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitDualCert_dualObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_sep_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_not_sep_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitPrimalW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitPrimalW_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitPrimalW_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplitPrimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_sep_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.theorem3_2_chvatalSplit_sep_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatalSplit_G1_G2_benchmarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersenPrimalW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersenPrimalW_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersenPrimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_three_edge_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.petersen_sep_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.herschelEdges' does not depend on any axioms
+'ChvatalToughness.herschelGraph' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.instDecidableRelHerschel' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.herschelColor' does not depend on any axioms
+'ChvatalToughness.herschel_bipartite' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.herschel_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.herschel_toughness_le_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.herschel_isTough_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.crosses_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.graphOfEdgeList_adj_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.graphOfEdgeList_adj_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.bbvLGraph_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.bbvLGraph_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.localGadgetGraph_irrefl' depends on axioms: [propext]
+'ChvatalToughness.localGadgetGraph_symm' depends on axioms: [propext]
+'ChvatalToughness.chordalBBV_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chordalBBV_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chvatalSplit_irrefl' does not depend on any axioms
+'ChvatalToughness.chvatalSplit_symm' does not depend on any axioms
+'ChvatalToughness.bbvGadgetM_cut_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVRank_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBVRank_inr_lt' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chordalBBVRank_le' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.chordalBBV_hasPEO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_isTough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chordalBBV_separating_cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.gadgetMRank_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.gadgetMRank_lt_seven' depends on axioms: [propext]
+'ChvatalToughness.gadgetMRank_port' depends on axioms: [propext]
+'ChvatalToughness.gadgetMRank_spec' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.gadgetM_clique1' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.gadgetM_clique2' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.gadgetM_exit' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.gadgetM_interior' depends on axioms: [propext]
+'ChvatalToughness.mul_step' depends on axioms: [propext]
+'ChvatalToughness.paper_bbvL_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_bbv_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_chordalBBV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_chordal_not_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_discharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_gadgetL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_petersen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sanity_branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sanity_gadgetL_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sanity_gadgetM_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sanity_leafCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.existsUnique_grayOwner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.grayOwner_Q_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.grayOwner_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.grayOwner_mem_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.hyperEdges_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.hyperEdges_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.hypergraphSystem_pair_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.leaf_singleton_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.mem_E_gray_of_I_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.mem_hypergraphSystem_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.mem_hypergraphSystem_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.BaseTree.validGrayMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.HuangTheorem1_1.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.TreeRep.complete_of_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.TreeRep.hasPerfectEliminationOrdering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.activeCompCount_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.connected_erase_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.contractEdge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.exists_baseTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.exists_reduced_treeRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.exists_two_leaves_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.graphMapEquiv_branchCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.graphMapEquiv_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.graphMapEquiv_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.graphMapEquiv_leafCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hall_failure_vertex_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hall_separating_set_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTree_induce_ne_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTree_induce_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTree_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isTree_of_connected_and_card_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.konig_bipartite_vertex_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.mem_of_connected_of_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_lem_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.suppressDegTwo_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_edgeCut_two_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.walk_snd_mem_support' depends on axioms: [propext]
+'ChvatalToughness.walk_snd_mem_support_tail' depends on axioms: [propext]
+'ChvatalToughness.exists_tree_path_doubleBranch_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hasHamPathBetween_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hyperedge_to_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isHamiltonConnected_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isHamiltonian_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isHamiltonian_of_cyclic_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.list_countP_eq_card_fin_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nodup_getElem_eq' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.nonham_gives_huangHallFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nonhamconn_gives_huangHallFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_leafage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sdr_avoid_gives_hamPathBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sdr_gives_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.splice_blocks_into_hamCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.splice_blocks_into_hamPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.stepIsFirst_eq_true_of_countP_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.stepIsFirst_ne_of_countP_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_exists_endpoint_path_uses_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_exists_endpoints_path_uses_two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.walkDirEdges_adj' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.walkDirEdges_getLast_snd' depends on axioms: [propext]
+'ChvatalToughness.walkDirEdges_head' depends on axioms: [propext]
+'ChvatalToughness.walkDirEdges_isChain' depends on axioms: [propext]
+'ChvatalToughness.walkDirEdges_map_sym2' depends on axioms: [propext]
+'ChvatalToughness.exists_leaf_path_branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hasHamiltonianPath_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.non_traceable_gives_path_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.path_discharging_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_append_isPath_of_first_step_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_exists_leaf_beyond_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.tree_extend_branch_path_to_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.walk_append_isPath_of_inter_eq_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.card_hybridVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybridGraph_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.hybridGraph_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.hybridHostTree_irrefl' depends on axioms: [propext]
+'ChvatalToughness.hybridHostTree_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybrid_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybrid_leafage_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybrid_not_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybrid_separating_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.hybrid_treeRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_hybrid_2_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_hybrid_table_3_to_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_hybridtau_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_sharp_discharging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sharpBranchOf_lt' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.sharpTree_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sharpTree_irrefl' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.sharpTree_symm' depends on axioms: [propext, Quot.sound]
+'ChvatalToughness.IsCycleList.adj_cycPrev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsCycleList.isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsCycleList.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsCycleList.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsKConnected.min_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.IsKConnected.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatal_erdos_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.chvatal_erdos_nonham_toughness_bound_uncond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChvatalToughness.compAfterDelete_add_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.compAfterDelete_ge_of_isolated_and_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cycAdd_one' does not depend on any axioms
+'ChvatalToughness.cycle_crossover_at_0_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.cycle_replace_arc_at_0_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.exists_cycle_length_ge_minDeg_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.fan_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.fan_pair_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.isKConnected_of_isTough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.k23Graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.list_drop_last_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.list_take_first_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_P3_dist123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_consec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_edge_dist12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_pred_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_succ_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_two_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.longest_cycle_no_two_crossover_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.menger_vertex_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nonham_toughness_gt_one_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nonham_toughness_le_exact_3_to_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nonham_toughness_le_one_of_card_eq_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.nonham_toughness_le_two_thirds_of_card_eq_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChvatalToughness.not_isKConnected_of_cut_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.paper_small_order_census_maxlean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.path3Graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.path4Graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.sp1Family_irrefl' depends on axioms: [propext]
+'ChvatalToughness.sp1Family_symm' depends on axioms: [propext]
+'ChvatalToughness.sp1Family_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.w6Graph_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChvatalToughness.walk_of_chain_list' depends on axioms: [propext, Classical.choice, Quot.sound]

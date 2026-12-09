@@ -1,5 +1,7 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
@@ -8,12 +10,16 @@ public import ChvatalToughness
 /-!
 # Kernel Type and Axiom Verification Audit for `ChvatalToughness`
 
-Verifies via `#check` and `#print axioms` that **100%** of public structures, abbreviations,
-definitions, instances, calibration witnesses, and theorems across all five modules of
-`ChvatalToughness` (`Basic`, `LeafageHamiltonicity`, `BBVRigidity`, `SEPPhaseTransition`,
-`SplitAndExtremals`) compile cleanly and depend ONLY on Lean 4's three standard axioms
-(`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
-`Lean.trustCompiler`, or any custom axiom.
+Verifies via `#check` and `#print axioms` that `402` explicitly listed declarations
+across eleven modules of `ChvatalToughness` (`Basic`, `LeafageHamiltonicity`, `BBVRigidity`,
+`SEPPhaseTransition`, `SplitAndExtremals`, `PaperDraft1`, `ChordalBaseTree`, `ChordalLeafage`,
+`ChordalTraceable`, `ChordalExamples`, `SmallOrderCensus`) compile cleanly and depend ONLY on
+Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
+`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom. Additional public structures
+and definitions (such as `BaseTree`, `TreeRep`, `TreeHypergraphSystem`, `HuangTheorem1_1`, and
+`hybridTableRow`) as well as the chordal bridge corollary `paper_lem_hall_chordal` (compiled in
+`Solution.lean` and checked against `Challenge.lean` by Palomar Comparator after submission) are
+not enumerated in this 402-query list.
 -/
 
 -- 1. Core Graph, Toughness, Hamiltonicity, & SEP Polytope Foundations (`Basic.lean`)
@@ -492,3 +498,197 @@ definitions, instances, calibration witnesses, and theorems across all five modu
 #print axioms ChvatalToughness.herschel_not_isHamiltonian
 #print axioms ChvatalToughness.herschel_toughness_le_5_6
 #print axioms ChvatalToughness.herschel_isTough_5_6
+
+-- Modules added to the root import (PaperDraft1, Chordal*, SmallOrderCensus) and
+-- the helper lemmas split out of definitions for the Palomar Challenge.
+
+-- Basic.lean
+#print axioms ChvatalToughness.crosses_comm
+#print axioms ChvatalToughness.graphOfEdgeList_adj_irrefl
+#print axioms ChvatalToughness.graphOfEdgeList_adj_symm
+
+-- BBVRigidity.lean
+#print axioms ChvatalToughness.bbvLGraph_irrefl
+#print axioms ChvatalToughness.bbvLGraph_symm
+#print axioms ChvatalToughness.localGadgetGraph_irrefl
+#print axioms ChvatalToughness.localGadgetGraph_symm
+
+-- SEPPhaseTransition.lean
+#print axioms ChvatalToughness.chordalBBV_irrefl
+#print axioms ChvatalToughness.chordalBBV_symm
+
+-- SplitAndExtremals.lean
+#print axioms ChvatalToughness.chvatalSplit_irrefl
+#print axioms ChvatalToughness.chvatalSplit_symm
+
+-- PaperDraft1.lean
+#print axioms ChvatalToughness.bbvGadgetM_cut_profile
+#print axioms ChvatalToughness.chordalBBVRank_injective
+#print axioms ChvatalToughness.chordalBBVRank_inr_lt
+#print axioms ChvatalToughness.chordalBBVRank_le
+#print axioms ChvatalToughness.chordalBBV_hasPEO
+#print axioms ChvatalToughness.chordalBBV_isTough
+#print axioms ChvatalToughness.chordalBBV_separating_cut_bounds
+#print axioms ChvatalToughness.gadgetMRank_injective
+#print axioms ChvatalToughness.gadgetMRank_lt_seven
+#print axioms ChvatalToughness.gadgetMRank_port
+#print axioms ChvatalToughness.gadgetMRank_spec
+#print axioms ChvatalToughness.gadgetM_clique1
+#print axioms ChvatalToughness.gadgetM_clique2
+#print axioms ChvatalToughness.gadgetM_exit
+#print axioms ChvatalToughness.gadgetM_interior
+#print axioms ChvatalToughness.mul_step
+#print axioms ChvatalToughness.paper_bbvL_sep
+#print axioms ChvatalToughness.paper_bbv_orders
+#print axioms ChvatalToughness.paper_chordalBBV
+#print axioms ChvatalToughness.paper_chordal_not_fractional
+#print axioms ChvatalToughness.paper_discharge
+#print axioms ChvatalToughness.paper_gadget
+#print axioms ChvatalToughness.paper_gadgetL
+#print axioms ChvatalToughness.paper_petersen
+#print axioms ChvatalToughness.paper_split
+#print axioms ChvatalToughness.sanity_branchCount
+#print axioms ChvatalToughness.sanity_gadgetL_edges
+#print axioms ChvatalToughness.sanity_gadgetM_edges
+#print axioms ChvatalToughness.sanity_leafCount
+
+-- ChordalBaseTree.lean
+#print axioms ChvatalToughness.BaseTree.existsUnique_grayOwner
+#print axioms ChvatalToughness.BaseTree.grayOwner_Q_iff
+#print axioms ChvatalToughness.BaseTree.grayOwner_injective
+#print axioms ChvatalToughness.BaseTree.grayOwner_mem_I
+#print axioms ChvatalToughness.BaseTree.hyperEdges_valid
+#print axioms ChvatalToughness.BaseTree.hyperEdges_loop
+#print axioms ChvatalToughness.BaseTree.hypergraphSystem_pair_adj
+#print axioms ChvatalToughness.BaseTree.leaf_singleton_I
+#print axioms ChvatalToughness.BaseTree.mem_E_gray_of_I_edge
+#print axioms ChvatalToughness.BaseTree.mem_hypergraphSystem_loop
+#print axioms ChvatalToughness.BaseTree.mem_hypergraphSystem_pair
+#print axioms ChvatalToughness.BaseTree.validGrayMatching
+#print axioms ChvatalToughness.HuangTheorem1_1.apply
+#print axioms ChvatalToughness.TreeRep.complete_of_card_le_one
+#print axioms ChvatalToughness.TreeRep.hasPerfectEliminationOrdering
+#print axioms ChvatalToughness.activeCompCount_empty
+#print axioms ChvatalToughness.connected_erase_leaf
+#print axioms ChvatalToughness.contractEdge_step
+#print axioms ChvatalToughness.exists_baseTree
+#print axioms ChvatalToughness.exists_reduced_treeRep
+#print axioms ChvatalToughness.exists_two_leaves_of_isTree
+#print axioms ChvatalToughness.graphMapEquiv_branchCount
+#print axioms ChvatalToughness.graphMapEquiv_degree
+#print axioms ChvatalToughness.graphMapEquiv_isTree
+#print axioms ChvatalToughness.graphMapEquiv_leafCount
+#print axioms ChvatalToughness.hall_failure_vertex_cover
+#print axioms ChvatalToughness.hall_separating_set_components
+#print axioms ChvatalToughness.isTree_induce_ne_leaf
+#print axioms ChvatalToughness.isTree_induce_of_connected
+#print axioms ChvatalToughness.isTree_no_triangle
+#print axioms ChvatalToughness.isTree_of_connected_and_card_edgeFinset
+#print axioms ChvatalToughness.konig_bipartite_vertex_cover
+#print axioms ChvatalToughness.mem_of_connected_of_leaf
+#print axioms ChvatalToughness.paper_lem_hall
+#print axioms ChvatalToughness.suppressDegTwo_props
+#print axioms ChvatalToughness.tree_edgeCut_two_coloring
+#print axioms ChvatalToughness.walk_snd_mem_support
+#print axioms ChvatalToughness.walk_snd_mem_support_tail
+
+-- ChordalLeafage.lean
+#print axioms ChvatalToughness.exists_tree_path_doubleBranch_walk
+#print axioms ChvatalToughness.hasHamPathBetween_of_list
+#print axioms ChvatalToughness.hyperedge_to_block
+#print axioms ChvatalToughness.isHamiltonConnected_of_complete
+#print axioms ChvatalToughness.isHamiltonian_of_complete
+#print axioms ChvatalToughness.isHamiltonian_of_cyclic_list
+#print axioms ChvatalToughness.list_countP_eq_card_fin_filter
+#print axioms ChvatalToughness.nodup_getElem_eq
+#print axioms ChvatalToughness.nonham_gives_huangHallFailure
+#print axioms ChvatalToughness.nonhamconn_gives_huangHallFailure
+#print axioms ChvatalToughness.paper_leafage
+#print axioms ChvatalToughness.sdr_avoid_gives_hamPathBetween
+#print axioms ChvatalToughness.sdr_gives_isHamiltonian
+#print axioms ChvatalToughness.splice_blocks_into_hamCycle
+#print axioms ChvatalToughness.splice_blocks_into_hamPath
+#print axioms ChvatalToughness.stepIsFirst_eq_true_of_countP_eq_one
+#print axioms ChvatalToughness.stepIsFirst_ne_of_countP_le_two
+#print axioms ChvatalToughness.tree_exists_endpoint_path_uses_edge
+#print axioms ChvatalToughness.tree_exists_endpoints_path_uses_two_edges
+#print axioms ChvatalToughness.walkDirEdges_adj
+#print axioms ChvatalToughness.walkDirEdges_getLast_snd
+#print axioms ChvatalToughness.walkDirEdges_head
+#print axioms ChvatalToughness.walkDirEdges_isChain
+#print axioms ChvatalToughness.walkDirEdges_map_sym2
+
+-- ChordalTraceable.lean
+#print axioms ChvatalToughness.exists_leaf_path_branch_bound
+#print axioms ChvatalToughness.hasHamiltonianPath_of_complete
+#print axioms ChvatalToughness.non_traceable_gives_path_cut
+#print axioms ChvatalToughness.paper_trace
+#print axioms ChvatalToughness.path_discharging_ineq
+#print axioms ChvatalToughness.tree_append_isPath_of_first_step_ne
+#print axioms ChvatalToughness.tree_exists_leaf_beyond_edge
+#print axioms ChvatalToughness.tree_extend_branch_path_to_leaves
+#print axioms ChvatalToughness.walk_append_isPath_of_inter_eq_mid
+
+-- ChordalExamples.lean
+#print axioms ChvatalToughness.card_hybridVert
+#print axioms ChvatalToughness.hybridGraph_irrefl
+#print axioms ChvatalToughness.hybridGraph_symm
+#print axioms ChvatalToughness.hybridHostTree_irrefl
+#print axioms ChvatalToughness.hybridHostTree_symm
+#print axioms ChvatalToughness.hybrid_cut_bound
+#print axioms ChvatalToughness.hybrid_leafage_lower_bound
+#print axioms ChvatalToughness.hybrid_not_isHamiltonian
+#print axioms ChvatalToughness.hybrid_separating_profile
+#print axioms ChvatalToughness.hybrid_treeRep
+#print axioms ChvatalToughness.paper_hybrid
+#print axioms ChvatalToughness.paper_hybrid_2_4_1
+#print axioms ChvatalToughness.paper_hybrid_table_3_to_14
+#print axioms ChvatalToughness.paper_hybridtau_all
+#print axioms ChvatalToughness.paper_sharp_discharging
+#print axioms ChvatalToughness.sharpBranchOf_lt
+#print axioms ChvatalToughness.sharpTree_degrees
+#print axioms ChvatalToughness.sharpTree_irrefl
+#print axioms ChvatalToughness.sharpTree_symm
+
+-- SmallOrderCensus.lean
+#print axioms ChvatalToughness.IsCycleList.adj_cycPrev
+#print axioms ChvatalToughness.IsCycleList.isHamiltonian
+#print axioms ChvatalToughness.IsCycleList.reverse
+#print axioms ChvatalToughness.IsCycleList.rotate
+#print axioms ChvatalToughness.IsKConnected.min_degree
+#print axioms ChvatalToughness.IsKConnected.mono
+#print axioms ChvatalToughness.chvatal_erdos_hamiltonian
+#print axioms ChvatalToughness.chvatal_erdos_nonham_toughness_bound_uncond
+#print axioms ChvatalToughness.compAfterDelete_add_card_le
+#print axioms ChvatalToughness.compAfterDelete_ge_of_isolated_and_other
+#print axioms ChvatalToughness.cycAdd_one
+#print axioms ChvatalToughness.cycle_crossover_at_0_d
+#print axioms ChvatalToughness.cycle_replace_arc_at_0_d
+#print axioms ChvatalToughness.exists_cycle_length_ge_minDeg_add_one
+#print axioms ChvatalToughness.fan_lemma
+#print axioms ChvatalToughness.fan_pair_path
+#print axioms ChvatalToughness.isKConnected_of_isTough
+#print axioms ChvatalToughness.k23Graph_witness
+#print axioms ChvatalToughness.list_drop_last_mem
+#print axioms ChvatalToughness.list_take_first_mem
+#print axioms ChvatalToughness.longest_cycle_no_P3_dist123
+#print axioms ChvatalToughness.longest_cycle_no_consec
+#print axioms ChvatalToughness.longest_cycle_no_edge_dist12
+#print axioms ChvatalToughness.longest_cycle_no_pred_adj
+#print axioms ChvatalToughness.longest_cycle_no_succ_adj
+#print axioms ChvatalToughness.longest_cycle_no_two_crossover
+#print axioms ChvatalToughness.longest_cycle_no_two_crossover_prev
+#print axioms ChvatalToughness.menger_vertex_theorem
+#print axioms ChvatalToughness.nonham_toughness_gt_one_reduction
+#print axioms ChvatalToughness.nonham_toughness_le_exact_3_to_9
+#print axioms ChvatalToughness.nonham_toughness_le_one_of_card_eq_9
+#print axioms ChvatalToughness.nonham_toughness_le_two_thirds_of_card_eq_6
+#print axioms ChvatalToughness.not_isKConnected_of_cut_partition
+#print axioms ChvatalToughness.paper_small_order_census_maxlean
+#print axioms ChvatalToughness.path3Graph_witness
+#print axioms ChvatalToughness.path4Graph_witness
+#print axioms ChvatalToughness.sp1Family_irrefl
+#print axioms ChvatalToughness.sp1Family_symm
+#print axioms ChvatalToughness.sp1Family_witness
+#print axioms ChvatalToughness.w6Graph_witness
+#print axioms ChvatalToughness.walk_of_chain_list

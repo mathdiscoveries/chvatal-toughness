@@ -1,5 +1,7 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
 -/
 module
 
@@ -70,11 +72,22 @@ theorem edgeListAdjBool_irrefl (edges : List (ℕ × ℕ)) (u : ℕ) :
     edgeListAdjBool edges u u = false := by
   simp [edgeListAdjBool]
 
+/-- Symmetry of the edge-list adjacency, the `symm` field of `graphOfEdgeList`. -/
+theorem graphOfEdgeList_adj_symm (n : ℕ) (edges : List (ℕ × ℕ)) (u v : Fin n)
+    (h : edgeListAdjBool edges u.val v.val = true) :
+    edgeListAdjBool edges v.val u.val = true := by
+  rw [edgeListAdjBool_symm]; exact h
+
+/-- Irreflexivity of the edge-list adjacency, the `loopless` field of `graphOfEdgeList`. -/
+theorem graphOfEdgeList_adj_irrefl (n : ℕ) (edges : List (ℕ × ℕ)) (u : Fin n) :
+    ¬edgeListAdjBool edges u.val u.val = true := by
+  rw [edgeListAdjBool_irrefl]; decide
+
 /-- Construct a finite `SimpleGraph (Fin n)` from a list of vertex pairs. -/
 def graphOfEdgeList (n : ℕ) (edges : List (ℕ × ℕ)) : SimpleGraph (Fin n) where
   Adj u v := edgeListAdjBool edges u.val v.val = true
-  symm := ⟨fun u v h => Eq.mp (congrArg (· = true) (edgeListAdjBool_symm edges u.val v.val)) h⟩
-  loopless := ⟨fun u h => Bool.noConfusion ((edgeListAdjBool_irrefl edges u.val).symm.trans h)⟩
+  symm := ⟨graphOfEdgeList_adj_symm n edges⟩
+  loopless := ⟨graphOfEdgeList_adj_irrefl n edges⟩
 
 instance instDecidableRelGraphOfEdgeList (n : ℕ) (edges : List (ℕ × ℕ)) :
     DecidableRel (graphOfEdgeList n edges).Adj := fun u v =>
@@ -580,14 +593,15 @@ section SEPPolytope
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 omit [Fintype V] in
-theorem crosses_symm (U : Finset V) (u v : V) :
+/-- The cut indicator is symmetric in its two endpoints (the `Sym2.lift` side condition
+of `crosses`). -/
+theorem crosses_comm (U : Finset V) (u v : V) :
     (decide (u ∈ U) != decide (v ∈ U)) = (decide (v ∈ U) != decide (u ∈ U)) := by
   by_cases hu : u ∈ U <;> by_cases hv : v ∈ U <;> simp [hu, hv]
 
-omit [Fintype V] in
 /-- Boolean indicator of whether an unordered pair `e : Sym2 V` crosses the cut `U`. -/
 def crosses (U : Finset V) : Sym2 V → Bool :=
-  Sym2.lift ⟨fun u v => decide (u ∈ U) != decide (v ∈ U), crosses_symm U⟩
+  Sym2.lift ⟨fun u v => decide (u ∈ U) != decide (v ∈ U), crosses_comm U⟩
 
 omit [Fintype V] in
 @[simp]

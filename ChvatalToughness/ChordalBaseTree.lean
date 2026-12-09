@@ -9,7 +9,6 @@ public import ChvatalToughness.LeafageHamiltonicity
 
 import Mathlib.Combinatorics.Hall.Finite
 import Mathlib.Tactic
-import ChvatalToughness.PaperDraft1
 
 /-!
 # Chordal Tree Representations, Base-Tree Construction, and Hall-to-Cut Reduction
@@ -1261,8 +1260,10 @@ structure BaseTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) w
     ¬Disjoint (Q x) (Q y) ∨
       ∃ t u : Fin n, T.Adj t u ∧ t ∈ Q x ∧ u ∈ Q y ∧ x ∉ I ∧ y ∉ I
 
-instance instBaseTreeDecT {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
-    (bt : BaseTree G) : DecidableRel bt.T.Adj := bt.decT
+/-- The host tree's adjacency decision procedure, registered as an instance. -/
+instance BaseTree.instDecidableRelT {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    (bt : BaseTree G) : DecidableRel bt.T.Adj :=
+  bt.decT
 
 /-- The gray edges of a base tree: edges whose two endpoints form `Q i` for some `i ∈ I`. -/
 def BaseTree.E_gray {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
@@ -2217,6 +2218,42 @@ theorem HuangTheorem1_1.apply {W U : Type*} [Fintype W] [DecidableEq W]
     rcases Finset.mem_image.mp hu2 with ⟨b, hb, hba⟩
     exact hd ha ((eU.symm.injective hba.symm) ▸ hb)
 
+/-- The hyperedges `A_e` of `BaseTree.hypergraphSystem` at a tree edge `e`: the loops `{x}`
+with `e` inside `Q x`, and the pairs `{x, y}` of adjacent vertices straddling `e`. -/
+def BaseTree.hyperEdges {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+    [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V) (e : Sym2 (Fin bt.n)) :
+    Finset (Finset {x : V // x ∈ bt.U \ Z}) :=
+  (Finset.univ.filter (fun x : {x : V // x ∈ bt.U \ Z} => ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1)).image
+    (fun x => {x}) ∪
+  ((Finset.univ ×ˢ Finset.univ).filter
+    (fun p : {x : V // x ∈ bt.U \ Z} × {x : V // x ∈ bt.U \ Z} =>
+      p.1 ≠ p.2 ∧ G.Adj p.1.1 p.2.1 ∧
+      ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q p.1.1 ∧ u ∈ bt.Q p.2.1)).image
+    (fun p => {p.1, p.2})
+
+/-- Validity of the hyperedges of `BaseTree.hypergraphSystem` (its `edges_valid` field):
+each is a loop `{x}` with `e` inside `Q x`, or a pair `{x, y}` straddling `e`. -/
+theorem BaseTree.hyperEdges_valid {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V)
+    (e : Sym2 (Fin bt.n)) (h : Finset {x : V // x ∈ bt.U \ Z}) (hh : h ∈ bt.hyperEdges Z e) :
+    (∃ x : {x : V // x ∈ bt.U \ Z}, h = {x} ∧ ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1) ∨
+    (∃ x y : {x : V // x ∈ bt.U \ Z}, x ≠ y ∧ h = {x, y} ∧
+      ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q x.1 ∧ u ∈ bt.Q y.1) := by
+  rcases Finset.mem_union.mp hh with h1 | h2
+  · rcases Finset.mem_image.mp h1 with ⟨x, hx, rfl⟩
+    exact Or.inl ⟨x, rfl, (Finset.mem_filter.mp hx).2⟩
+  · rcases Finset.mem_image.mp h2 with ⟨p, hp, rfl⟩
+    rcases (Finset.mem_filter.mp hp).2 with ⟨hne, _, t, u, htu, ht, hu⟩
+    exact Or.inr ⟨p.1, p.2, hne, rfl, t, u, htu, ht, hu⟩
+
+/-- Loop completeness of the hyperedges (the `loop_complete` field). -/
+theorem BaseTree.hyperEdges_loop {V : Type*} [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} [DecidableRel G.Adj] (bt : BaseTree G) (Z : Finset V)
+    (e : Sym2 (Fin bt.n)) (x : {x : V // x ∈ bt.U \ Z})
+    (hx : ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1) : ({x} : Finset _) ∈ bt.hyperEdges Z e :=
+  Finset.mem_union_left _ (Finset.mem_image.mpr ⟨x,
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩, rfl⟩)
+
 /-- The canonical chordal tree-structured hypergraph system `(A_e)_{e ∈ E(T)}` on `U \ Z`
 built from a `BaseTree G`, deleting any forbidden subset `Z ⊆ U`. -/
 def BaseTree.hypergraphSystem {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
@@ -2225,25 +2262,9 @@ def BaseTree.hypergraphSystem {V : Type*} [Fintype V] [DecidableEq V] {G : Simpl
   sub := fun x => bt.Q x.1
   sub_nonempty := fun x => bt.Q_nonempty x.1
   sub_conn := fun x => bt.Q_conn x.1
-  edges := fun e =>
-    (Finset.univ.filter (fun x : {x : V // x ∈ bt.U \ Z} => ∀ w : Fin bt.n, w ∈ e → w ∈ bt.Q x.1)).image
-      (fun x => {x}) ∪
-    ((Finset.univ ×ˢ Finset.univ).filter
-      (fun p : {x : V // x ∈ bt.U \ Z} × {x : V // x ∈ bt.U \ Z} =>
-        p.1 ≠ p.2 ∧ G.Adj p.1.1 p.2.1 ∧
-        ∃ t u : Fin bt.n, e = s(t, u) ∧ t ∈ bt.Q p.1.1 ∧ u ∈ bt.Q p.2.1)).image
-      (fun p => {p.1, p.2})
-  edges_valid := fun e _ h hh =>
-    Or.elim (Finset.mem_union.mp hh)
-      (fun h1 => Exists.elim (Finset.mem_image.mp h1) (fun x hx =>
-        Or.inl ⟨x, hx.2.symm, (Finset.mem_filter.mp hx.1).2⟩))
-      (fun h2 => Exists.elim (Finset.mem_image.mp h2) (fun p hp =>
-        Exists.elim (Finset.mem_filter.mp hp.1).2.2.2 (fun t ht =>
-          Exists.elim ht (fun u hu =>
-            Or.inr ⟨p.1, p.2, (Finset.mem_filter.mp hp.1).2.1, hp.2.symm, t, u, hu.1, hu.2.1, hu.2.2⟩))))
-  loop_complete := fun e _ x hx =>
-    Finset.mem_union_left _ (Finset.mem_image.mpr ⟨x,
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩, rfl⟩)
+  edges := bt.hyperEdges Z
+  edges_valid := fun e _ h hh => bt.hyperEdges_valid Z e h hh
+  loop_complete := fun e _ x hx => bt.hyperEdges_loop Z e x hx
 
 /-- Membership characterization for loops and pairs in `bt.hypergraphSystem Z`. -/
 theorem BaseTree.mem_hypergraphSystem_loop {V : Type*} [Fintype V] [DecidableEq V]
