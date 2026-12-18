@@ -4513,9 +4513,10 @@ Collects every unconditional pure-kernel Lean 4 theorem proved for the small-ord
 2. Exact non-Hamiltonian witnesses attaining the exact value for **ALL 9 orders `n = 3..11`**
    (`P_3`, `P_4`, `K_{2, 3}`, `W_6`, `sp1Family 0..4` / ALL `n ≥ 7`, and `petersenGraph` at `n = 10` with `τ = 4/3`);
 3. Unconditional `n = 10, 11` structural reduction (`κ ≥ 3`, `δ ≥ 3`, `4 ≤ α ≤ (n - 1) / 2`, `τ ≤ 3/2`).
-The ONLY genuinely irreducible remainder of `thm:census` is the exhaustive `geng` non-existence
-check of `τ > 1` non-Hamiltonian graphs (other than Petersen) at `n = 10` (`11.7M` graphs) and
-`n = 11` (`577M` graphs). -/
+The remaining parts of `thm:census` outside this Lean theorem (the upper bounds `τ_NH(10) ≤ 4/3`
+and `τ_NH(11) ≤ 1` and the uniqueness of the Petersen graph among `τ > 1` non-Hamiltonian graphs
+of orders `3..11`) are established externally in the companion paper via exhaustive `geng`
+enumeration at `n = 10` (`11.7M` graphs) and `n = 11` (`577M` graphs). -/
 theorem paper_small_order_census_maxlean :
     -- (1) Unconditional exact upper bounds for n = 3..9:
     (∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {t : ℚ},

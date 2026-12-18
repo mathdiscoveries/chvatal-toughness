@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "Challenge.lean",
-      "source_sha256": "e8b232ffc340f084238aa31b3947a3022b6c02099617dee37cc1ae7ca87b0eab",
-      "source_lines": 1307,
-      "reader_sha256": "9a637b1bc59ce3ed447c729587533dc93814fbcba1bf51bde58b4f15a632c99a",
+      "source_sha256": "62fba01318d703cfbff1c2d0a2d7330b277c22eca0f9b7327bb76325fd64a2c7",
+      "source_lines": 1308,
+      "reader_sha256": "47dffe684f1cd5bc69484a7bfbf0751ba53170e6df1941b6cc220c8cc73e560d",
       "reader_lines": 999,
       "summary": "blank lines and doc comments compacted Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "615a56e430158bbcb99568d8d207c8311deb0efc33df3e941c12f8a7c6966c13",
@@ -1902,10 +1902,10 @@
     },
     {
       "path": "ChvatalToughness/SmallOrderCensus.lean",
-      "source_sha256": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
-      "source_lines": 4555,
-      "reader_sha256": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
-      "reader_lines": 4555,
+      "source_sha256": "5930a4069a08c35c463014fe98ff2282153557198cba802415c017a8670068e9",
+      "source_lines": 4556,
+      "reader_sha256": "5930a4069a08c35c463014fe98ff2282153557198cba802415c017a8670068e9",
+      "reader_lines": 4556,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "d2b8b0e8621dc29b1b720b1188fd6b385517e5632ca551004bd2f8cef045236f",
       "dossier_code_sha256": "004032a2ab0f064727911b3c566ba0a7af1745957bc2eb24fd3a0873455d49d4",
@@ -2197,15 +2197,15 @@
       "path": "ChvatalToughness/fidelity.json",
       "source_sha256": "3fe640d32ef10babaf1f3b1d4560fe29ac61e0d2cfb37c59c4a3dd91bdd9f92d",
       "source_lines": 678,
-      "reader_sha256": "5dba89a69a7358967a539700c5ade77f4229daef97aeffeaae5868ad2ccb6659",
+      "reader_sha256": "96c2ee3fef531a6aba965b7b4cb4ed1651736d0bc1b2257e57c13ab74104a8ce",
       "reader_lines": 634,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ChvatalToughness/receipt.json",
-      "source_sha256": "fa863b3305029d2e5c7ed04cf0e32c606d6e626609295d299ab78247d2925871",
+      "source_sha256": "bcb49fc3cc61d74194cef8bb0c219e1689d55b34c317e6dd5479d4b6af8ecf52",
       "source_lines": 8455,
-      "reader_sha256": "676934951cb99887ab957924402b6c3d10d37eb0fce913fdab84b198bc132509",
+      "reader_sha256": "f294756f8950186756e0b8edfad775a9fbcdffddd296d156602028145984e28a",
       "reader_lines": 7432,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -2219,9 +2219,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "794aec36e062326ac80f721ecceeb7a73494f30ed1ccc9bc532f937c51a11bb6",
+      "source_sha256": "bff1cd8e3fcee92e7f0d674ec5144a09061765c0351cc9fdb5256c2c7165749b",
       "source_lines": 301,
-      "reader_sha256": "eb3826d45004f12c68d3eb4c358ebceb769ff14eba23b9c1f345cb6b50b97446",
+      "reader_sha256": "4aaeefaad57a68a4aac4e6453c088d5a963d63dd931b8d96565464c80f5e3abd",
       "reader_lines": 301,
       "summary": "standalone reader metadata export"
     },

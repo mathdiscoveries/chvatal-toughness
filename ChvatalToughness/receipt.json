@@ -250,7 +250,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1287,
+      "line": 1288,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_small_order_census_maxlean",
       "snippet": "¬G.IsHamiltonian → IsTough G t → (Fintype.card V = 3 → t ≤ 1 / 2) ∧",
@@ -397,7 +397,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ChvatalToughness/Sanity.lean",
   "source_files": 18,
-  "sources_sha256": "6842da3f6af109da8b91100612548d622ed7f9f1856f334a8e40edb33c3a3e19",
+  "sources_sha256": "61382965a09d104a58356d8b11c3f0290270d1274e69b808c454fc48955f1bf1",
   "per_file_sha256": {
     "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
     "ChvatalToughness/BBVRigidity.lean": "8e4a69fdafeb11a7154fe6d047ec42af47ae96fa050174979cbfb188c1cc1937",
@@ -411,7 +411,7 @@
     "ChvatalToughness/PaperDraft1.lean": "9ec41c4583a3740b75641f1a64b95a430a271111c0b6e5edd2d9ddbb542b3949",
     "ChvatalToughness/SEPPhaseTransition.lean": "b02d6ac5392c0409c505453e637f8c7f769fdda8e81cec7a49751fbbd642ac95",
     "ChvatalToughness/Sanity.lean": "5d5ded5408744e6a889982d8792ad8a16fcd9a3bf8a2052394e818f386543752",
-    "ChvatalToughness/SmallOrderCensus.lean": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
+    "ChvatalToughness/SmallOrderCensus.lean": "5930a4069a08c35c463014fe98ff2282153557198cba802415c017a8670068e9",
     "ChvatalToughness/SplitAndExtremals.lean": "f007a8f0ee262dc6bb71974b7ff1cdec99b75fbf836a192a69b9f322253efc31",
     "ChvatalToughness/Verify.lean": "de4b711adbbc81da22c0de8d6a4315f2317d363e7e03e350f1c632a7a52ac64d",
     "ChvatalToughness/VerifyDraft1.lean": "1deeea555fb34047268d7f18917f6c3523a9a280b27228f95b07c8b9ad22d4ba",
@@ -430,7 +430,7 @@
     "ChvatalToughness/LeafageHamiltonicity.lean": "ffb486e3ddc7b884eda533fe09e9b4f4df5f01ce321ef65726f361d9f5b89400",
     "ChvatalToughness/PaperDraft1.lean": "9ec41c4583a3740b75641f1a64b95a430a271111c0b6e5edd2d9ddbb542b3949",
     "ChvatalToughness/SEPPhaseTransition.lean": "b02d6ac5392c0409c505453e637f8c7f769fdda8e81cec7a49751fbbd642ac95",
-    "ChvatalToughness/SmallOrderCensus.lean": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
+    "ChvatalToughness/SmallOrderCensus.lean": "5930a4069a08c35c463014fe98ff2282153557198cba802415c017a8670068e9",
     "ChvatalToughness/SplitAndExtremals.lean": "f007a8f0ee262dc6bb71974b7ff1cdec99b75fbf836a192a69b9f322253efc31",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "613c68f6bb399597a319e8372c72504848086345f5fdd9e17d54162cb718411a"
