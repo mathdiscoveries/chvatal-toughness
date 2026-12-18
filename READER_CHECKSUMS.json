@@ -625,10 +625,10 @@
     },
     {
       "path": "ChvatalToughness/BBVRigidity.lean",
-      "source_sha256": "80e0e5c432c8bb4feb409197d9fb51da6c3b0c764d291b3c0bf8c810bd6ed96f",
-      "source_lines": 5441,
-      "reader_sha256": "80e0e5c432c8bb4feb409197d9fb51da6c3b0c764d291b3c0bf8c810bd6ed96f",
-      "reader_lines": 5441,
+      "source_sha256": "8e4a69fdafeb11a7154fe6d047ec42af47ae96fa050174979cbfb188c1cc1937",
+      "source_lines": 5445,
+      "reader_sha256": "8e4a69fdafeb11a7154fe6d047ec42af47ae96fa050174979cbfb188c1cc1937",
+      "reader_lines": 5445,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
       "dossier_code_sha256": "6af5854de0403d6ed05f40af575744f0bf17d86e4140e650c5ea027fc797832f",
@@ -1147,13 +1147,160 @@
       ]
     },
     {
+      "path": "ChvatalToughness/ChordalLeafage.lean",
+      "source_sha256": "859569e1de6fa856ebc7e137463b1d3b5833a22310a83b34e9873b9c3d2383a2",
+      "source_lines": 2154,
+      "reader_sha256": "859569e1de6fa856ebc7e137463b1d3b5833a22310a83b34e9873b9c3d2383a2",
+      "reader_lines": 2154,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c83aec468758d3b456fbc075cd968720056aa0780b98394271fc58d49c2f282a",
+      "dossier_code_sha256": "8016983aeeb42214684494fb8a5c547a5a5636ea93a681799e9a35bb33e7835f",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ],
+        [
+          738,
+          false,
+          "mod_doc"
+        ],
+        [
+          740,
+          false,
+          "decl_doc"
+        ],
+        [
+          939,
+          false,
+          "decl_doc"
+        ],
+        [
+          1217,
+          false,
+          "decl_doc"
+        ],
+        [
+          1244,
+          false,
+          "decl_doc"
+        ],
+        [
+          1259,
+          false,
+          "decl_doc"
+        ],
+        [
+          1262,
+          false,
+          "decl_doc"
+        ],
+        [
+          1300,
+          false,
+          "decl_doc"
+        ],
+        [
+          1320,
+          false,
+          "decl_doc"
+        ],
+        [
+          1432,
+          false,
+          "decl_doc"
+        ],
+        [
+          1458,
+          false,
+          "decl_doc"
+        ],
+        [
+          1485,
+          false,
+          "decl_doc"
+        ],
+        [
+          1679,
+          false,
+          "mod_doc"
+        ],
+        [
+          1681,
+          false,
+          "decl_doc"
+        ],
+        [
+          1800,
+          false,
+          "decl_doc"
+        ],
+        [
+          1958,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ChvatalToughness/LeafageHamiltonicity.lean",
-      "source_sha256": "48586757f2b2f0f8a44cf808b67dbbda18acdec848196377ad6db1c246814a7e",
+      "source_sha256": "1a6fe3158b1cb12a2afc4b7e32ae1928823da8f71319a6a39f62d873c0758ee0",
       "source_lines": 805,
-      "reader_sha256": "48586757f2b2f0f8a44cf808b67dbbda18acdec848196377ad6db1c246814a7e",
+      "reader_sha256": "1a6fe3158b1cb12a2afc4b7e32ae1928823da8f71319a6a39f62d873c0758ee0",
       "reader_lines": 805,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "faf619c9cfe2dd666f3fd653ac0e40234f3515c9250d84a4e26c12bb9418415e",
+      "dossier_sha256": "48586757f2b2f0f8a44cf808b67dbbda18acdec848196377ad6db1c246814a7e",
       "dossier_code_sha256": "b93bc71b4e39e7f9a6a15a5ec4a548f5d4543d3f41d943da4660f52ceeee629c",
       "dossier_doc_slots": [
         [
@@ -1336,6 +1483,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "48586757f2b2f0f8a44cf808b67dbbda18acdec848196377ad6db1c246814a7e",
+        "faf619c9cfe2dd666f3fd653ac0e40234f3515c9250d84a4e26c12bb9418415e"
       ]
     },
     {
@@ -1663,6 +1814,288 @@
       ]
     },
     {
+      "path": "ChvatalToughness/SmallOrderCensus.lean",
+      "source_sha256": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
+      "source_lines": 4555,
+      "reader_sha256": "a776d34b7a8e34e2cdb76182a77bb4748b6775b230f77d8fda96f8d673937cb7",
+      "reader_lines": 4555,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d2b8b0e8621dc29b1b720b1188fd6b385517e5632ca551004bd2f8cef045236f",
+      "dossier_code_sha256": "004032a2ab0f064727911b3c566ba0a7af1745957bc2eb24fd3a0873455d49d4",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          595,
+          false,
+          "decl_doc"
+        ],
+        [
+          730,
+          false,
+          "mod_doc"
+        ],
+        [
+          732,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          774,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          887,
+          false,
+          "decl_doc"
+        ],
+        [
+          976,
+          false,
+          "decl_doc"
+        ],
+        [
+          1203,
+          false,
+          "decl_doc"
+        ],
+        [
+          1283,
+          false,
+          "decl_doc"
+        ],
+        [
+          1522,
+          false,
+          "decl_doc"
+        ],
+        [
+          1604,
+          false,
+          "mod_doc"
+        ],
+        [
+          1606,
+          false,
+          "decl_doc"
+        ],
+        [
+          1633,
+          false,
+          "decl_doc"
+        ],
+        [
+          1645,
+          false,
+          "decl_doc"
+        ],
+        [
+          1670,
+          false,
+          "decl_doc"
+        ],
+        [
+          1692,
+          false,
+          "decl_doc"
+        ],
+        [
+          1937,
+          false,
+          "mod_doc"
+        ],
+        [
+          1937,
+          false,
+          "decl_doc"
+        ],
+        [
+          1940,
+          false,
+          "decl_doc"
+        ],
+        [
+          1972,
+          false,
+          "decl_doc"
+        ],
+        [
+          2018,
+          false,
+          "decl_doc"
+        ],
+        [
+          2069,
+          false,
+          "decl_doc"
+        ],
+        [
+          2132,
+          false,
+          "decl_doc"
+        ],
+        [
+          2165,
+          false,
+          "decl_doc"
+        ],
+        [
+          2240,
+          false,
+          "decl_doc"
+        ],
+        [
+          2277,
+          false,
+          "decl_doc"
+        ],
+        [
+          3651,
+          false,
+          "decl_doc"
+        ],
+        [
+          3669,
+          false,
+          "mod_doc"
+        ],
+        [
+          3670,
+          false,
+          "decl_doc"
+        ],
+        [
+          3672,
+          false,
+          "decl_doc"
+        ],
+        [
+          3674,
+          false,
+          "decl_doc"
+        ],
+        [
+          3677,
+          false,
+          "decl_doc"
+        ],
+        [
+          3680,
+          false,
+          "decl_doc"
+        ],
+        [
+          3686,
+          false,
+          "decl_doc"
+        ],
+        [
+          3688,
+          false,
+          "decl_doc"
+        ],
+        [
+          3972,
+          false,
+          "decl_doc"
+        ],
+        [
+          4147,
+          false,
+          "decl_doc"
+        ],
+        [
+          4196,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ChvatalToughness/VerifyDraft2.lean",
       "source_sha256": "c0e3d54a34361caf0e8a587b5a24963ed0eec7fd3068548df61155c3fb24347a",
       "source_lines": 415,
@@ -1677,15 +2110,15 @@
       "path": "ChvatalToughness/fidelity.json",
       "source_sha256": "3fe640d32ef10babaf1f3b1d4560fe29ac61e0d2cfb37c59c4a3dd91bdd9f92d",
       "source_lines": 678,
-      "reader_sha256": "29f9f1318a1ada0ac816335fd2f512228ba7f8cf201cfe57975b8915f9cef73b",
+      "reader_sha256": "05e0250c405cfeab4e9b86480a98db1839566ca9014cbcbd9a75f9da0e0729f7",
       "reader_lines": 634,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ChvatalToughness/receipt.json",
-      "source_sha256": "947848a9d5579132fb57593d6d12eeeb44c5efa6ba731a6cd1eb5c02a182b5f2",
-      "source_lines": 8451,
-      "reader_sha256": "8620215c4b125b4580ec222031e037d88eecbaadc1192d2899ef2577614685c8",
+      "source_sha256": "a60b5049c49d840ddcef4a1d5ba94e02cb6868579298d97ecdc516cc9eae6a86",
+      "source_lines": 8455,
+      "reader_sha256": "e3760408bad75d6e5f752abaa40b9f67a7ace68f6f1718666eeb1dc02579d172",
       "reader_lines": 7432,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

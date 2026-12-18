@@ -17,11 +17,14 @@ research report:
 
 - **Theorem 2.1 (`chvatal_erdos_nonham_toughness_bound`, `chvatal_erdos_envelope_values_3_to_10`,
   `petersen_not_isHamiltonian`, `petersen_isTough_four_thirds`, `petersen_toughness_le_four_thirds`)**:
-  Proves the universal Chvátal–Erdős toughness envelope
+  Proves the Chvátal–Erdős toughness envelope
   $B_{\mathrm{CE}}(n) = \max_{1 \le k \le n - 2} \min(k/2,\, (n - k - 1)/(k + 1))$
-  on non-Hamiltonian graphs, certifies its exact rational values for $3 \le n \le 10$, and
-  proves unconditionally that the $10$-vertex Petersen graph is non-Hamiltonian with exact
-  toughness $\tau(P) = 4/3$ (strictly below $B_{\mathrm{CE}}(10) = 3/2$).
+  in `chvatal_erdos_nonham_toughness_bound` under the explicit cut-and-independent-set hypothesis
+  `hce` (discharged unconditionally for non-Hamiltonian graphs by
+  `chvatal_erdos_nonham_toughness_bound_uncond` in `SmallOrderCensus.lean` via the formalized
+  Chvátal–Erdős theorem `chvatal_erdos_hamiltonian`), certifies its exact rational values for
+  $3 \le n \le 10$, and proves unconditionally that the $10$-vertex Petersen graph is
+  non-Hamiltonian with exact toughness $\tau(P) = 4/3$ (strictly below $B_{\mathrm{CE}}(10) = 3/2$).
 - **Theorem 2.3 (`theorem2_3_gadget_barrier_le_5`, `theorem2_3_7vertex_gadget_barrier`)**:
   Proves unconditionally for EVERY finite simple graph $(H, u, v)$ ($u \neq v$) on
   $3 \le |V(H)| \le 7$ vertices with no Hamilton $(u, v)$-path that there exists $S_0 \subseteq V(H)$
@@ -95,10 +98,11 @@ theorem ceTerm_le_chvatalErdosEnvelope {n k : ℕ} (hk1 : 1 ≤ k) (hkn : k ≤ 
   congr 1
   omega
 
-/-- **Theorem 2.1 (Universal Chvátal–Erdős Envelope)**:
-On any graph `G` on `n = |V| ≥ 3` vertices that is either disconnected or admits a vertex cut
-`S` (`1 ≤ |S| ≤ n - 2`) and an independent set `I` with `|I| ≥ |S| + 1` (guaranteed for every
-connected non-Hamiltonian graph by Chvátal–Erdős 1972), `IsTough G t → t ≤ B_CE(n)`. -/
+/-- **Theorem 2.1 (Chvátal–Erdős Envelope under explicit `hce`)**:
+On any graph `G` on `n = |V| ≥ 3` vertices satisfying the explicit hypothesis `hce` (either
+disconnected or admitting a vertex cut `S` with `1 ≤ |S| ≤ n - 2` and an independent set `I`
+with `|I| ≥ |S| + 1`), `IsTough G t → t ≤ B_CE(n)`. Discharged unconditionally for non-Hamiltonian
+graphs by `chvatal_erdos_nonham_toughness_bound_uncond` in `SmallOrderCensus.lean`. -/
 theorem chvatal_erdos_nonham_toughness_bound {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} {t : ℚ} (hn : 3 ≤ Fintype.card V)
     (hce : ¬G.Connected ∨ ∃ S I : Finset V,

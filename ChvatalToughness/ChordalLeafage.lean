@@ -10,12 +10,12 @@ public import ChvatalToughness.PaperDraft1
 import Mathlib.Tactic
 
 /-!
-# Theorem `thm:leafage` (Chordal Graphs of Bounded Leafage) & Proposition `prop:sharp`
+# Theorem `thm:leafage` (Chordal Graphs of Bounded Leafage)
 
 Formalizes the complete end-to-end proof of **Theorem `thm:leafage`** (all four parts:
 Hamiltonicity and Hamilton-connectedness at toughness `4` and general leafage thresholds
-`5 - 7/L`, `5 - 5/L`) and **Proposition `prop:sharp`** (exact equality in `thm:discharge` for
-every `L ≥ 3`) in pure-kernel Lean 4:
+`5 - 7/L`, `5 - 5/L`) in pure-kernel Lean 4 (for **Proposition `prop:sharp`**, see
+`ChordalExamples.lean`):
 
 - **Walk-list / cycle-list constructors** (`list_to_walk`, `list_to_hamPath`,
   `cyclic_list_to_isHamiltonian`).
@@ -28,8 +28,6 @@ every `L ≥ 3`) in pure-kernel Lean 4:
   (`sdr_avoid_gives_hamPathBetween`): zero reliance on Lemma 3.3 as an external assumption.
 - **Main Theorem `paper_leafage`**: proves all four parts of `thm:leafage`, parameterized ONLY by
   the single atomic external citation `HuangTheorem1_1` (`arXiv:2608.10193v2`, Theorem 1.1).
-- **Proposition `prop:sharp` (`paper_sharp_discharging`)**: explicit caterpillar family for every
-  `L ≥ 3` attaining `λ = 0` and `Q = 5r - 6 = 4r + s - 4 = 4r + b - 4 = 4r + L - 6`.
 -/
 
 @[expose] public section

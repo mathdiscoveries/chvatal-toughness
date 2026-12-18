@@ -12,7 +12,7 @@ public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import Mathlib.Tactic
 
 /-!
-# Prong 1: Core-Tree Leaf-vs-Gray Discharging & Sharp Chordal Leafage Thresholds
+# Prong 1: Core-Tree Leaf-vs-Gray Discharging & Sufficient Chordal Leafage Thresholds
 
 Formalizes **Theorems 1.1 and 1.2** of the project's first research report:
 
@@ -33,7 +33,7 @@ Formalizes **Theorems 1.1 and 1.2** of the project's first research report:
      is Hamiltonian; for every $L \ge 7$, $\tau(G) > 5 - 7/L$ forces Hamiltonicity.
   2. Every $4$-tough chordal graph with leafage $\ell(G) \le 4$ (or branch count $b_{\ge 3}(T) \le 2$)
      is Hamilton-connected; for every $L \ge 5$, $\tau(G) > 5 - 5/L$ forces Hamilton-connectedness.
-- **Sharpness witness (`extremalLeafNeckTree`)**: Explicit 14-vertex, 4-leaf, 2-branch tree
+- **Discharging-inequality sharpness witness (`extremalLeafNeckTree`)**: Explicit 14-vertex, 4-leaf, 2-branch tree
   achieving exact equality `Q = 14 = 4 * r + s - 4` with `r = 4, s = 2` (refuting `4 * r - 4`).
 -/
 
@@ -483,7 +483,7 @@ theorem theorem1_1_core_tree_discharging {T : SimpleGraph W} [DecidableRel T.Adj
 
 end Theorem1_1
 
-/-! ## Theorem 1.2: Sharp Rational Leafage & Branch-Count Thresholds on Chordal Graphs -/
+/-! ## Theorem 1.2: Sufficient Rational Leafage & Branch-Count Thresholds on Chordal Graphs -/
 
 section Theorem1_2
 
@@ -735,7 +735,7 @@ theorem theorem1_2_hamconn_general_leafage {G : SimpleGraph V} {T : SimpleGraph 
 
 end Theorem1_2
 
-/-! ## Sharpness Witness: 14-Vertex `L = 4, b = 2` Extremal Leaf-Neck Tree -/
+/-! ## Discharging-Inequality Sharpness Witness: 14-Vertex `L = 4, b = 2` Extremal Leaf-Neck Tree -/
 
 section SharpnessWitness
 

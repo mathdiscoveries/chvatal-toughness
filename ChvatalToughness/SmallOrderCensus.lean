@@ -28,8 +28,8 @@ Formalizes in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axiom
      elementary longest-cycle analysis eliminating `|C| ∈ {6, 7, 8}`).
 5. **Exact Non-Hamiltonian Witnesses for ALL `n = 3..11` (and uniform `τ = 1` family for all
    `n ≥ 7`)** + **Structural Reduction for `n = 10, 11`** (`κ ≥ 3`, `δ ≥ 3`, `4 ≤ α ≤ (n-1)/2`,
-   `τ ≤ 3/2`), isolating ONLY the exhaustive `n = 10, 11` upper bounds (`11.7M`/`577M` graphs)
-   as external compute certificates.
+   `τ ≤ 3/2`), isolating the exhaustive `n = 10, 11` upper bounds (`11.7M`/`577M` graphs) and
+   Petersen uniqueness as external compute results outside Lean.
 -/
 
 @[expose] public section
