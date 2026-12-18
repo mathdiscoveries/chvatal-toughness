@@ -397,10 +397,10 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ChvatalToughness/Sanity.lean",
   "source_files": 18,
-  "sources_sha256": "1c4761b0bf54c34e13905221c50100622a93f64d624abde6f519a4dffcf46ebe",
+  "sources_sha256": "c910a6888424e24f04c3ba098563d2f09d00a071b9a3932eca0a481b4750019c",
   "per_file_sha256": {
     "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
-    "ChvatalToughness/BBVRigidity.lean": "e954b7f14cd16d9e1a6aac7ee43b162292630faf3c0701a15e71446ac1c36b20",
+    "ChvatalToughness/BBVRigidity.lean": "80e0e5c432c8bb4feb409197d9fb51da6c3b0c764d291b3c0bf8c810bd6ed96f",
     "ChvatalToughness/Basic.lean": "81a2c23128550baa35363a6a3e7f35f5ae966ecfaf3985dcc7955407630c8d9a",
     "ChvatalToughness/ChordalBaseTree.lean": "2f348fa037ef5478a8a7a2dcf2517a5d5e5743ccbe0d422a9f5dad157ec06634",
     "ChvatalToughness/ChordalExamples.lean": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",
@@ -421,7 +421,7 @@
   "inputs_sha256": {
     "ChvatalToughness/Verify.lean": "de4b711adbbc81da22c0de8d6a4315f2317d363e7e03e350f1c632a7a52ac64d",
     "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
-    "ChvatalToughness/BBVRigidity.lean": "e954b7f14cd16d9e1a6aac7ee43b162292630faf3c0701a15e71446ac1c36b20",
+    "ChvatalToughness/BBVRigidity.lean": "80e0e5c432c8bb4feb409197d9fb51da6c3b0c764d291b3c0bf8c810bd6ed96f",
     "ChvatalToughness/Basic.lean": "81a2c23128550baa35363a6a3e7f35f5ae966ecfaf3985dcc7955407630c8d9a",
     "ChvatalToughness/ChordalBaseTree.lean": "2f348fa037ef5478a8a7a2dcf2517a5d5e5743ccbe0d422a9f5dad157ec06634",
     "ChvatalToughness/ChordalExamples.lean": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",

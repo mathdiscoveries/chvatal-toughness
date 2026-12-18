@@ -36,8 +36,8 @@ research report:
   `GenBBVVert ℓ c m wSize` with unrestricted gadget orders $|V(H_i)| = |W_i| + 2 \ge 3$, proves
   non-Hamiltonicity and all four structural cuts (C1)–(C4), derives unconditionally the exact
   minimum orders **`25` ($\tau \ge 3/2$), `42` ($\tau \ge 2$), `59` ($\tau > 2$)** across ALL
-  gadget orders $|V(H_i)| \ge 3$, and proves constructive attainment with exact toughness
-  `3/2`, `2`, and `31/15` on `bbvLGraph 1 3`, `bbvLGraph 2 5`, and `bbvLGraph 3 7`.
+  gadget orders $|V(H_i)| \ge 3$, and proves constructive attainment via toughness lower bounds
+  `IsTough _ (3/2)`, `IsTough _ 2`, and `IsTough _ (31/15)` on `bbvLGraph 1 3`, `bbvLGraph 2 5`, and `bbvLGraph 3 7`.
 -/
 
 @[expose] public section
@@ -5352,7 +5352,7 @@ theorem bbvLGraph_separating_cut_bounds {ℓ m : ℕ} (_hℓ : 1 ≤ ℓ) (_hm :
   dsimp only [G] at hcomp_le
   omega
 
-/-- Exact toughness of `bbvLGraph 1 m`: `3/2`-tough for every `m ≥ 1`. -/
+/-- Toughness lower bound for `bbvLGraph 1 m`: `3/2`-tough (`τ ≥ 3/2`) for every `m ≥ 1`. -/
 theorem bbvLGraph_isTough_ell1 {m : ℕ} (hm : 1 ≤ m) : IsTough (bbvLGraph 1 m) (3 / 2) := by
   intro S hS
   have ⟨_, h2⟩ := bbvLGraph_separating_cut_bounds (by decide) hm S hS
@@ -5362,7 +5362,7 @@ theorem bbvLGraph_isTough_ell1 {m : ℕ} (hm : 1 ≤ m) : IsTough (bbvLGraph 1 m
     exact_mod_cast hnat
   linarith
 
-/-- Exact toughness of `bbvLGraph 2 m`: `2`-tough for every `m ≥ 1`. -/
+/-- Toughness lower bound for `bbvLGraph 2 m`: `2`-tough (`τ ≥ 2`) for every `m ≥ 1`. -/
 theorem bbvLGraph_isTough_ell2 {m : ℕ} (hm : 1 ≤ m) : IsTough (bbvLGraph 2 m) 2 := by
   intro S hS
   have ⟨_, h2⟩ := bbvLGraph_separating_cut_bounds (by decide) hm S hS
@@ -5370,7 +5370,7 @@ theorem bbvLGraph_isTough_ell2 {m : ℕ} (hm : 1 ≤ m) : IsTough (bbvLGraph 2 m
   have hnat : 2 * compAfterDelete (bbvLGraph 2 m) S ≤ S.card := by omega
   exact_mod_cast hnat
 
-/-- Exact toughness of `bbvLGraph ℓ m` for `ℓ ≥ 3, m ≥ 1`: `(ℓ + 4 * m) / (2 * m + 1)`-tough. -/
+/-- Toughness lower bound for `bbvLGraph ℓ m` (`ℓ ≥ 3, m ≥ 1`): `(ℓ + 4 * m) / (2 * m + 1)`-tough (`τ ≥ (ℓ + 4 * m) / (2 * m + 1)`). -/
 theorem bbvLGraph_isTough_ell_ge3 {ℓ m : ℕ} (hℓ : 3 ≤ ℓ) (hm : 1 ≤ m) :
     IsTough (bbvLGraph ℓ m) (((ℓ + 4 * m : ℕ) : ℚ) / ((2 * m + 1 : ℕ) : ℚ)) := by
   intro S hS

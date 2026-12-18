@@ -73,7 +73,7 @@ sources:
     location: "Discrete Applied Mathematics 99 (2000), 317-321 (Zbl 0934.05083)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Consulted via zbMATH review Zbl 0934.05083 and secondary citations (full text paywalled). Supplies the two-port graph construction G(J; l, m) and 7-vertex gadgets independently formalized from first principles in BBVRigidity.lean and SEPPhaseTransition.lean."
+    note: "Consulted via zbMATH review Zbl 0934.05083 and secondary citations (full text paywalled). Establishes the benchmark of non-Hamiltonian graphs with toughness arbitrarily close to 9/4 (and chordal non-Hamiltonian graphs approaching 7/4) via the two-port graph construction G(J; l, m) and gadgets L and M, which supply the named attainment witnesses G(L; 1, 3), G(L; 2, 5), G(L; 3, 7) and chordal examples independently formalized from first principles in BBVRigidity.lean and SEPPhaseTransition.lean; distinct from this submission's minimum-order lower bounds (25, 42, 59) for the generalized two-port class IsGenBBVGraph."
   - title: "10-tough chordal graphs are Hamiltonian"
     authors:
       - "A. Kabela"
