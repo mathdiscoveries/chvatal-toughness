@@ -26,7 +26,7 @@ theorems and the review status.
   (covering 18 of the 19 compared theorems; additional public definitions/structures and the
   chordal bridge `paper_lem_hall_chordal` / `paper_lem_hall_chordal_lib` in `PaperBridges.lean`
   are not enumerated in this 402-query list); `axioms.out` holds its output.
-- `Sanity.lean` checks the definitions on small cases and gives non-vacuity witnesses.
+- `Sanity.lean` checks the definitions on small cases and gives hypothesis-satisfiability witnesses.
 - `VerifyDraft1.lean`, `VerifyDraft2.lean` and `VerifyMaxLean.lean` are historical axiom-audit
   files from earlier drafts of the companion paper (`axioms-draft1.out` records an earlier 165-declaration
   Draft 1 revision snapshot predating the 176-query `VerifyDraft1.lean` file; the current authoritative

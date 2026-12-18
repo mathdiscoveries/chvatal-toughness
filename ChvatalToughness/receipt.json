@@ -7415,6 +7415,13 @@
       ]
     }
   },
+  "solution_audited_challenge_theorems": {
+    "ChvatalToughness.paper_lem_hall_chordal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
   "reader_copy_rewrites": {
     "lake-manifest.json": {
       "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",

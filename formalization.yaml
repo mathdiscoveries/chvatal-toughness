@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.OC"]
-  msc2020: ["05C45", "05C42", "05C85", "90C27", "68V20"]
+  msc2020: ["05C45", "05C42", "05C85", "90C27"]
 
 sources:
   - title: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
@@ -93,6 +93,140 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Read in full (v1). Background source for fractional Hamiltonicity, the subtour program, and toughness bounds for fractional Hamiltonicity."
+  - title: "Incidence matrices and interval graphs"
+    authors:
+      - "D. R. Fulkerson"
+      - "O. A. Gross"
+    id: "https://doi.org/10.2140/pjm.1965.15.835"
+    type: paper
+    location: "Pacific Journal of Mathematics 15 (1965), 835-855"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary citation (full text unread). Background characterization of chordal graphs as graphs with a perfect elimination ordering."
+  - title: "The intersection graphs of subtrees in trees are exactly the chordal graphs"
+    authors:
+      - "F. Gavril"
+    id: "https://doi.org/10.1016/0095-8956(74)90094-X"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 16 (1974), 47-56"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background subtree-intersection characterization of chordal graphs."
+  - title: "Finding Hamiltonian circuits in interval graphs"
+    authors:
+      - "J. M. Keil"
+    id: "https://doi.org/10.1016/0020-0190(85)90050-X"
+    type: paper
+    location: "Information Processing Letters 20 (1985), 201-206"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 1-tough interval graphs are Hamiltonian."
+  - title: "Toughness, hamiltonicity and split graphs"
+    authors:
+      - "D. Kratsch"
+      - "J. Lehel"
+      - "H. Müller"
+    id: "https://doi.org/10.1016/0012-365X(95)00190-8"
+    type: paper
+    location: "Discrete Mathematics 150 (1996), 231-245 (Zbl 0855.05079)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH review Zbl 0855.05079 consulted (full text unread). Background theorem that 3/2-tough split graphs are Hamiltonian."
+  - title: "Fractional Graph Theory"
+    authors:
+      - "E. R. Scheinerman"
+      - "D. H. Ullman"
+    id: "Wiley, New York (1997)"
+    type: book
+    location: "Wiley, New York (1997)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary citation via Wang (2026) (full text unread). Background monograph on fractional Hamilton cycles and fractional toughness."
+  - title: "Tough enough chordal graphs are Hamiltonian"
+    authors:
+      - "G. Chen"
+      - "M. S. Jacobson"
+      - "A. E. Kézdy"
+      - "J. Lehel"
+    id: "Networks 31 (1998), 29-38"
+    type: paper
+    location: "Networks 31 (1998), 29-38"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 18-tough chordal graphs are Hamiltonian."
+  - title: "The leafage of a chordal graph"
+    authors:
+      - "I.-J. Lin"
+      - "T. A. McKee"
+      - "D. B. West"
+    id: "https://doi.org/10.7151/dmgt.1061"
+    type: paper
+    location: "Discussiones Mathematicae Graph Theory 18 (1998), 23-48"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract consulted (full text unread). Background source for the definition of leafage of a chordal graph."
+  - title: "More than one tough chordal planar graphs are Hamiltonian"
+    authors:
+      - "T. Böhme"
+      - "J. Harant"
+      - "M. Tkáč"
+    id: "Zbl 0939.05056"
+    type: paper
+    location: "Journal of Graph Theory 32 (1999), 405-410 (Zbl 0939.05056)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH review Zbl 0939.05056 consulted (full text unread). Background theorem that >1-tough chordal planar graphs are Hamiltonian."
+  - title: "Short proof of Menger's theorem"
+    authors:
+      - "F. Göring"
+    id: "Discrete Mathematics 219 (2000), 295-296"
+    type: paper
+    location: "Discrete Mathematics 219 (2000), 295-296"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Secondary reference (full text unread). Classical short inductive proof idea for Menger's vertex theorem independently formalized in SmallOrderCensus.lean."
+  - title: "Linear-time algorithms for scattering number and Hamilton-connectivity of interval graphs"
+    authors:
+      - "H. Broersma"
+      - "J. Fiala"
+      - "P. A. Golovach"
+      - "T. Kaiser"
+      - "D. Paulusma"
+      - "A. Proskurowski"
+    id: "https://arxiv.org/abs/1301.5953"
+    type: paper
+    location: "arXiv:1301.5953 (2013)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract, Section 1, and Theorem 3 statement read (proofs unread). Background scattering-number characterization of Hamilton-connected interval graphs."
+  - title: "Practical graph isomorphism, II"
+    authors:
+      - "B. D. McKay"
+      - "A. Piperno"
+    id: "https://doi.org/10.1016/j.jsc.2013.09.003"
+    type: paper
+    location: "Journal of Symbolic Computation 60 (2014), 94-112"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary reference (full text unread). Reference for nauty/geng used in the externally reported small-order census."
+  - title: "Tough nonhamiltonian graphs"
+    authors:
+      - "T. Kemp"
+    id: "https://doi.org/10.5281/zenodo.3974274"
+    type: other
+    location: "Zenodo record 3974274 (2020)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Repository README and file listing read (code and thesis unread). Background code archive enumerating tough non-Hamiltonian graphs."
+  - title: "Is there a chordal graph whose toughness is exactly 3/2 and which is non-Hamiltonian?"
+    authors:
+      - "L. Zhang"
+    id: "https://mathoverflow.net/questions/504792"
+    type: web discussion
+    location: "MathOverflow question 504792 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Question read directly. Open question answered by the chordal non-Hamiltonian graph H(2, 4, 1) of toughness 3/2."
 
 related_formalizations: []
 
@@ -107,17 +241,17 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean), with independent Palomar Comparator verification running after submission; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) performed local mechanical proof checking and independent Palomar Comparator verification runs after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "paper_leafage and paper_trace take the cited published theorem HuangTheorem1_1 (arXiv:2608.10193v2, Theorem 1.1) as an explicit hypothesis. paper_small_order_census_maxlean covers only part of Theorem thm:census: the toughness values at orders 10 and 11 and the uniqueness of the Petersen graph are externally reported computational results outside this standalone Lean package."
+  divergences: "paper_leafage and paper_trace take the cited unrefereed preprint theorem HuangTheorem1_1 (arXiv:2608.10193v2, Theorem 1.1) as an explicit hypothesis. paper_small_order_census_maxlean covers only part of Theorem thm:census: the toughness values at orders 10 and 11 and the uniqueness of the Petersen graph are externally reported computational results outside this standalone Lean package."
 
 review:
   status: unchecked
