@@ -13,10 +13,10 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 /-!
 # Sanity tests for `ChvatalToughness`
 
-Affirmative and negative tests for every definition of the Challenge, and a non-vacuity
-witness (`∃ …, True` with exactly the hypotheses of the theorem) for every compared theorem
-that has hypotheses. `paper_leafage` and `paper_trace` are witnessed in the cited form, without
-the `HuangTheorem1_1` hypothesis.
+Affirmative and negative tests for every definition of the Challenge, and a
+hypothesis-satisfiability / binder-inhabitation witness (`∃ …, True` with the binders of the
+theorem) for every compared theorem that has binders. `paper_leafage` and `paper_trace` are
+witnessed in the cited form, without the `HuangTheorem1_1` hypothesis.
 -/
 
 @[expose] public section
@@ -166,7 +166,7 @@ theorem hasQSDR_diamond :
   rw [Finset.coe_pair]
   refine Set.pairwise_pair.mpr fun _ => ⟨?_, ?_⟩ <;> decide
 
-/-! ## Non-vacuity witnesses -/
+/-! ## Hypothesis-satisfiability witnesses -/
 
 theorem paper_discharge_nonvacuous :
     ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (T : SimpleGraph W)
@@ -891,9 +891,9 @@ theorem hasQSDR_negate : ¬HasQSDR (diamondBT.hypergraphSystem ∅) (fun _ => 4)
   rw [hcard, h3] at hle
   omega
 
-/-! ## Non-vacuity witnesses for the auxiliary Challenge theorems
+/-! ## Hypothesis-satisfiability and binder-inhabitation witnesses for the auxiliary Challenge theorems
 
-Every Challenge theorem with hypotheses gets a witness, including the symmetry,
+Every Challenge theorem with binders gets a witness (`∃ …, True`), including the symmetry,
 irreflexivity and well-definedness lemmas that the definitions rest on. -/
 
 theorem edgeListAdjBool_symm_nonvacuous : ∃ (_ : List (ℕ × ℕ)) (_ _ : ℕ), True :=

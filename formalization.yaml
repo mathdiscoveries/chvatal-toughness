@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/chvatal-toughness"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing 18 of the 19 compared statements, including the chordal, non-complete Hall bridge (paper_lem_hall_chordal, C19); the 19th compared theorem (paper_lem_hall, C11) is a stronger abstract-BaseTree Lean generalization whose specialization yields the paper's chordal lemma. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing 18 of the 19 compared statements, including the chordal, non-complete Hall bridge (paper_lem_hall_chordal, C11); the 19th compared theorem (paper_lem_hall, C19) is a stronger abstract-BaseTree Lean generalization whose specialization yields the paper's chordal lemma. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Tough graphs and Hamiltonian circuits"
     authors:
       - "V. Chvátal"
@@ -241,14 +241,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "paper_leafage and paper_trace take the cited unrefereed preprint theorem HuangTheorem1_1 (arXiv:2608.10193v2, Theorem 1.1) as an explicit hypothesis. paper_small_order_census_maxlean covers only part of Theorem thm:census: the toughness values at orders 10 and 11 and the uniqueness of the Petersen graph are externally reported computational results outside this standalone Lean package."
@@ -290,7 +290,7 @@ alignment:
     - name: "paper_hybrid"
       informal: "Proposition prop:hybrid: for ℓ ≥ 1 and a + b = 2ℓ + 1, H(ℓ, a, b) has ℓ + 7a + 2b vertices, a perfect elimination ordering, is non-Hamiltonian, and has leafage exactly 2a + b."
     - name: "paper_hybridtau_all"
-      informal: "Proposition prop:hybridtau: for 3 ≤ L ≤ 14 the Table 1 graph H(ℓ, a, b) with 2a + b = L has the listed order and toughness and maximizes toughness among all H(ℓ', a', b') with 2a' + b' = L, uniquely; in particular H(2, 4, 1) is a chordal non-Hamiltonian graph of order 32, leafage 9 and toughness exactly 3/2."
+      informal: "Proposition prop:hybridtau: for 3 ≤ L ≤ 14 the Table 1 graph H(ℓ, a, b) with ℓ ≥ 1, a + b = 2ℓ + 1, and 2a + b = L has the listed order and toughness and maximizes toughness among all H(ℓ', a', b') satisfying ℓ' ≥ 1, a' + b' = 2ℓ' + 1, and 2a' + b' = L, uniquely; in particular H(2, 4, 1) is a chordal non-Hamiltonian graph of order 32, leafage 9 and toughness exactly 3/2."
     - name: "paper_gadget"
       informal: "Proposition prop:gadget: a graph on at least 3 vertices with no Hamilton path between distinct ports u, v has a set S with ω'(S) ≥ 1 and |S| ≤ ω'(S) when it has at most 5 vertices, and with |S| + 1 ≤ 2ω'(S) when it has at most 7 vertices."
     - name: "paper_gadgetL"

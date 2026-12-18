@@ -34,7 +34,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1161,
+      "line": 1162,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.hybridTableRow",
       "snippet": "| 5 => ((2, 0, 5), 12, 6 / 5)",
@@ -107,7 +107,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 588,
+      "line": 589,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_bbv_orders",
       "snippet": "(IsTough G (3 / 2) → 25 ≤ Fintype.card (GenBBVVert ℓ c m wSize)) ∧",
@@ -122,7 +122,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 573,
+      "line": 574,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_chordalBBV",
       "snippet": "29 * (m : ℚ) / 4 ≤ totalWeight (ChordalBBV ℓ m) f) ∧",
@@ -137,7 +137,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 564,
+      "line": 565,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_chordal_not_fractional",
       "snippet": "HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧ IsTough (ChordalBBV ℓ m) (13 / 8 - ε) ∧",
@@ -152,7 +152,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 564,
+      "line": 565,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.paper_chordal_not_fractional",
       "snippet": "HasPerfectEliminationOrdering (ChordalBBV ℓ m) ∧ IsTough (ChordalBBV ℓ m) (13 / 8 - ε) ∧",
@@ -163,7 +163,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1198,
+      "line": 1199,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_hybridtau_all",
       "snippet": "IsTough (HybridGraph 2 4 1) (3 / 2) ∧",
@@ -178,7 +178,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 899,
+      "line": 900,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_leafage",
       "snippet": "(∀ t : ℚ, 7 ≤ leafCount T₀ → 5 - (7 : ℚ) / (leafCount T₀ : ℚ) < t → IsTough G t →",
@@ -193,7 +193,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 834,
+      "line": 835,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.paper_lem_hall",
       "snippet": "∃ C : Finset V, C ⊆ bt.U ∧ C.card ≤ (∑ e ∈ F₀, q e) - 1 ∧",
@@ -207,7 +207,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 862,
+      "line": 863,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.paper_lem_hall_chordal",
       "snippet": "∃ C : Finset V, C ⊆ cbt.bt.U ∧ C.card ≤ (∑ e ∈ F₀, q e) - 1 ∧ ∀ h ∈ (cbt.bt.hypergraphSystem ∅).unionEdges F₀, ∃ x ∈ h, x.1 ∈ C) ∧",
@@ -221,7 +221,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 626,
+      "line": 627,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_petersen",
       "snippet": "theorem paper_petersen : ¬petersenGraph.IsHamiltonian ∧ IsTough petersenGraph (4 / 3) ∧",
@@ -236,7 +236,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1003,
+      "line": 1004,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.paper_sharp_discharging",
       "snippet": "∃ (E_gray B F_gray : Finset (Sym2 (Fin (L - 2) ⊕ (Fin L × Fin 3)))),",
@@ -250,7 +250,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1286,
+      "line": 1287,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_small_order_census_maxlean",
       "snippet": "¬G.IsHamiltonian → IsTough G t → (Fintype.card V = 3 → t ≤ 1 / 2) ∧",
@@ -265,7 +265,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 616,
+      "line": 617,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_split",
       "snippet": "¬(ChvatalSplit ℓ).IsHamiltonian ∧ IsTough (ChvatalSplit ℓ) ((3 * (ℓ : ℚ)) / (2 * (ℓ : ℚ) + 1)) ∧",
@@ -280,7 +280,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 931,
+      "line": 932,
       "kind": "division_operator",
       "declaration": "ChvatalToughness.paper_trace",
       "snippet": "(∀ t : ℚ, 12 ≤ leafCount T₀ → 5 - (7 : ℚ) / ((leafCount T₀ : ℚ) - 5) < t → IsTough G t →",
@@ -295,7 +295,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 942,
+      "line": 943,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.sharpBranchOf",
       "snippet": "def sharpBranchOf (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : Fin (L - 2) :=",
@@ -309,7 +309,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 938,
+      "line": 939,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.sharpBranchOf_lt",
       "snippet": "theorem sharpBranchOf_lt (L : ℕ) (hL : 3 ≤ L) (k : Fin L) : min (L - 3) (k.val - 1) < L - 2",
@@ -323,7 +323,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 978,
+      "line": 979,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.sharpTree",
       "snippet": "def sharpTree (L : ℕ) (hL : 3 ≤ L) : SimpleGraph (Fin (L - 2) ⊕ (Fin L × Fin 3)) :=",
@@ -337,7 +337,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 947,
+      "line": 948,
       "kind": "nat_truncating_sub",
       "declaration": "ChvatalToughness.sharpTreeAdj",
       "snippet": "(Fin (L - 2) ⊕ (Fin L × Fin 3)) → (Fin (L - 2) ⊕ (Fin L × Fin 3)) → Prop",
@@ -397,10 +397,10 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ChvatalToughness/Sanity.lean",
   "source_files": 18,
-  "sources_sha256": "f3049c07c1fa43bb183465ce8247d2678969d04701a9e337f97ec61fb336ce21",
+  "sources_sha256": "1c4761b0bf54c34e13905221c50100622a93f64d624abde6f519a4dffcf46ebe",
   "per_file_sha256": {
     "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
-    "ChvatalToughness/BBVRigidity.lean": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
+    "ChvatalToughness/BBVRigidity.lean": "e954b7f14cd16d9e1a6aac7ee43b162292630faf3c0701a15e71446ac1c36b20",
     "ChvatalToughness/Basic.lean": "81a2c23128550baa35363a6a3e7f35f5ae966ecfaf3985dcc7955407630c8d9a",
     "ChvatalToughness/ChordalBaseTree.lean": "2f348fa037ef5478a8a7a2dcf2517a5d5e5743ccbe0d422a9f5dad157ec06634",
     "ChvatalToughness/ChordalExamples.lean": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",
@@ -410,7 +410,7 @@
     "ChvatalToughness/PaperBridges.lean": "e08b649795228f4254e35b552fc5a7c772d17e4d4fd52fa850270fd4c966a460",
     "ChvatalToughness/PaperDraft1.lean": "9ec41c4583a3740b75641f1a64b95a430a271111c0b6e5edd2d9ddbb542b3949",
     "ChvatalToughness/SEPPhaseTransition.lean": "b02d6ac5392c0409c505453e637f8c7f769fdda8e81cec7a49751fbbd642ac95",
-    "ChvatalToughness/Sanity.lean": "fa0b1aa65cba064273d0354c7c410355e7fffee1b7217f69703f7ce382ec31d0",
+    "ChvatalToughness/Sanity.lean": "5d5ded5408744e6a889982d8792ad8a16fcd9a3bf8a2052394e818f386543752",
     "ChvatalToughness/SmallOrderCensus.lean": "d2b8b0e8621dc29b1b720b1188fd6b385517e5632ca551004bd2f8cef045236f",
     "ChvatalToughness/SplitAndExtremals.lean": "f007a8f0ee262dc6bb71974b7ff1cdec99b75fbf836a192a69b9f322253efc31",
     "ChvatalToughness/Verify.lean": "de4b711adbbc81da22c0de8d6a4315f2317d363e7e03e350f1c632a7a52ac64d",
@@ -421,7 +421,7 @@
   "inputs_sha256": {
     "ChvatalToughness/Verify.lean": "de4b711adbbc81da22c0de8d6a4315f2317d363e7e03e350f1c632a7a52ac64d",
     "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
-    "ChvatalToughness/BBVRigidity.lean": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
+    "ChvatalToughness/BBVRigidity.lean": "e954b7f14cd16d9e1a6aac7ee43b162292630faf3c0701a15e71446ac1c36b20",
     "ChvatalToughness/Basic.lean": "81a2c23128550baa35363a6a3e7f35f5ae966ecfaf3985dcc7955407630c8d9a",
     "ChvatalToughness/ChordalBaseTree.lean": "2f348fa037ef5478a8a7a2dcf2517a5d5e5743ccbe0d422a9f5dad157ec06634",
     "ChvatalToughness/ChordalExamples.lean": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",

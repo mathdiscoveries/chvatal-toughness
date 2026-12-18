@@ -189,7 +189,7 @@ def bbvGadgetL : SimpleGraph (Fin 8) :=
 instance instDecidableRelBBVGadgetL : DecidableRel bbvGadgetL.Adj :=
   instDecidableRelGraphOfEdgeList 8 bbvGadgetLEdges
 end GadgetBarrier
-/-- Vertex type of an arbitrary heterogeneous, connector-sharing generalized BBV graph: apex clique `Fin ℓ`, connector clique `Fin c`, and `m` disjoint interiors `Fin (wSize i)`. -/
+/-- Vertex type of an arbitrary heterogeneous, connector-sharing generalized BBV graph: apex vertex set `Fin ℓ`, connector vertex set `Fin c`, and `m` disjoint interiors `Fin (wSize i)` (`IsGenBBVGraph` imposes no clique requirement on `Fin ℓ` or `Fin c`). -/
 abbrev GenBBVVert (ℓ c m : ℕ) (wSize : Fin m → ℕ) : Type :=
   Fin ℓ ⊕ Fin c ⊕ (Σ i : Fin m, Fin (wSize i))
 /-- The local gadget vertex type `W_i ∪ {u_i, v_i}` represented as `Bool ⊕ Fin (wSize i)`. -/
