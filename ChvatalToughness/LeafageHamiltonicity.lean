@@ -28,11 +28,14 @@ Formalizes **Theorems 1.1 and 1.2** of the project's first research report:
 - **Theorem 1.2 (`theorem1_2_ham_4tough_leafage_le_6`, `theorem1_2_ham_general_leafage`,
   `theorem1_2_hamconn_4tough_leafage_le_4`, `theorem1_2_hamconn_general_leafage`)**:
   Combining unconditional Theorem 1.1 with the Kabela–Kaiser (2017) / Huang (`arXiv:2608.10193v2`,
-  Aug 2026) tree-structured hypergraph Hall failure interface (`HuangHallFailure`), proves:
-  1. Every $4$-tough chordal graph with leafage $\ell(G) \le 6$ (or branch count $b_{\ge 3}(T) \le 4$)
-     is Hamiltonian; for every $L \ge 7$, $\tau(G) > 5 - 7/L$ forces Hamiltonicity.
-  2. Every $4$-tough chordal graph with leafage $\ell(G) \le 4$ (or branch count $b_{\ge 3}(T) \le 2$)
-     is Hamilton-connected; for every $L \ge 5$, $\tau(G) > 5 - 5/L$ forces Hamilton-connectedness.
+  Aug 2026) tree-structured hypergraph Hall failure interface (`HuangHallFailure` on a host tree
+  `T` with `|V(T)| ≥ 2`, discharged for graphs of order `n ≥ 3` in `ChordalLeafage.lean`), proves:
+  1. Every $4$-tough chordal graph of order $n \ge 3$ with leafage $\ell(G) \le 6$ (or branch
+     count $b_{\ge 3}(T) \le 4$) is Hamiltonian; for every $L \ge 7$, $\tau(G) > 5 - 7/L$ forces
+     Hamiltonicity on order $n \ge 3$.
+  2. Every $4$-tough chordal graph of order $n \ge 3$ with leafage $\ell(G) \le 4$ (or branch
+     count $b_{\ge 3}(T) \le 2$) is Hamilton-connected; for every $L \ge 5$, $\tau(G) > 5 - 5/L$
+     forces Hamilton-connectedness on order $n \ge 3$.
 - **Discharging-inequality sharpness witness (`extremalLeafNeckTree`)**: Explicit 14-vertex, 4-leaf, 2-branch tree
   achieving exact equality `Q = 14 = 4 * r + s - 4` with `r = 4, s = 2` (refuting `4 * r - 4`).
 -/

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ChvatalToughness",
   "spec_module": "Challenge",
-  "sources_sha256": "4a6f6143416868aba6ea3aba3b390e5c0f9e506a0c57ee23a0577b4cb610a1eb",
+  "sources_sha256": "6842da3f6af109da8b91100612548d622ed7f9f1856f334a8e40edb33c3a3e19",
   "verdict": "PASS",
   "blocking_reds": 0,
   "external_hypotheses": [

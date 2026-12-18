@@ -12,9 +12,9 @@ import Mathlib.Tactic
 /-!
 # Theorem `thm:leafage` (Chordal Graphs of Bounded Leafage)
 
-Formalizes the complete end-to-end proof of **Theorem `thm:leafage`** (all four parts:
-Hamiltonicity and Hamilton-connectedness at toughness `4` and general leafage thresholds
-`5 - 7/L`, `5 - 5/L`) in pure-kernel Lean 4 (for **Proposition `prop:sharp`**, see
+Formalizes the complete end-to-end proof of **Theorem `thm:leafage`** for finite chordal graphs
+of order `n ≥ 3` (all four parts: Hamiltonicity and Hamilton-connectedness at toughness `4` and
+general leafage thresholds `5 - 7/L`, `5 - 5/L`) in pure-kernel Lean 4 (for **Proposition `prop:sharp`**, see
 `ChordalExamples.lean`):
 
 - **Walk-list / cycle-list constructors** (`list_to_walk`, `list_to_hamPath`,

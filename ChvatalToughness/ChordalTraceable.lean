@@ -26,9 +26,9 @@ external citation `HuangTheorem1_1` (`arXiv:2608.10193v2`, Theorem 1.1):
   producing a `TreeHypergraphSystem` on the contracted tree `T'`, and conversion of any
   `q^P`-SDR into a Hamilton path of `G` via `exists_tree_path_doubleBranch_walk` and
   `splice_blocks_into_hamPath`.
-- `paper_trace`: Every `4`-tough chordal graph with a tree representation of `≤ 11` leaves has
-  a Hamilton path; for `L ≥ 12`, every chordal graph with `L` leaves and toughness
-  `> 5 - 7 / (L - 5)` has a Hamilton path.
+- `paper_trace`: Every nonempty (`n ≥ 1`) `4`-tough chordal graph with a tree representation of
+  `≤ 11` leaves has a Hamilton path; for `L ≥ 12`, every nonempty (`n ≥ 1`) chordal graph with an
+  `L`-leaf tree representation and toughness `> 5 - 7 / (L - 5)` has a Hamilton path.
 -/
 
 @[expose] public section
