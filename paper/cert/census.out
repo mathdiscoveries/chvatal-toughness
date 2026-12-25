@@ -1,0 +1,13 @@
+geng.c sha256 6dda2361ade7714fe92ae94295f3376a50fe4c2f772840a075c54df65fba2287
+nonham.c sha256 40aacb7a9ae1b4eb7828e352a7319d035aca842e07b5f4dae1cd4eff6fe0d54c
+n = 3 connected 2 non-Hamiltonian 1 Hamiltonian 1 largest toughness 1/2 attained by 1 toughness above 1: 0
+n = 4 connected 6 non-Hamiltonian 3 Hamiltonian 3 largest toughness 1/2 attained by 2 toughness above 1: 0
+n = 5 connected 21 non-Hamiltonian 13 Hamiltonian 8 largest toughness 2/3 attained by 2 toughness above 1: 0
+n = 6 connected 112 non-Hamiltonian 64 Hamiltonian 48 largest toughness 2/3 attained by 6 toughness above 1: 0
+n = 7 connected 853 non-Hamiltonian 470 Hamiltonian 383 largest toughness 1 attained by 4 toughness above 1: 0
+n = 8 connected 11117 non-Hamiltonian 4921 Hamiltonian 6196 largest toughness 1 attained by 44 toughness above 1: 0
+n = 9 connected 261080 non-Hamiltonian 83997 Hamiltonian 177083 largest toughness 1 attained by 1103 toughness above 1: 0
+n = 10 connected 11716571 non-Hamiltonian 2411453 Hamiltonian 9305118 largest toughness 4/3 attained by 1 toughness above 1: 1
+    W 4 3 ICOf@pSb?
+n = 11 2-connected with minimum degree >= 3: 577050233 non-Hamiltonian 878099 largest toughness 1 attained by 9374 toughness above 1: 0
+CENSUS CHECK: PASS

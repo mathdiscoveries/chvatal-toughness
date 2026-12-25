@@ -1,0 +1,1 @@
+census run after compilation: wall time 64 s, CPU time of the generator processes 247 s, on Darwin arm64 with 16 logical CPUs, 6 parallel parts at order 11

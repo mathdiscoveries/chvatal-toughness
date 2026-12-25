@@ -1,0 +1,3581 @@
+{
+  "schema_version": 2,
+  "paper_title": "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "ChvatalToughness.VerifyDraft2",
+    "root_module": "ChvatalToughness.VerifyDraft2",
+    "verify_file": "ChvatalToughness/VerifyDraft2.lean",
+    "axioms_out": "ChvatalToughness/axioms-draft2.out",
+    "receipt_json": "ChvatalToughness/receipt-draft2.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "ChvatalToughness.lean": "055be4f8b3da86069ebf84a2281ad87c7d344c90fcea1fb0157322bc4bfe5529",
+      "ChvatalToughness/BBVRigidity.lean": "cdd93a09f56b69e74a3f74d4dfe1c85e95ab77f8f3030c0710914c3ceb70263b",
+      "ChvatalToughness/Basic.lean": "81a2c23128550baa35363a6a3e7f35f5ae966ecfaf3985dcc7955407630c8d9a",
+      "ChvatalToughness/ChordalBaseTree.lean": "2f348fa037ef5478a8a7a2dcf2517a5d5e5743ccbe0d422a9f5dad157ec06634",
+      "ChvatalToughness/ChordalExamples.lean": "bedfa9f691a0191e1c621548e494504185ff3d862aa27ff590e07ca8a6914520",
+      "ChvatalToughness/ChordalLeafage.lean": "c83aec468758d3b456fbc075cd968720056aa0780b98394271fc58d49c2f282a",
+      "ChvatalToughness/ChordalTraceable.lean": "806dfe8e9e333ed5416707f7b87e1b2084125c8db42205e3f00f94086cb89c41",
+      "ChvatalToughness/LeafageHamiltonicity.lean": "48586757f2b2f0f8a44cf808b67dbbda18acdec848196377ad6db1c246814a7e",
+      "ChvatalToughness/PaperDraft1.lean": "9ec41c4583a3740b75641f1a64b95a430a271111c0b6e5edd2d9ddbb542b3949",
+      "ChvatalToughness/SEPPhaseTransition.lean": "b02d6ac5392c0409c505453e637f8c7f769fdda8e81cec7a49751fbbd642ac95",
+      "ChvatalToughness/SmallOrderCensus.lean": "d2b8b0e8621dc29b1b720b1188fd6b385517e5632ca551004bd2f8cef045236f",
+      "ChvatalToughness/SplitAndExtremals.lean": "f007a8f0ee262dc6bb71974b7ff1cdec99b75fbf836a192a69b9f322253efc31",
+      "ChvatalToughness/VerifyDraft2.lean": "c0e3d54a34361caf0e8a587b5a24963ed0eec7fd3068548df61155c3fb24347a"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "lakefile_stanzas": "eccb3125fb1110df5b56b78de6ed09320cccb0f48a498983767db9cf713b251e"
+    },
+    "closure_code_signatures": {
+      "ChvatalToughness.lean": {
+        "code_sha256": "d32afbd6ac97702b24b9db0056ae74ef0ea3d3d7570763a31b3615c0b91de5ea",
+        "code_lines": 12,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/BBVRigidity.lean": {
+        "code_sha256": "6af5854de0403d6ed05f40af575744f0bf17d86e4140e650c5ea027fc797832f",
+        "code_lines": 5138,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            83,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            214,
+            false,
+            "decl_doc"
+          ],
+          [
+            402,
+            false,
+            "decl_doc"
+          ],
+          [
+            430,
+            false,
+            "decl_doc"
+          ],
+          [
+            452,
+            false,
+            "decl_doc"
+          ],
+          [
+            518,
+            false,
+            "decl_doc"
+          ],
+          [
+            595,
+            false,
+            "decl_doc"
+          ],
+          [
+            867,
+            false,
+            "mod_doc"
+          ],
+          [
+            869,
+            false,
+            "decl_doc"
+          ],
+          [
+            872,
+            false,
+            "decl_doc"
+          ],
+          [
+            874,
+            false,
+            "decl_doc"
+          ],
+          [
+            906,
+            false,
+            "decl_doc"
+          ],
+          [
+            930,
+            false,
+            "decl_doc"
+          ],
+          [
+            973,
+            false,
+            "mod_doc"
+          ],
+          [
+            1008,
+            false,
+            "decl_doc"
+          ],
+          [
+            1037,
+            false,
+            "decl_doc"
+          ],
+          [
+            1082,
+            false,
+            "decl_doc"
+          ],
+          [
+            1301,
+            false,
+            "decl_doc"
+          ],
+          [
+            2010,
+            false,
+            "decl_doc"
+          ],
+          [
+            2808,
+            false,
+            "mod_doc"
+          ],
+          [
+            2808,
+            false,
+            "decl_doc"
+          ],
+          [
+            2811,
+            false,
+            "decl_doc"
+          ],
+          [
+            2815,
+            false,
+            "decl_doc"
+          ],
+          [
+            2818,
+            false,
+            "decl_doc"
+          ],
+          [
+            2822,
+            false,
+            "decl_doc"
+          ],
+          [
+            2837,
+            false,
+            "decl_doc"
+          ],
+          [
+            2946,
+            false,
+            "decl_doc"
+          ],
+          [
+            2955,
+            false,
+            "decl_doc"
+          ],
+          [
+            3160,
+            false,
+            "decl_doc"
+          ],
+          [
+            3386,
+            false,
+            "mod_doc"
+          ],
+          [
+            3387,
+            false,
+            "decl_doc"
+          ],
+          [
+            3392,
+            false,
+            "decl_doc"
+          ],
+          [
+            3393,
+            false,
+            "decl_doc"
+          ],
+          [
+            3409,
+            false,
+            "decl_doc"
+          ],
+          [
+            3421,
+            false,
+            "decl_doc"
+          ],
+          [
+            3431,
+            false,
+            "decl_doc"
+          ],
+          [
+            3440,
+            false,
+            "decl_doc"
+          ],
+          [
+            3454,
+            false,
+            "decl_doc"
+          ],
+          [
+            3904,
+            false,
+            "decl_doc"
+          ],
+          [
+            3974,
+            false,
+            "decl_doc"
+          ],
+          [
+            4021,
+            false,
+            "decl_doc"
+          ],
+          [
+            4120,
+            false,
+            "decl_doc"
+          ],
+          [
+            4145,
+            false,
+            "decl_doc"
+          ],
+          [
+            4376,
+            false,
+            "decl_doc"
+          ],
+          [
+            4477,
+            false,
+            "decl_doc"
+          ],
+          [
+            4556,
+            false,
+            "decl_doc"
+          ],
+          [
+            4651,
+            false,
+            "decl_doc"
+          ],
+          [
+            4661,
+            false,
+            "mod_doc"
+          ],
+          [
+            4662,
+            false,
+            "decl_doc"
+          ],
+          [
+            4665,
+            false,
+            "decl_doc"
+          ],
+          [
+            4674,
+            false,
+            "decl_doc"
+          ],
+          [
+            4696,
+            false,
+            "decl_doc"
+          ],
+          [
+            4707,
+            false,
+            "decl_doc"
+          ],
+          [
+            4723,
+            false,
+            "decl_doc"
+          ],
+          [
+            4897,
+            false,
+            "decl_doc"
+          ],
+          [
+            5079,
+            false,
+            "decl_doc"
+          ],
+          [
+            5087,
+            false,
+            "decl_doc"
+          ],
+          [
+            5093,
+            false,
+            "decl_doc"
+          ],
+          [
+            5109,
+            false,
+            "decl_doc"
+          ],
+          [
+            5125,
+            false,
+            "mod_doc"
+          ],
+          [
+            5126,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/Basic.lean": {
+        "code_sha256": "ee41759998f1848fa881f4461c907702f2d58850ed870612d034eac6bec35d19",
+        "code_lines": 626,
+        "doc_slots": [
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            19,
+            false,
+            "mod_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            47,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "mod_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            79,
+            false,
+            "decl_doc"
+          ],
+          [
+            86,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            126,
+            false,
+            "decl_doc"
+          ],
+          [
+            147,
+            false,
+            "decl_doc"
+          ],
+          [
+            167,
+            false,
+            "decl_doc"
+          ],
+          [
+            169,
+            false,
+            "decl_doc"
+          ],
+          [
+            188,
+            false,
+            "decl_doc"
+          ],
+          [
+            198,
+            false,
+            "decl_doc"
+          ],
+          [
+            220,
+            false,
+            "decl_doc"
+          ],
+          [
+            247,
+            false,
+            "mod_doc"
+          ],
+          [
+            249,
+            false,
+            "decl_doc"
+          ],
+          [
+            251,
+            false,
+            "decl_doc"
+          ],
+          [
+            253,
+            false,
+            "decl_doc"
+          ],
+          [
+            255,
+            false,
+            "decl_doc"
+          ],
+          [
+            292,
+            false,
+            "decl_doc"
+          ],
+          [
+            330,
+            false,
+            "decl_doc"
+          ],
+          [
+            436,
+            false,
+            "decl_doc"
+          ],
+          [
+            477,
+            false,
+            "mod_doc"
+          ],
+          [
+            480,
+            false,
+            "decl_doc"
+          ],
+          [
+            483,
+            false,
+            "decl_doc"
+          ],
+          [
+            507,
+            false,
+            "decl_doc"
+          ],
+          [
+            509,
+            false,
+            "decl_doc"
+          ],
+          [
+            511,
+            false,
+            "decl_doc"
+          ],
+          [
+            537,
+            false,
+            "decl_doc"
+          ],
+          [
+            562,
+            false,
+            "decl_doc"
+          ],
+          [
+            565,
+            false,
+            "decl_doc"
+          ],
+          [
+            567,
+            false,
+            "decl_doc"
+          ],
+          [
+            576,
+            false,
+            "decl_doc"
+          ],
+          [
+            587,
+            false,
+            "decl_doc"
+          ],
+          [
+            589,
+            false,
+            "decl_doc"
+          ],
+          [
+            617,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/ChordalBaseTree.lean": {
+        "code_sha256": "6356678de5ab4784dc219a125297349b0628ef7c3cd3c1fc3bee081f6cb6d39f",
+        "code_lines": 2878,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            94,
+            false,
+            "decl_doc"
+          ],
+          [
+            106,
+            false,
+            "decl_doc"
+          ],
+          [
+            127,
+            false,
+            "decl_doc"
+          ],
+          [
+            180,
+            false,
+            "decl_doc"
+          ],
+          [
+            184,
+            false,
+            "decl_doc"
+          ],
+          [
+            243,
+            false,
+            "decl_doc"
+          ],
+          [
+            261,
+            false,
+            "mod_doc"
+          ],
+          [
+            262,
+            false,
+            "decl_doc"
+          ],
+          [
+            269,
+            false,
+            "decl_doc"
+          ],
+          [
+            272,
+            false,
+            "decl_doc"
+          ],
+          [
+            310,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "decl_doc"
+          ],
+          [
+            330,
+            false,
+            "decl_doc"
+          ],
+          [
+            668,
+            false,
+            "decl_doc"
+          ],
+          [
+            855,
+            false,
+            "decl_doc"
+          ],
+          [
+            862,
+            false,
+            "mod_doc"
+          ],
+          [
+            863,
+            false,
+            "decl_doc"
+          ],
+          [
+            873,
+            false,
+            "decl_doc"
+          ],
+          [
+            1124,
+            false,
+            "decl_doc"
+          ],
+          [
+            1143,
+            false,
+            "decl_doc"
+          ],
+          [
+            1146,
+            false,
+            "decl_doc"
+          ],
+          [
+            1149,
+            false,
+            "decl_doc"
+          ],
+          [
+            1152,
+            false,
+            "decl_doc"
+          ],
+          [
+            1155,
+            false,
+            "decl_doc"
+          ],
+          [
+            1169,
+            false,
+            "decl_doc"
+          ],
+          [
+            1203,
+            false,
+            "decl_doc"
+          ],
+          [
+            1230,
+            false,
+            "decl_doc"
+          ],
+          [
+            1245,
+            false,
+            "decl_doc"
+          ],
+          [
+            1263,
+            false,
+            "decl_doc"
+          ],
+          [
+            1845,
+            false,
+            "mod_doc"
+          ],
+          [
+            1846,
+            false,
+            "decl_doc"
+          ],
+          [
+            1858,
+            false,
+            "decl_doc"
+          ],
+          [
+            1862,
+            false,
+            "decl_doc"
+          ],
+          [
+            1864,
+            false,
+            "decl_doc"
+          ],
+          [
+            1872,
+            false,
+            "decl_doc"
+          ],
+          [
+            1880,
+            false,
+            "decl_doc"
+          ],
+          [
+            2035,
+            false,
+            "decl_doc"
+          ],
+          [
+            2045,
+            false,
+            "decl_doc"
+          ],
+          [
+            2057,
+            false,
+            "decl_doc"
+          ],
+          [
+            2063,
+            false,
+            "decl_doc"
+          ],
+          [
+            2072,
+            false,
+            "decl_doc"
+          ],
+          [
+            2087,
+            false,
+            "decl_doc"
+          ],
+          [
+            2108,
+            false,
+            "mod_doc"
+          ],
+          [
+            2109,
+            false,
+            "decl_doc"
+          ],
+          [
+            2236,
+            false,
+            "decl_doc"
+          ],
+          [
+            2286,
+            false,
+            "decl_doc"
+          ],
+          [
+            2467,
+            false,
+            "decl_doc"
+          ],
+          [
+            2807,
+            false,
+            "decl_doc"
+          ],
+          [
+            2840,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/ChordalExamples.lean": {
+        "code_sha256": "c7338801aef65dcf1b25c824237c3f7417a726e6e0815c4cdf94eb367f5a9e5c",
+        "code_lines": 2685,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            186,
+            false,
+            "decl_doc"
+          ],
+          [
+            434,
+            false,
+            "mod_doc"
+          ],
+          [
+            435,
+            false,
+            "decl_doc"
+          ],
+          [
+            439,
+            false,
+            "decl_doc"
+          ],
+          [
+            459,
+            false,
+            "decl_doc"
+          ],
+          [
+            465,
+            false,
+            "decl_doc"
+          ],
+          [
+            483,
+            false,
+            "decl_doc"
+          ],
+          [
+            495,
+            false,
+            "decl_doc"
+          ],
+          [
+            510,
+            false,
+            "decl_doc"
+          ],
+          [
+            522,
+            false,
+            "decl_doc"
+          ],
+          [
+            533,
+            false,
+            "decl_doc"
+          ],
+          [
+            883,
+            false,
+            "decl_doc"
+          ],
+          [
+            1380,
+            false,
+            "decl_doc"
+          ],
+          [
+            1832,
+            false,
+            "decl_doc"
+          ],
+          [
+            1845,
+            false,
+            "decl_doc"
+          ],
+          [
+            2153,
+            false,
+            "decl_doc"
+          ],
+          [
+            2398,
+            false,
+            "decl_doc"
+          ],
+          [
+            2418,
+            false,
+            "decl_doc"
+          ],
+          [
+            2433,
+            false,
+            "decl_doc"
+          ],
+          [
+            2656,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/ChordalLeafage.lean": {
+        "code_sha256": "8016983aeeb42214684494fb8a5c547a5a5636ea93a681799e9a35bb33e7835f",
+        "code_lines": 1995,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            36,
+            false,
+            "decl_doc"
+          ],
+          [
+            97,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "mod_doc"
+          ],
+          [
+            140,
+            false,
+            "decl_doc"
+          ],
+          [
+            693,
+            false,
+            "decl_doc"
+          ],
+          [
+            738,
+            false,
+            "mod_doc"
+          ],
+          [
+            740,
+            false,
+            "decl_doc"
+          ],
+          [
+            939,
+            false,
+            "decl_doc"
+          ],
+          [
+            1217,
+            false,
+            "decl_doc"
+          ],
+          [
+            1244,
+            false,
+            "decl_doc"
+          ],
+          [
+            1259,
+            false,
+            "decl_doc"
+          ],
+          [
+            1262,
+            false,
+            "decl_doc"
+          ],
+          [
+            1300,
+            false,
+            "decl_doc"
+          ],
+          [
+            1320,
+            false,
+            "decl_doc"
+          ],
+          [
+            1432,
+            false,
+            "decl_doc"
+          ],
+          [
+            1458,
+            false,
+            "decl_doc"
+          ],
+          [
+            1485,
+            false,
+            "decl_doc"
+          ],
+          [
+            1679,
+            false,
+            "mod_doc"
+          ],
+          [
+            1681,
+            false,
+            "decl_doc"
+          ],
+          [
+            1800,
+            false,
+            "decl_doc"
+          ],
+          [
+            1958,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/ChordalTraceable.lean": {
+        "code_sha256": "82fe7615a5c86805bd569e98b891d23e05ae5154f58668f757abad029a3ba13d",
+        "code_lines": 2646,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "mod_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            165,
+            false,
+            "decl_doc"
+          ],
+          [
+            281,
+            false,
+            "decl_doc"
+          ],
+          [
+            1281,
+            false,
+            "mod_doc"
+          ],
+          [
+            1283,
+            false,
+            "decl_doc"
+          ],
+          [
+            1833,
+            false,
+            "mod_doc"
+          ],
+          [
+            1836,
+            false,
+            "decl_doc"
+          ],
+          [
+            2519,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/LeafageHamiltonicity.lean": {
+        "code_sha256": "b93bc71b4e39e7f9a6a15a5ec4a548f5d4543d3f41d943da4660f52ceeee629c",
+        "code_lines": 649,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            73,
+            false,
+            "decl_doc"
+          ],
+          [
+            84,
+            false,
+            "decl_doc"
+          ],
+          [
+            98,
+            false,
+            "decl_doc"
+          ],
+          [
+            116,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "mod_doc"
+          ],
+          [
+            137,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            159,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            189,
+            false,
+            "decl_doc"
+          ],
+          [
+            191,
+            false,
+            "decl_doc"
+          ],
+          [
+            196,
+            false,
+            "decl_doc"
+          ],
+          [
+            389,
+            false,
+            "mod_doc"
+          ],
+          [
+            391,
+            false,
+            "decl_doc"
+          ],
+          [
+            409,
+            false,
+            "decl_doc"
+          ],
+          [
+            437,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "decl_doc"
+          ],
+          [
+            476,
+            false,
+            "decl_doc"
+          ],
+          [
+            485,
+            false,
+            "decl_doc"
+          ],
+          [
+            531,
+            false,
+            "decl_doc"
+          ],
+          [
+            546,
+            false,
+            "decl_doc"
+          ],
+          [
+            556,
+            false,
+            "decl_doc"
+          ],
+          [
+            603,
+            false,
+            "mod_doc"
+          ],
+          [
+            604,
+            false,
+            "decl_doc"
+          ],
+          [
+            610,
+            false,
+            "decl_doc"
+          ],
+          [
+            614,
+            false,
+            "decl_doc"
+          ],
+          [
+            616,
+            false,
+            "decl_doc"
+          ],
+          [
+            637,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/PaperDraft1.lean": {
+        "code_sha256": "7eab51f787e9ba54cd24cfb8740e09db7e35f47aacff1efa9db00537838b3cec",
+        "code_lines": 791,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            225,
+            false,
+            "decl_doc"
+          ],
+          [
+            234,
+            false,
+            "decl_doc"
+          ],
+          [
+            346,
+            false,
+            "decl_doc"
+          ],
+          [
+            512,
+            false,
+            "decl_doc"
+          ],
+          [
+            694,
+            false,
+            "decl_doc"
+          ],
+          [
+            707,
+            false,
+            "decl_doc"
+          ],
+          [
+            725,
+            false,
+            "decl_doc"
+          ],
+          [
+            735,
+            false,
+            "decl_doc"
+          ],
+          [
+            740,
+            false,
+            "decl_doc"
+          ],
+          [
+            756,
+            false,
+            "decl_doc"
+          ],
+          [
+            764,
+            false,
+            "decl_doc"
+          ],
+          [
+            767,
+            false,
+            "decl_doc"
+          ],
+          [
+            781,
+            false,
+            "decl_doc"
+          ],
+          [
+            786,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/SEPPhaseTransition.lean": {
+        "code_sha256": "a07448b1789547d2eb8d134ad48dd0388e2914f50e51feaa3decf13582132c1b",
+        "code_lines": 2703,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            96,
+            false,
+            "mod_doc"
+          ],
+          [
+            97,
+            false,
+            "decl_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            127,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "decl_doc"
+          ],
+          [
+            303,
+            false,
+            "mod_doc"
+          ],
+          [
+            304,
+            false,
+            "decl_doc"
+          ],
+          [
+            317,
+            false,
+            "decl_doc"
+          ],
+          [
+            330,
+            false,
+            "decl_doc"
+          ],
+          [
+            351,
+            false,
+            "decl_doc"
+          ],
+          [
+            591,
+            false,
+            "decl_doc"
+          ],
+          [
+            603,
+            false,
+            "decl_doc"
+          ],
+          [
+            608,
+            false,
+            "decl_doc"
+          ],
+          [
+            616,
+            false,
+            "mod_doc"
+          ],
+          [
+            617,
+            false,
+            "decl_doc"
+          ],
+          [
+            619,
+            false,
+            "decl_doc"
+          ],
+          [
+            625,
+            false,
+            "decl_doc"
+          ],
+          [
+            646,
+            false,
+            "decl_doc"
+          ],
+          [
+            649,
+            false,
+            "decl_doc"
+          ],
+          [
+            652,
+            false,
+            "decl_doc"
+          ],
+          [
+            655,
+            false,
+            "decl_doc"
+          ],
+          [
+            708,
+            false,
+            "decl_doc"
+          ],
+          [
+            709,
+            false,
+            "decl_doc"
+          ],
+          [
+            778,
+            false,
+            "decl_doc"
+          ],
+          [
+            1414,
+            false,
+            "decl_doc"
+          ],
+          [
+            1943,
+            false,
+            "decl_doc"
+          ],
+          [
+            1951,
+            false,
+            "decl_doc"
+          ],
+          [
+            1971,
+            false,
+            "mod_doc"
+          ],
+          [
+            1972,
+            false,
+            "decl_doc"
+          ],
+          [
+            1974,
+            false,
+            "decl_doc"
+          ],
+          [
+            1991,
+            false,
+            "decl_doc"
+          ],
+          [
+            2073,
+            false,
+            "decl_doc"
+          ],
+          [
+            2118,
+            false,
+            "decl_doc"
+          ],
+          [
+            2120,
+            false,
+            "decl_doc"
+          ],
+          [
+            2689,
+            false,
+            "mod_doc"
+          ],
+          [
+            2690,
+            false,
+            "decl_doc"
+          ],
+          [
+            2691,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/SmallOrderCensus.lean": {
+        "code_sha256": "004032a2ab0f064727911b3c566ba0a7af1745957bc2eb24fd3a0873455d49d4",
+        "code_lines": 4228,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            56,
+            false,
+            "decl_doc"
+          ],
+          [
+            79,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            118,
+            false,
+            "decl_doc"
+          ],
+          [
+            134,
+            false,
+            "decl_doc"
+          ],
+          [
+            567,
+            false,
+            "decl_doc"
+          ],
+          [
+            572,
+            false,
+            "decl_doc"
+          ],
+          [
+            595,
+            false,
+            "decl_doc"
+          ],
+          [
+            730,
+            false,
+            "mod_doc"
+          ],
+          [
+            732,
+            false,
+            "decl_doc"
+          ],
+          [
+            734,
+            false,
+            "decl_doc"
+          ],
+          [
+            756,
+            false,
+            "decl_doc"
+          ],
+          [
+            774,
+            false,
+            "decl_doc"
+          ],
+          [
+            796,
+            false,
+            "decl_doc"
+          ],
+          [
+            800,
+            false,
+            "decl_doc"
+          ],
+          [
+            887,
+            false,
+            "decl_doc"
+          ],
+          [
+            976,
+            false,
+            "decl_doc"
+          ],
+          [
+            1203,
+            false,
+            "decl_doc"
+          ],
+          [
+            1283,
+            false,
+            "decl_doc"
+          ],
+          [
+            1522,
+            false,
+            "decl_doc"
+          ],
+          [
+            1604,
+            false,
+            "mod_doc"
+          ],
+          [
+            1606,
+            false,
+            "decl_doc"
+          ],
+          [
+            1633,
+            false,
+            "decl_doc"
+          ],
+          [
+            1645,
+            false,
+            "decl_doc"
+          ],
+          [
+            1670,
+            false,
+            "decl_doc"
+          ],
+          [
+            1692,
+            false,
+            "decl_doc"
+          ],
+          [
+            1937,
+            false,
+            "mod_doc"
+          ],
+          [
+            1937,
+            false,
+            "decl_doc"
+          ],
+          [
+            1940,
+            false,
+            "decl_doc"
+          ],
+          [
+            1972,
+            false,
+            "decl_doc"
+          ],
+          [
+            2018,
+            false,
+            "decl_doc"
+          ],
+          [
+            2069,
+            false,
+            "decl_doc"
+          ],
+          [
+            2132,
+            false,
+            "decl_doc"
+          ],
+          [
+            2165,
+            false,
+            "decl_doc"
+          ],
+          [
+            2240,
+            false,
+            "decl_doc"
+          ],
+          [
+            2277,
+            false,
+            "decl_doc"
+          ],
+          [
+            3651,
+            false,
+            "decl_doc"
+          ],
+          [
+            3669,
+            false,
+            "mod_doc"
+          ],
+          [
+            3670,
+            false,
+            "decl_doc"
+          ],
+          [
+            3672,
+            false,
+            "decl_doc"
+          ],
+          [
+            3674,
+            false,
+            "decl_doc"
+          ],
+          [
+            3677,
+            false,
+            "decl_doc"
+          ],
+          [
+            3680,
+            false,
+            "decl_doc"
+          ],
+          [
+            3686,
+            false,
+            "decl_doc"
+          ],
+          [
+            3688,
+            false,
+            "decl_doc"
+          ],
+          [
+            3972,
+            false,
+            "decl_doc"
+          ],
+          [
+            4147,
+            false,
+            "decl_doc"
+          ],
+          [
+            4196,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/SplitAndExtremals.lean": {
+        "code_sha256": "c0bb70fd669fb28b3a92bac78166c51c75550eb16d74fcee07d9c80c4db51dfb",
+        "code_lines": 1574,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            64,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            191,
+            false,
+            "decl_doc"
+          ],
+          [
+            341,
+            false,
+            "mod_doc"
+          ],
+          [
+            341,
+            false,
+            "decl_doc"
+          ],
+          [
+            345,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            469,
+            false,
+            "decl_doc"
+          ],
+          [
+            474,
+            false,
+            "decl_doc"
+          ],
+          [
+            480,
+            false,
+            "mod_doc"
+          ],
+          [
+            480,
+            false,
+            "decl_doc"
+          ],
+          [
+            513,
+            false,
+            "decl_doc"
+          ],
+          [
+            518,
+            false,
+            "decl_doc"
+          ],
+          [
+            569,
+            false,
+            "decl_doc"
+          ],
+          [
+            947,
+            false,
+            "decl_doc"
+          ],
+          [
+            962,
+            false,
+            "decl_doc"
+          ],
+          [
+            977,
+            false,
+            "mod_doc"
+          ],
+          [
+            978,
+            false,
+            "decl_doc"
+          ],
+          [
+            986,
+            false,
+            "decl_doc"
+          ],
+          [
+            988,
+            false,
+            "decl_doc"
+          ],
+          [
+            1129,
+            false,
+            "decl_doc"
+          ],
+          [
+            1166,
+            false,
+            "mod_doc"
+          ],
+          [
+            1167,
+            false,
+            "decl_doc"
+          ],
+          [
+            1173,
+            false,
+            "decl_doc"
+          ],
+          [
+            1177,
+            false,
+            "decl_doc"
+          ],
+          [
+            1180,
+            false,
+            "decl_doc"
+          ],
+          [
+            1186,
+            false,
+            "decl_doc"
+          ],
+          [
+            1320,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "ChvatalToughness/VerifyDraft2.lean": {
+        "code_sha256": "aaa665da5d61ba3009940e8a86d0401d709673f091052e33ce4e048b782f8565",
+        "code_lines": 404,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "ChvatalToughness.numComponents",
+      "role": "core",
+      "prose_ref": "c(H) (Section 1)",
+      "note": "The number of components."
+    },
+    {
+      "name": "ChvatalToughness.compAfterDelete",
+      "role": "core",
+      "prose_ref": "c(G - S) (Section 1)",
+      "note": "The number of components of G - S."
+    },
+    {
+      "name": "ChvatalToughness.IsSeparatingSet",
+      "role": "core",
+      "prose_ref": "Separating sets (Section 1)",
+      "note": "S is separating: c(G - S) is at least 2."
+    },
+    {
+      "name": "ChvatalToughness.IsTough",
+      "role": "core",
+      "prose_ref": "Toughness (Section 1)",
+      "note": "G is t-tough: t c(G - S) <= |S| for every separating set S."
+    },
+    {
+      "name": "ChvatalToughness.HasHamiltonianPathBetween",
+      "role": "core",
+      "prose_ref": "Hamilton paths (Section 2)",
+      "note": "A Hamilton path with given ends."
+    },
+    {
+      "name": "ChvatalToughness.crosses",
+      "role": "core",
+      "prose_ref": "Cuts (Section 1)",
+      "note": "The edge lies in the cut of U."
+    },
+    {
+      "name": "ChvatalToughness.cutWeight",
+      "role": "core",
+      "prose_ref": "Cuts (Section 1)",
+      "note": "The weight of the cut of U."
+    },
+    {
+      "name": "ChvatalToughness.fracDeg",
+      "role": "core",
+      "prose_ref": "Fractional Hamilton cycles (Section 1)",
+      "note": "The total weight at a vertex."
+    },
+    {
+      "name": "ChvatalToughness.totalWeight",
+      "role": "core",
+      "prose_ref": "Subtour program (Section 1)",
+      "note": "The total weight."
+    },
+    {
+      "name": "ChvatalToughness.IsUnboundedSEP",
+      "role": "core",
+      "prose_ref": "Subtour program (Section 2)",
+      "note": "Feasible points: x >= 0 and every cut has weight at least 2."
+    },
+    {
+      "name": "ChvatalToughness.IsBoundedSEP",
+      "role": "core",
+      "prose_ref": "Subtour program (Section 2)",
+      "note": "Feasible points with x <= 1."
+    },
+    {
+      "name": "ChvatalToughness.IsSEPPolytope",
+      "role": "core",
+      "prose_ref": "Fractional Hamilton cycles (Section 1)",
+      "note": "A fractional Hamilton cycle."
+    },
+    {
+      "name": "ChvatalToughness.leafCount",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The number of leaves."
+    },
+    {
+      "name": "ChvatalToughness.branchCount",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The number of branch vertices."
+    },
+    {
+      "name": "ChvatalToughness.edgeSubsetDeg",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The number of edges of B at a vertex."
+    },
+    {
+      "name": "ChvatalToughness.leafIncidence",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "lambda, the number of pairs (leaf, edge of B at it)."
+    },
+    {
+      "name": "ChvatalToughness.activeCompCount",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The number r of active components."
+    },
+    {
+      "name": "ChvatalToughness.inactiveCompCount",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The number s of inactive components."
+    },
+    {
+      "name": "ChvatalToughness.IsEdgeMatching",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "Distinct edges share no vertex."
+    },
+    {
+      "name": "ChvatalToughness.ValidGrayMatching",
+      "role": "core",
+      "prose_ref": "Trees (Section 2)",
+      "note": "The gray edges: a matching with ends of degree 2."
+    },
+    {
+      "name": "ChvatalToughness.omegaPrime",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "omega'(S), the number of components without a port."
+    },
+    {
+      "name": "ChvatalToughness.BBVInteriorCutCond",
+      "role": "core",
+      "prose_ref": "Proposition on the gadget L",
+      "note": "|S| >= 2 omega'(S) whenever omega'(S) >= 1."
+    },
+    {
+      "name": "ChvatalToughness.bbvGadgetM",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "The gadget M."
+    },
+    {
+      "name": "ChvatalToughness.bbvGadgetMEdges",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "The 12 edges of M."
+    },
+    {
+      "name": "ChvatalToughness.bbvGadgetL",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "The gadget L."
+    },
+    {
+      "name": "ChvatalToughness.GenBBVVert",
+      "role": "core",
+      "prose_ref": "Two-port graphs (Section 1)",
+      "note": "The vertex type: K, C and the sets W_i."
+    },
+    {
+      "name": "ChvatalToughness.LocalGadgetVert",
+      "role": "core",
+      "prose_ref": "Two-port graphs (Section 1)",
+      "note": "The vertex type of a gadget: two ports and W_i."
+    },
+    {
+      "name": "ChvatalToughness.localToGen",
+      "role": "core",
+      "prose_ref": "Two-port graphs (Section 1)",
+      "note": "The inclusion of a gadget."
+    },
+    {
+      "name": "ChvatalToughness.localGadgetGraph",
+      "role": "core",
+      "prose_ref": "Two-port graphs (Section 1)",
+      "note": "The gadget H_i."
+    },
+    {
+      "name": "ChvatalToughness.IsGenBBVGraph",
+      "role": "core",
+      "prose_ref": "Two-port graphs (Section 1)",
+      "note": "The definition of a two-port graph."
+    },
+    {
+      "name": "ChvatalToughness.BBVLVert",
+      "role": "core",
+      "prose_ref": "G(L; l, m) (Section 1)",
+      "note": "The vertex type of G(L; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.bbvLAdj",
+      "role": "core",
+      "prose_ref": "G(L; l, m) (Section 1)",
+      "note": "Adjacency in G(L; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.bbvLGraph",
+      "role": "core",
+      "prose_ref": "G(L; l, m) (Section 1)",
+      "note": "The graph G(L; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.ChordalBBVVert",
+      "role": "core",
+      "prose_ref": "G(M; l, m) (Section 1)",
+      "note": "The vertex type of G(M; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.chordalBBVAdj",
+      "role": "core",
+      "prose_ref": "G(M; l, m) (Section 1)",
+      "note": "Adjacency in G(M; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.ChordalBBV",
+      "role": "core",
+      "prose_ref": "G(M; l, m) (Section 1)",
+      "note": "The graph G(M; l, m)."
+    },
+    {
+      "name": "ChvatalToughness.HasPerfectEliminationOrdering",
+      "role": "core",
+      "prose_ref": "Chordality (Section 2)",
+      "note": "An ordering in which the later neighbors are pairwise adjacent."
+    },
+    {
+      "name": "ChvatalToughness.ChvatalSplitVert",
+      "role": "core",
+      "prose_ref": "Split graphs (Section 1)",
+      "note": "The vertex type of Sp_l."
+    },
+    {
+      "name": "ChvatalToughness.chvatalSplitAdj",
+      "role": "core",
+      "prose_ref": "Split graphs (Section 1)",
+      "note": "Adjacency in Sp_l."
+    },
+    {
+      "name": "ChvatalToughness.ChvatalSplit",
+      "role": "core",
+      "prose_ref": "Split graphs (Section 1)",
+      "note": "The graph Sp_l."
+    },
+    {
+      "name": "ChvatalToughness.petersenGraph",
+      "role": "core",
+      "prose_ref": "Petersen graph (Section 3)",
+      "note": "The Petersen graph."
+    },
+    {
+      "name": "ChvatalToughness.petersenEdges",
+      "role": "core",
+      "prose_ref": "Petersen graph (Section 3)",
+      "note": "The 15 edges of the Petersen graph."
+    },
+    {
+      "name": "ChvatalToughness.bbvGadgetLEdges",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "The 12 edges of L."
+    },
+    {
+      "name": "ChvatalToughness.edgeListAdjBool",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "Adjacency read from a list of edges."
+    },
+    {
+      "name": "ChvatalToughness.graphOfEdgeList",
+      "role": "core",
+      "prose_ref": "Gadgets (Section 2)",
+      "note": "The graph with a given list of edges."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Base tree extracted from a reduced tree representation of a non-complete chordal graph."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.E_black",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Set of black (non-gray) edges of the base tree."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.E_gray",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Set of gray edges of the base tree."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.U",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Active vertex set U of the base tree."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.existsUnique_grayOwner",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Existence and uniqueness of the private vertex owning each gray edge."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.grayOwner",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Unique private vertex i_e associated to a gray edge e."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.hypergraphSystem",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Tree-structured hypergraph system (A_e) induced by a base tree."
+    },
+    {
+      "name": "ChvatalToughness.HasHamiltonianPath",
+      "role": "core",
+      "prose_ref": "Hamilton paths (Section 2)",
+      "note": "Existence of a Hamilton path between some pair of vertices."
+    },
+    {
+      "name": "ChvatalToughness.HasMatchingOfSize",
+      "role": "core",
+      "prose_ref": "Tree hypergraph systems (Section 3)",
+      "note": "Existence of a matching of given size in a finite set of hyperedges."
+    },
+    {
+      "name": "ChvatalToughness.HasQSDR",
+      "role": "core",
+      "prose_ref": "Tree hypergraph systems (Section 3)",
+      "note": "Existence of a q-system of distinct representatives for a tree hypergraph system."
+    },
+    {
+      "name": "ChvatalToughness.HuangTheorem1_1",
+      "role": "core",
+      "prose_ref": "Huang Theorem 1.1 (Section 3)",
+      "note": "Atomic external hypothesis quoting Theorem 1.1 of X. Huang's unrefereed preprint (arXiv:2608.10193v2)."
+    },
+    {
+      "name": "ChvatalToughness.HybridGraph",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "The chordal non-Hamiltonian graph H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.HybridHostTree",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "Host tree witnessing leafage 2a + b for H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.HybridTreeVert",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "Vertex type of the host tree of H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.HybridVert",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "Vertex type of H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.IsHamiltonConnected",
+      "role": "core",
+      "prose_ref": "Hamilton-connected graphs (Section 1)",
+      "note": "Every pair of distinct vertices is joined by a Hamilton path."
+    },
+    {
+      "name": "ChvatalToughness.IsIndepFinset",
+      "role": "core",
+      "prose_ref": "Independent sets (Section 2)",
+      "note": "A finite set of pairwise nonadjacent vertices."
+    },
+    {
+      "name": "ChvatalToughness.TreeHypergraphSystem",
+      "role": "core",
+      "prose_ref": "Tree hypergraph systems (Section 3)",
+      "note": "Tree-structured hypergraph system over a finite tree."
+    },
+    {
+      "name": "ChvatalToughness.TreeHypergraphSystem.unionEdges",
+      "role": "core",
+      "prose_ref": "Tree hypergraph systems (Section 3)",
+      "note": "Union of hyperedge sets A_e over a subset X of tree edges."
+    },
+    {
+      "name": "ChvatalToughness.TreeRep",
+      "role": "core",
+      "prose_ref": "Tree representations (Section 2)",
+      "note": "Chordal tree representation assigning a connected subtree to each vertex."
+    },
+    {
+      "name": "ChvatalToughness.TreeRep.bag",
+      "role": "core",
+      "prose_ref": "Tree representations (Section 2)",
+      "note": "Vertex bag at a node of a tree representation."
+    },
+    {
+      "name": "ChvatalToughness.hybridAdj",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "Adjacency relation of H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.hybridTableRow",
+      "role": "core",
+      "prose_ref": "Table of hybrid examples (Section 3)",
+      "note": "Parameters, order, and maximum toughness for 3 <= L <= 14."
+    },
+    {
+      "name": "ChvatalToughness.hybridTreeAdj",
+      "role": "core",
+      "prose_ref": "Hybrid graphs H(l, a, b) (Section 3)",
+      "note": "Adjacency relation of the host tree of H(l, a, b)."
+    },
+    {
+      "name": "ChvatalToughness.sharpBranchOf",
+      "role": "core",
+      "prose_ref": "Sharp discharging tree (Section 3)",
+      "note": "Branch vertex attachment map for the sharp discharging tree."
+    },
+    {
+      "name": "ChvatalToughness.sharpTree",
+      "role": "core",
+      "prose_ref": "Sharp discharging tree (Section 3)",
+      "note": "Explicit (4L - 2)-vertex tree attaining equality in the discharging theorem."
+    },
+    {
+      "name": "ChvatalToughness.sharpTreeAdj",
+      "role": "core",
+      "prose_ref": "Sharp discharging tree (Section 3)",
+      "note": "Adjacency relation of the sharp discharging tree."
+    },
+    {
+      "name": "ChvatalToughness.BaseTree.hyperEdges",
+      "role": "core",
+      "prose_ref": "Base trees (Section 3)",
+      "note": "Hyperedge set A_e assigned to a tree edge e of the base tree."
+    }
+  ],
+  "sanity_witnesses": [
+    {
+      "decl": "ChvatalToughness.sanity_gadgetL_edges",
+      "expected_equality": "bbvGadgetL.edgeFinset.card = 12",
+      "description": "The gadget L has 12 edges."
+    },
+    {
+      "decl": "ChvatalToughness.sanity_gadgetM_edges",
+      "expected_equality": "bbvGadgetM.edgeFinset.card = 12",
+      "description": "The gadget M has 12 edges."
+    },
+    {
+      "decl": "ChvatalToughness.sanity_leafCount",
+      "expected_equality": "leafCount extremalLeafNeckTree = 4",
+      "description": "An explicit tree of the library has 4 leaves."
+    },
+    {
+      "decl": "ChvatalToughness.sanity_branchCount",
+      "expected_equality": "branchCount extremalLeafNeckTree = 2",
+      "description": "The same tree has 2 branch vertices."
+    }
+  ],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_discharge",
+      "decl": "ChvatalToughness.paper_discharge",
+      "applicability": "instantiable",
+      "assumptions_plain": "T is a tree on a finite vertex type with at least two elements, with decidable vertex equality and decidable adjacency; E_gray is a matching of edges of T whose endpoints have degree 2; B is a nonempty set of edges of T; F_gray is a subset of E_gray, each member of which shares a vertex with a member of B.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_discharge_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_leafage",
+      "decl": "ChvatalToughness.paper_leafage",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is a simple graph on a finite vertex type with at least 3 vertices, T_0 is a host tree of a tree representation TreeRep G T_0, and hHuang is the atomic hypothesis HuangTheorem1_1 (Theorem 1.1 of arXiv:2608.10193v2). Parts (ii) and (iv) quantify over rational toughness t exceeding 5 - 7/L and 5 - 5/L.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_leafage_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_trace",
+      "decl": "ChvatalToughness.paper_trace",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is a simple graph on a finite vertex type with at least 1 vertex, T_0 is a host tree of a tree representation TreeRep G T_0, and hHuang is the atomic hypothesis HuangTheorem1_1 (Theorem 1.1 of arXiv:2608.10193v2). The second case quantifies over rational toughness t exceeding 5 - 7/(L - 5) for L >= 12.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_trace_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_orders",
+      "decl": "ChvatalToughness.paper_bbv_orders",
+      "applicability": "unconditional",
+      "assumptions_plain": "A closed conjunction of four statements. The first is universal: G is any graph on K + C + (the union of the W_i) that satisfies IsGenBBVGraph: l >= 1, |C| >= 2, m >= 2l + 1, every W_i nonempty, two distinct ports per gadget, no edges between different W_i, no edges from W_i to C other than to its ports, and no Hamilton path between the ports in the gadget. The three order bounds respectively assume 3/2-toughness, 2-toughness, and t-toughness for a rational t > 2. The other three are statements about the fixed graphs G(L; 1, 3), G(L; 2, 5) and G(L; 3, 7): their orders 25, 42 and 59, non-Hamiltonicity, and that they are 3/2-tough, 2-tough and 31/15-tough, with 31/15 > 2.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_sepm",
+      "decl": "ChvatalToughness.paper_chordalBBV",
+      "applicability": "instantiable",
+      "assumptions_plain": "l and m are natural numbers with 1 <= l; the weight bound assumes that f is a rational feasible point of the subtour program; the non-Hamiltonicity and the equivalence assume 2l + 1 <= m.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_chordalBBV_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_frac",
+      "decl": "ChvatalToughness.paper_chordal_not_fractional",
+      "applicability": "instantiable",
+      "assumptions_plain": "eps is a rational number with 0 < eps. The conclusion chooses natural l >= 2 and m = 4l + 1, asserts an elimination ordering, and excludes a rational fractional Hamilton cycle.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_chordal_not_fractional_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_split",
+      "decl": "ChvatalToughness.paper_split",
+      "applicability": "instantiable",
+      "assumptions_plain": "l is a natural number with 1 <= l. The toughness upper bound ranges over rational t for which the graph is t-tough. The weight lower bound ranges over feasible rational weightings, and the attaining weighting is an existential witness with edge weights at most one.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_split_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_sharp",
+      "decl": "ChvatalToughness.paper_sharp_discharging",
+      "applicability": "instantiable",
+      "assumptions_plain": "L is a natural number with 3 <= L. Existentially constructs the explicit sharp tree sharpTree L hL together with valid gray matching, edge set B, and F_gray.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_sharp_discharging_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_host",
+      "decl": "ChvatalToughness.exists_reduced_treeRep",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is a simple graph on a finite vertex type with a tree representation TreeRep G T_0. Produces a reduced tree representation on Fin n with at most as many leaves and branch vertices, no adjacent bag containment, and singleton leaf subtrees when n >= 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.exists_reduced_treeRep_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_hall",
+      "decl": "ChvatalToughness.paper_lem_hall",
+      "applicability": "instantiable",
+      "assumptions_plain": "bt is a BaseTree of a non-complete chordal graph. Part (i) takes F_0 subset E(T), q >= 1 on F_0, and failure of a matching of size q(F_0) in A(F_0), producing C subset U with |C| <= q(F_0) - 1 hitting every edge of A(F_0). Part (ii) takes C subset U, black edges B and gray edges D covered by C with D disjoint from B, and proves |S| = |C| + |D| and c(G - S) >= r + |D|.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_lem_hall_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_sdr",
+      "decl": "ChvatalToughness.sdr_gives_isHamiltonian",
+      "applicability": "instantiable",
+      "assumptions_plain": "bt is a BaseTree of G with 3 <= |V(G)| and a q-SDR for q = 2 on black edges and q = 1 on gray edges; concludes G.IsHamiltonian.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.sdr_gives_isHamiltonian_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_hybrid",
+      "decl": "ChvatalToughness.paper_hybrid",
+      "applicability": "instantiable",
+      "assumptions_plain": "l >= 1 and a + b = 2l + 1 are natural numbers. Proves order l + 7a + 2b, perfect elimination ordering, non-Hamiltonicity, and exact leafage 2a + b.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_hybrid_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_hybridtau",
+      "decl": "ChvatalToughness.paper_hybridtau_all",
+      "applicability": "unconditional",
+      "assumptions_plain": "A closed conjunction certifying all 12 rows of Table tab:hybrid for 3 <= L <= 14 (parameters, order, chordality, non-Hamiltonicity, exact toughness, and strict maximality over all valid (l, a, b) with 2a + b = L) together with H(2, 4, 1) directly (order 32, leafage 9, exact toughness 3/2).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_gadget",
+      "decl": "ChvatalToughness.paper_gadget",
+      "applicability": "instantiable",
+      "assumptions_plain": "H is a simple graph on a finite vertex type with at least 3 elements, u and v are distinct vertices, and H has no Hamilton path from u to v. Vertex equality is decidable. The two existence clauses additionally assume |V(H)| <= 5 and |V(H)| <= 7, respectively, and each chooses its own vertex subset S.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_gadget_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_gadgetl",
+      "decl": "ChvatalToughness.paper_gadgetL",
+      "applicability": "unconditional",
+      "assumptions_plain": "The graph bbvGadgetL and the ports 0 and 1 are fixed. The cut clause ranges over every vertex subset S with omega'(S) >= 1.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_sepl",
+      "decl": "ChvatalToughness.paper_bbvL_sep",
+      "applicability": "instantiable",
+      "assumptions_plain": "l and m are natural numbers with 1 <= l and 2l + 1 <= m. The fractional Hamilton cycle is existentially quantified in the conclusion.",
+      "witness_status": "pending_replay",
+      "witness_decl": "ChvatalToughness.Sanity.paper_bbvL_sep_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_petersen",
+      "decl": "ChvatalToughness.paper_petersen",
+      "applicability": "unconditional",
+      "assumptions_plain": "A closed statement about one fixed graph; there are no external parameters and no witness to supply. The arrow in Sym2 (Fin 10) -> Q belongs to the type of the existentially quantified weighting. The upper bound ranges over rational t for which the Petersen graph is t-tough, and the fractional Hamilton cycle is existential.",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "ChvatalToughness.paper_bbv_orders",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The toughness bounds 3/2 in IsTough G (3 / 2) have type Rat, the type of the second argument of IsTough; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_bbv_orders",
+      "trap": "nat_div",
+      "operand_key": "/ 15",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "31 / 15 is the rational toughness argument of IsTough and is compared in Rat; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_chordalBBV",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "29 * (m : Rat) / 4 is a rational number because m is cast to Rat; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_chordal_not_fractional",
+      "trap": "nat_div",
+      "operand_key": "/ 8",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "13 / 8 - eps is the rational toughness argument of IsTough; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_chordal_not_fractional",
+      "trap": "nat_sub",
+      "operand_key": "- ε",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "eps has type Rat, so the subtraction is ordinary; a negative value makes the toughness clause weaker, not vacuous for small eps."
+    },
+    {
+      "decl": "ChvatalToughness.paper_petersen",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "4 / 3 is the rational toughness argument of IsTough; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_split",
+      "trap": "nat_div",
+      "operand_key": "/ (2 * (ℓ : ℚ) + 1)",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The expression 3 * (l : Rat) / (2 * (l : Rat) + 1) is rational because l is cast to Rat; division is exact and the denominator is positive."
+    },
+    {
+      "decl": "ChvatalToughness.paper_split",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "(5 * (l : Rat) + 2) + 1 / 2 is a rational number because l is cast to Rat; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelPetersen",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelPetersen",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelBBVGadgetM",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelBBVGadgetM",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelBBVGadgetL",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelBBVGadgetL",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelBBVLGraph",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelBBVLGraph",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelGraphOfEdgeList",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelGraphOfEdgeList",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelExtremalLeafNeckTree",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelExtremalLeafNeckTree",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelChordalBBV",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelChordalBBV",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelChvatalSplit",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelChvatalSplit",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelHerschel",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelHerschel",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for an adjacency relation. It is used to enumerate edges, degrees and cuts of concrete finite graphs and does not change the meaning of a statement."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.grayOwner",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Lean subtype binder syntax {e // e in bt.E_gray}, not division",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level token scanner matched Lean's double-slash subtype syntax {e // P e}; no division occurs."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.grayOwner",
+      "trap": "nat_div",
+      "operand_key": "/ e",
+      "guarded_obligation": "Lean subtype binder syntax {e // e in bt.E_gray}, not division",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level token scanner matched the second slash of Lean's subtype syntax {e // e in bt.E_gray}; no division occurs."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.grayOwner",
+      "trap": "classical_choose",
+      "operand_key": "Classical.choose",
+      "guarded_obligation": "unique existence proved by BaseTree.existsUnique_grayOwner",
+      "category": "intended_convention",
+      "guard_decl": "ChvatalToughness.BaseTree.existsUnique_grayOwner",
+      "disposition": "Classical.choose extracts the unique private vertex i_e in bt.I whose existence and uniqueness are proved by BaseTree.existsUnique_grayOwner."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.hypergraphSystem",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "Lean subtype binder syntax {x // ...}, not division",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level token scanner matched Lean's double-slash subtype syntax {x // P x}; no division occurs."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.hypergraphSystem",
+      "trap": "nat_div",
+      "operand_key": "/ x",
+      "guarded_obligation": "Lean subtype binder syntax {x // ...}, not division",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The source-level token scanner matched the second slash of Lean's subtype syntax {x // P x}; no division occurs."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 5",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "6 / 5 and 8 / 5 in hybridTableRow have type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "4 / 3 in hybridTableRow has type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 7",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "9 / 7 and 11 / 7 in hybridTableRow have type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "3 / 2 in hybridTableRow has type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 11",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "17 / 11 in hybridTableRow has type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.hybridTableRow",
+      "trap": "nat_div",
+      "operand_key": "/ 13",
+      "guarded_obligation": "operands of type Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "20 / 13 in hybridTableRow has type Rat (toughness component of the return tuple); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_leafage",
+      "trap": "nat_div",
+      "operand_key": "/ (leafCount T₀ : ℚ)",
+      "guarded_obligation": "operands of type Rat with leafCount T_0 >= 5 or >= 7",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "5 - 7 / (leafCount T_0 : Rat) and 5 - 5 / (leafCount T_0 : Rat) are evaluated in Rat with positive denominator (leafCount >= 7 in part (ii) and >= 5 in part (iv)); division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_sharp_discharging",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "L >= 3 so L - 2 >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: the theorem assumes 3 <= L, so L - 2 >= 1."
+    },
+    {
+      "decl": "ChvatalToughness.paper_sharp_discharging",
+      "trap": "nat_sub",
+      "operand_key": "- 6",
+      "guarded_obligation": "r = L >= 3 so 5 * r >= 15 and 4 * r + L >= 15",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: r = leafCount = L >= 3, so both 5 * r and 4 * r + L are at least 15."
+    },
+    {
+      "decl": "ChvatalToughness.paper_sharp_discharging",
+      "trap": "nat_sub",
+      "operand_key": "- 4",
+      "guarded_obligation": "r = L >= 3 so 4 * r >= 12",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: r = L >= 3, so 4 * r + s and 4 * r + b are at least 13."
+    },
+    {
+      "decl": "ChvatalToughness.paper_trace",
+      "trap": "nat_div",
+      "operand_key": "/ ((leafCount T₀ : ℚ) - 5)",
+      "guarded_obligation": "operands of type Rat with leafCount T_0 >= 12",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "5 - 7 / ((leafCount T_0 : Rat) - 5) is evaluated in Rat under the hypothesis 12 <= leafCount T_0, so the denominator is at least 7; subtraction and division are exact."
+    },
+    {
+      "decl": "ChvatalToughness.sharpBranchOf",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "L >= 3 so L - 2 >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: sharpBranchOf takes hypothesis hL : 3 <= L, so L - 2 >= 1."
+    },
+    {
+      "decl": "ChvatalToughness.sharpBranchOf",
+      "trap": "nat_sub",
+      "operand_key": "- 3",
+      "guarded_obligation": "L >= 3 so L - 3 >= 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: sharpBranchOf takes hypothesis hL : 3 <= L, so L - 3 >= 0."
+    },
+    {
+      "decl": "ChvatalToughness.sharpBranchOf",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "k = 0 maps to branch 0 by design (0 - 1 = 0), and k >= 1 maps to min(L - 3, k - 1)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "By design both k = 0 and k = 1 attach to the first branch vertex 0 in Fin (L - 2), matching the caterpillar end-leaf construction."
+    },
+    {
+      "decl": "ChvatalToughness.sharpTree",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "L >= 3 so L - 2 >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: sharpTree takes hypothesis hL : 3 <= L, so L - 2 >= 1."
+    },
+    {
+      "decl": "ChvatalToughness.sharpTreeAdj",
+      "trap": "nat_sub",
+      "operand_key": "- 2",
+      "guarded_obligation": "L >= 3 so L - 2 >= 1",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "No truncation: sharpTreeAdj takes hypothesis hL : 3 <= L, so L - 2 >= 1."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelSharpTree",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelSharpTree",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for the adjacency relation of sharpTree; it enables finite evaluation and does not alter any statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelHybridGraph",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelHybridGraph",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for the adjacency relation of HybridGraph; it enables finite evaluation and does not alter any statement."
+    },
+    {
+      "decl": "ChvatalToughness.instDecidableRelHybridHostTree",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelHybridHostTree",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for the adjacency relation of HybridHostTree; it enables finite evaluation and does not alter any statement."
+    },
+    {
+      "decl": "ChvatalToughness.paper_lem_hall",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "sum q(e) >= 1 whenever A(F_0) has no matching of size sum q(e)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "If sum q(e) = 0 then the empty matching has size 0, contradicting the no-matching hypothesis; hence sum q(e) >= 1 and (sum q(e)) - 1 never truncates."
+    },
+    {
+      "decl": "ChvatalToughness.paper_hybridtau_all",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "guarded_obligation": "3 / 2 in Rat",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "3 / 2 is the rational toughness argument of IsTough in Rat; division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_leafage",
+      "trap": "real_div",
+      "operand_key": "(leafCount T₀ : ℚ)",
+      "guarded_obligation": "leafCount T_0 >= 5 or >= 7 (positive denominator in Rat)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "5 - 7 / (leafCount T_0 : Rat) and 5 - 5 / (leafCount T_0 : Rat) have explicit hypotheses 7 <= leafCount T_0 and 5 <= leafCount T_0, so the rational denominator is strictly positive and division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_split",
+      "trap": "real_div",
+      "operand_key": "(2 * (ℓ : ℚ) + 1)",
+      "guarded_obligation": "l >= 1 so 2*l + 1 >= 3 (positive denominator in Rat)",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The theorem assumes 1 <= l, so 2*(l : Rat) + 1 >= 3 > 0 and division in Rat is exact."
+    },
+    {
+      "decl": "ChvatalToughness.paper_trace",
+      "trap": "real_div",
+      "operand_key": "((leafCount T₀ : ℚ) - 5)",
+      "guarded_obligation": "12 <= leafCount T_0 so (leafCount T_0 : Rat) - 5 >= 7 > 0",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The theorem assumes 12 <= leafCount T_0, so the rational denominator (leafCount T_0 : Rat) - 5 is at least 7 and division is exact."
+    },
+    {
+      "decl": "ChvatalToughness.BaseTree.instDecidableRelT",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRelT",
+      "guarded_obligation": "none: decidability only",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "A decidability instance for the adjacency relation of the base tree T; it does not alter any mathematical statement."
+    }
+  ],
+  "external_artifacts": [
+    {
+      "id": "census",
+      "role": "census of non-Hamiltonian graphs, n <= 11",
+      "path": "cert/census.py",
+      "sha256": "94d11a4b77c43f749f4bec719fd07d5b00f98ba197fe7cfb8b4953c14c0bd68c",
+      "input_files": [
+        {
+          "path": "cert/nonham.c",
+          "sha256": "40aacb7a9ae1b4eb7828e352a7319d035aca842e07b5f4dae1cd4eff6fe0d54c"
+        }
+      ],
+      "discharged_hypothesis": "The largest toughness of a non-Hamiltonian graph of order n for 3 <= n <= 11, the counts of the census table, and the non-Hamiltonian graphs of toughness greater than 1.",
+      "acceptance_predicate": "The script, run with -n on an unpacked and configured source of nauty 2.8.9 (after make geng) and -b on a build folder, exits 0 and its deterministic standard output, bound by hash, ends with the line CENSUS CHECK: PASS (the measured time goes to a separate file, cert/census-time.txt). It passes only if the four numbers of every order agree with its table EXPECTED and the only non-Hamiltonian graph of toughness greater than 1 that it lists is one graph of order 10 with toughness 4/3 that is the Petersen graph.",
+      "archive_status": "regenerable_deterministic",
+      "checker_cmd": "python3 cert/census.py -n NAUTY_DIR -b BUILD_DIR -j 6",
+      "checker_stdout_path": "cert/census.out",
+      "checker_stdout_sha256": "eec3d87739c32437932789b6edbe2b946b704893ffb10df782a178f79bbef6cf",
+      "success_pattern": "CENSUS CHECK: PASS",
+      "execution_mode": "pending_replay"
+    }
+  ],
+  "claims": [
+    {
+      "id": "thm_discharge",
+      "tex_label": "thm:discharge",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let T be a tree on at least two vertices with L leaves and b branch vertices, let the gray edges be a matching of T whose edges have both endpoints of degree 2, let B be a nonempty set of edges of T and Phi a set of gray edges each of which shares a vertex with an edge of B. Let r and s be the numbers of active and inactive components of T - B, lambda the number of pairs (v, e) with v a leaf, e in B and v in e, and Q = 2|B| + |Phi|. Then r + s = |B| + 1, r >= 2, s <= r - 2, s <= b <= L - 2, Q <= 4r + s - 4 - lambda, Q <= 5r - 6, Q <= 4r + b - 4 and Q <= 4r + L - 6",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_discharge",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_leafage",
+      "tex_label": "thm:leafage",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let G be a chordal graph on at least three vertices with a tree representation whose host tree has L leaves and b branch vertices. (i) If G is 4-tough and at least one of L <= 6, b <= 4 holds, then G is Hamiltonian. (ii) If L >= 7 and tau(G) > 5 - 7/L, then G is Hamiltonian. (iii) If G is 4-tough and at least one of L <= 4, b <= 2 holds, then G is Hamilton-connected. (iv) If L >= 5 and tau(G) > 5 - 5/L, then G is Hamilton-connected",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_leafage",
+      "partial_lean_decl": "",
+      "external_hypothesis": "Huang Thm. 1.1 (unrefereed preprint, arXiv:2608.10193v2)",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; explicitly parameterized by the atomic hypothesis HuangTheorem1_1 (Theorem 1.1 of arXiv:2608.10193v2, not reproved here); zero chordal or toughness glue assumed.",
+      "artifact_ids": [],
+      "outside_lean_class": "explicit_conditional_hypothesis",
+      "outside_lean_barrier": "Explicitly parameterized by the atomic cited external hypothesis HuangTheorem1_1 (Theorem 1.1 of X. Huang's unrefereed preprint, arXiv:2608.10193v2, a Hall-type condition for tree-structured hypergraph systems); all chordal base-tree, discharging, and Hamiltonicity glue is proved in pure-kernel Lean 4."
+    },
+    {
+      "id": "thm_trace",
+      "tex_label": "thm:trace",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let G be a chordal graph with at least one vertex and a tree representation whose host tree has L leaves. If G is 4-tough and L <= 11, or if L >= 12 and tau(G) > 5 - 7/(L - 5), then G has a Hamilton path",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_trace",
+      "partial_lean_decl": "",
+      "external_hypothesis": "Huang Thm. 1.1 (unrefereed preprint, arXiv:2608.10193v2)",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; explicitly parameterized by the atomic hypothesis HuangTheorem1_1 (Theorem 1.1 of arXiv:2608.10193v2, not reproved here); zero chordal or toughness glue assumed.",
+      "artifact_ids": [],
+      "outside_lean_class": "explicit_conditional_hypothesis",
+      "outside_lean_barrier": "Explicitly parameterized by the atomic cited external hypothesis HuangTheorem1_1 (Theorem 1.1 of X. Huang's unrefereed preprint, arXiv:2608.10193v2, a Hall-type condition for tree-structured hypergraph systems); all chordal base-tree, discharging, and Hamilton-path glue is proved in pure-kernel Lean 4."
+    },
+    {
+      "id": "thm_orders",
+      "tex_label": "thm:orders",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Every two-port graph with parameters l >= 1 and m >= 2l + 1 is non-Hamiltonian; it has at least 25 vertices if it is 3/2-tough, at least 42 if it is 2-tough, and at least 59 if it is t-tough for some rational t > 2. The graphs G(L; 1, 3), G(L; 2, 5) and G(L; 3, 7) are non-Hamiltonian, have orders 25, 42 and 59, and are 3/2-tough, 2-tough and 31/15-tough",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_bbv_orders",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_sepm",
+      "tex_label": "thm:sepm",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let l >= 1 and m >= 0. The graph G(M; l, m) has l + 7m vertices and is chordal, and every feasible point of its subtour program has total weight at least 29m/4. If m >= 2l + 1, then G(M; l, m) is non-Hamiltonian, and it is fractionally Hamiltonian if and only if m <= 4l",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_chordalBBV",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_frac",
+      "tex_label": "thm:frac",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every rational eps > 0 there are l >= 2 and m = 4l + 1 such that G(M; l, m) is chordal, (13/8 - eps)-tough, and not fractionally Hamiltonian",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_chordal_not_fractional",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_split",
+      "tex_label": "thm:split",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every l >= 1 the split graph Sp_l has n = 5l + 2 vertices, is non-Hamiltonian, and has toughness exactly 3l/(2l + 1). Some feasible point of its subtour program with x <= 1 has total weight n + 1/2, and every feasible point of its subtour program has total weight at least n + 1/2. Sp_l is not fractionally Hamiltonian",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_split",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_census",
+      "tex_label": "thm:census",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For n = 3, ..., 11 the largest toughness of a non-Hamiltonian graph of order n is 1/2, 1/2, 2/3, 2/3, 1, 1, 1, 4/3, 1. The Petersen graph is the only non-Hamiltonian graph of order between 3 and 11 with toughness greater than 1",
+      "tier": "cert_only",
+      "lean_decl": "",
+      "partial_lean_decl": "ChvatalToughness.paper_small_order_census_maxlean",
+      "assumptions": "Partial pure-kernel Lean 4 (paper_small_order_census_maxlean proves exact tau^NH(n) for 3 <= n <= 9, all witnesses for 3 <= n <= 11, the uniform tau = 1 family for all n >= 7, and the 3-connected / min-degree >= 3 structural reduction for n = 10, 11) combined with exhaustive geng generation (nauty 2.8.9, cert/census.py) for the irreducible external-compute-scale n = 10 (11.7M) and n = 11 (577M) upper bounds",
+      "artifact_ids": [
+        "census"
+      ],
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Pure-kernel Lean 4 (paper_small_order_census_maxlean) proves exact tau^NH(n) for 3 <= n <= 9, all witnesses for 3 <= n <= 11, the uniform tau = 1 family for all n >= 7, and the 3-connected / min-degree >= 3 structural reductions for n = 10, 11; the irreducible remaining upper bounds require exhaustive non-isomorphic graph enumeration of 11,716,571 connected graphs (n = 10) and 577,050,233 2-connected graphs (n = 11), certified by nauty 2.8.9 geng + cert/census.py."
+    },
+    {
+      "id": "prop_sharp",
+      "tex_label": "prop:sharp",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every L >= 3 there are a tree with L leaves and L - 2 branch vertices, a gray matching, and sets B and Phi with lambda = 0 and Q = 5r - 6 = 4r + s - 4 = 4r + b - 4 = 4r + L - 6",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_sharp_discharging",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_host",
+      "tex_label": "lem:host",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If G has a tree representation whose host tree has L leaves and b branch vertices, it has one whose host tree has at most L leaves and at most b branch vertices and in which no bag is contained in the bag of an adjacent node; if that host tree has at least two nodes, every leaf z satisfies F_x = {z} for some vertex x",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.exists_reduced_treeRep",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_hall",
+      "tex_label": "lem:hall",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "(i) If A(F_0) has no matching of size q(F_0), some C with |C| <= q(F_0) - 1 meets every edge of A(F_0). (ii) For C, B, D and S as in the lemma, |S| = |C| + |D| and c(G - S) >= r + |D|",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_lem_hall",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_sdr",
+      "tex_label": "lem:sdr",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If the system (A_e) of a chordal graph that is not complete has a q-SDR for q = 2 on black and q = 1 on gray edges, then the graph has a Hamilton cycle or at most two vertices",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.sdr_gives_isHamiltonian",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_hybrid",
+      "tex_label": "prop:hybrid",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Every H(l, a, b) is chordal and non-Hamiltonian and has leafage exactly 2a + b",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_hybrid",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_hybridtau",
+      "tex_label": "prop:hybridtau",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For 3 <= L <= 14 the largest toughness of a graph H(l, a, b) with 2a + b = L is the one in the table of examples, attained by the graph listed there. In particular H(2, 4, 1) is a chordal non-Hamiltonian graph of order 32, leafage 9 and toughness exactly 3/2",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_hybridtau_all",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_gadget",
+      "tex_label": "prop:gadget",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let H be a graph on at least 3 vertices with no Hamilton path from u to v, where u and v are distinct. If |V(H)| <= 5, some S has omega'(S) >= 1 and |S| <= omega'(S). If |V(H)| <= 7, some S has omega'(S) >= 1 and |S| <= 2 omega'(S) - 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_gadget",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_gadgetl",
+      "tex_label": "prop:gadgetl",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "The gadget L has no Hamilton path from 0 to 1, and |S| >= 2 omega'(S) for every S with omega'(S) >= 1",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_gadgetL",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_sepl",
+      "tex_label": "prop:sepl",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For l >= 1 and m >= 2l + 1 the graph G(L; l, m) has l + 8m vertices, is non-Hamiltonian, and is fractionally Hamiltonian",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_bbvL_sep",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_petersen",
+      "tex_label": "prop:petersen",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "The Petersen graph is non-Hamiltonian, has toughness exactly 4/3, and is fractionally Hamiltonian",
+      "tier": "lean_kernel",
+      "lean_decl": "ChvatalToughness.paper_petersen",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    }
+  ]
+}

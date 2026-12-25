@@ -1,0 +1,440 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "petersen_box1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gadgets_m_l",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "joined_toughness_agrees_with_subsets",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gl_1_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gl_2_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gl_3_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gm_and_split_families",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "subtour_primal_dual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_L14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hybrid_small_exhaustive_nonham",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_n11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bruteforce_n3_to_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_out_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_rows_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_n11_tau1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "caterpillars_3_to_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "random_trees_discharging",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leafage_threshold_arithmetic",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "census_table": "3 & 2 & 1 & $1/2$ & 1\\\\\n4 & 6 & 3 & $1/2$ & 2\\\\\n5 & 21 & 13 & $2/3$ & 2\\\\\n6 & 112 & 64 & $2/3$ & 6\\\\\n7 & 853 & 470 & $1$ & 4\\\\\n8 & 11{,}117 & 4921 & $1$ & 44\\\\\n9 & 261{,}080 & 83{,}997 & $1$ & 1103\\\\\n10 & 11{,}716{,}571 & 2{,}411{,}453 & $4/3$ & 1\\\\",
+    "hybrid_table": "3 & $(1,0,3)$ & 7 & $1$ & 9 & $(2,4,1)$ & 32 & $3/2$\\\\\n4 & $(1,1,2)$ & 12 & $1$ & 10 & $(2,5,0)$ & 37 & $17/11$\\\\\n5 & $(2,0,5)$ & 12 & $6/5$ & 11 & $(3,4,3)$ & 37 & $3/2$\\\\\n6 & $(1,3,0)$ & 22 & $4/3$ & 12 & $(3,5,2)$ & 42 & $20/13$\\\\\n7 & $(3,0,7)$ & 17 & $9/7$ & 13 & $(3,6,1)$ & 47 & $11/7$\\\\\n8 & $(2,3,2)$ & 27 & $4/3$ & 14 & $(3,7,0)$ & 52 & $8/5$\\\\"
+  },
+  "values": {
+    "census_cpu_s": {
+      "auxiliary": false,
+      "key": "census_cpu_s",
+      "note": "Recorded geng CPU time in cert/census-time.txt",
+      "ratio": null,
+      "raw": "247",
+      "tex": "247",
+      "word": "two hundred forty-seven"
+    },
+    "census_cpus": {
+      "auxiliary": false,
+      "key": "census_cpus",
+      "note": "Logical CPUs reported in cert/census-time.txt",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "census_parts": {
+      "auxiliary": false,
+      "key": "census_parts",
+      "note": "Parallel parts at order 11 reported in cert/census-time.txt",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "census_wall_s": {
+      "auxiliary": false,
+      "key": "census_wall_s",
+      "note": "Recorded geng wall time in cert/census-time.txt",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "cert_main_count": {
+      "auxiliary": false,
+      "key": "cert_main_count",
+      "note": "Main theorems combining certificate search with partial Lean",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "given_lean_count": {
+      "auxiliary": false,
+      "key": "given_lean_count",
+      "note": "Main theorems parameterized by HuangTheorem1_1",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "gl_1_3_order": {
+      "auxiliary": false,
+      "key": "gl_1_3_order",
+      "note": "Order of G(L; 1, 3)",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "gl_2_5_order": {
+      "auxiliary": false,
+      "key": "gl_2_5_order",
+      "note": "Order of G(L; 2, 5)",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "gl_3_7_order": {
+      "auxiliary": false,
+      "key": "gl_3_7_order",
+      "note": "Order of G(L; 3, 7)",
+      "ratio": null,
+      "raw": "59",
+      "tex": "59",
+      "word": "fifty-nine"
+    },
+    "gl_3_7_tau": {
+      "auxiliary": false,
+      "key": "gl_3_7_tau",
+      "note": "Toughness of G(L; 3, 7)",
+      "ratio": null,
+      "raw": "31/15",
+      "tex": "31/15",
+      "word": null
+    },
+    "h241_leafage": {
+      "auxiliary": false,
+      "key": "h241_leafage",
+      "note": "Leafage of H(2,4,1)",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "h241_order": {
+      "auxiliary": false,
+      "key": "h241_order",
+      "note": "Order of H(2,4,1)",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "h241_tau": {
+      "auxiliary": false,
+      "key": "h241_tau",
+      "note": "Toughness of H(2,4,1)",
+      "ratio": null,
+      "raw": "3/2",
+      "tex": "3/2",
+      "word": null
+    },
+    "lean_modules_count": {
+      "auxiliary": false,
+      "key": "lean_modules_count",
+      "note": "Receipted closure modules in VerifyDraft2",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "main_theorems_count": {
+      "auxiliary": false,
+      "key": "main_theorems_count",
+      "note": "Main theorems tracked in trust-boundary.json",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "n10_connected": {
+      "auxiliary": false,
+      "key": "n10_connected",
+      "note": "Total connected isomorphism classes of order 10 from cert/census.out",
+      "ratio": null,
+      "raw": "11716571",
+      "tex": "11{,}716{,}571",
+      "word": null
+    },
+    "n11_attained": {
+      "auxiliary": false,
+      "key": "n11_attained",
+      "note": "Order-11 graphs attaining toughness 1 in cert/census.out",
+      "ratio": null,
+      "raw": "9374",
+      "tex": "9374",
+      "word": "nine thousand three hundred seventy-four"
+    },
+    "n11_nonham": {
+      "auxiliary": false,
+      "key": "n11_nonham",
+      "note": "Non-Hamiltonian tested graphs of order 11 in cert/census.out",
+      "ratio": null,
+      "raw": "878099",
+      "tex": "878{,}099",
+      "word": "eight hundred seventy-eight thousand ninety-nine"
+    },
+    "n11_tested": {
+      "auxiliary": false,
+      "key": "n11_tested",
+      "note": "2-connected min-degree >= 3 graphs of order 11 in cert/census.out",
+      "ratio": null,
+      "raw": "577050233",
+      "tex": "577{,}050{,}233",
+      "word": null
+    },
+    "petersen_tau": {
+      "auxiliary": false,
+      "key": "petersen_tau",
+      "note": "Exact Petersen toughness via subset search",
+      "ratio": null,
+      "raw": "4/3",
+      "tex": "4/3",
+      "word": null
+    },
+    "random_trees_tested": {
+      "auxiliary": false,
+      "key": "random_trees_tested",
+      "note": "Seeded random trees and cuts checked for discharging inequalities",
+      "ratio": null,
+      "raw": "3758",
+      "tex": "3758",
+      "word": "three thousand seven hundred fifty-eight"
+    },
+    "supp_claims_count": {
+      "auxiliary": false,
+      "key": "supp_claims_count",
+      "note": "Supporting lemmas and propositions in trust-boundary.json",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "supp_lean_count": {
+      "auxiliary": false,
+      "key": "supp_lean_count",
+      "note": "Supporting lemmas and propositions proved unconditionally in Lean 4",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "total_claim_ratio": {
+      "auxiliary": false,
+      "key": "total_claim_ratio",
+      "note": "Total Lean-kernel claims (unconditional plus conditional) out of all claims",
+      "ratio": "17 of 18",
+      "raw": "17/18",
+      "tex": "17 of 18",
+      "word": null
+    },
+    "total_claims_count": {
+      "auxiliary": false,
+      "key": "total_claims_count",
+      "note": "Total claims tracked in trust-boundary.json",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "uncond_all_lean_count": {
+      "auxiliary": false,
+      "key": "uncond_all_lean_count",
+      "note": "Unconditional Lean 4 claims across all tracked claims",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "uncond_lean_count": {
+      "auxiliary": false,
+      "key": "uncond_lean_count",
+      "note": "Main theorems proved unconditionally in Lean 4",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    }
+  }
+}
