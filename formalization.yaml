@@ -227,6 +227,43 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Question read directly. Open question answered by the chordal non-Hamiltonian graph H(2, 4, 1) of toughness 3/2."
+  - title: "Non-Hamiltonian 3/2-Tough Plane Triangulations"
+    authors:
+      - "Songling Shan"
+    id: "https://arxiv.org/abs/2609.05414"
+    type: paper
+    location: "arXiv:2609.05414 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Abstract read. 3/2-tough non-Hamiltonian plane triangulations whose vertices of degree 3 are far apart. Not chordal, and no minimum order."
+  - title: "Classification of strictly resistance nonnegative graphs"
+    authors:
+      - "Hailey Jay Garcia"
+    id: "https://arxiv.org/abs/2609.23394"
+    type: paper
+    location: "arXiv:2609.23394 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Abstract read. Every 1-tough resistance nonnegative graph is resistance positive. No leafage and no Hamiltonicity bound."
+  - title: "Chvátal's Toughness Conjecture for Dense Almost Regular Graphs"
+    authors:
+      - "Songling Shan"
+    id: "https://arxiv.org/abs/2611.12519"
+    type: paper
+    location: "arXiv:2611.12519 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Abstract read. Large dense almost regular 4-tough graphs are Hamiltonian. Another graph class."
+  - title: "Toughness and Hamiltonicity of strictly chordal graphs"
+    authors:
+      - "Lilian Markenzon"
+      - "Christina F. E. M. Waga"
+    id: "https://doi.org/10.1111/itor.12319"
+    type: paper
+    location: "International Transactions in Operational Research 26 (2019), no. 2, 725-731 (online 2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Abstract read. Every 1-tough strictly chordal graph on at least three vertices is Hamiltonian. A subclass of chordal graphs other than those of bounded leafage."
 
 related_formalizations: []
 
