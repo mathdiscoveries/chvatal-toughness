@@ -1,4 +1,4 @@
-"""Hermetic exact verification and number generation for `chvatal-toughness` (Draft 4)."""
+"""Hermetic exact verification and number generation for the chvatal-toughness paper."""
 
 from __future__ import annotations
 

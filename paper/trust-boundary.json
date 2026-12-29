@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11",
+  "paper_title": "Toughness and Hamilton Cycles: Bounded-Leafage Chordal, Two-Port, and Order <= 11",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
