@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
+  name: "Toughness and Hamilton Cycles: Bounded-Leafage Chordal, Two-Port, and Order <= 11"
   description: "Chv\\'atal's open conjecture posits $t_0$ forcing Hamiltonicity ($n\\ge 3$). Under Huang's Theorem 1.1, tree discharging shows $L$-leaf host-tree chordal graphs ($n\\ge 3$) are Hamiltonian if $4$-tough ($L\\le 6$) or $\\tau>5-7/L$ ($L\\ge 7$), Hamilton-connected if $4$-tough ($L\\le 4$) or $\\tau>5-5/L$ ($L\\ge 5$), and traceable ($n\\ge 1$) if $4$-tough ($L\\le 11$) or $\\tau>5-7/(L-5)$ ($L\\ge 12$). Non-Hamiltonian hybrid chordal $H(\\ell,a,b)$ ($\\ell\\ge 1,a+b=2\\ell+1$) have exact leafage $2a+b$ and unique admissible-family toughness maxima ($3\\le L\\le 14$), including leafage-$9$, exact $3/2$-tough $H(2,4,1)$. Two-port graphs are non-Hamiltonian with least orders 25 ($3/2$-tough), 42 ($2$-tough), 59 ($(>2)$-tough). For $\\ell\\ge 1,m\\ge 2\\ell+1$, $G(L;\\ell,m)$ are fractionally Hamiltonian and chordal $G(M;\\ell,m)$ are so exactly when $m\\le 4\\ell$, yielding $(13/8-\\varepsilon)$-tough non-fractionally-Hamiltonian chordal graphs ($\\varepsilon>0$). Chv\\'atal's $n$-vertex split $Sp_\\ell$ ($\\ell\\ge 1$) have subtour optimum $n+1/2$. Non-Hamiltonian maximum toughness ($n=3,\\dots,11$) is $1/2,1/2,2/3,2/3,1,1,1,4/3,1$ (Petersen uniquely $>1$). Of 8 main theorems, 5 are unconditional in Lean 4, 2 assume Huang's Theorem 1.1, and 1 pairs Lean proofs (orders 3--9, witnesses, 10--11 reduction) with external 10--11/Petersen-uniqueness computations outside this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Archive: https://mathdiscoveries.org/results/chvatal-toughness."
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C45", "05C42", "05C85", "90C27"]
 
 sources:
-  - title: "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11"
+  - title: "Toughness and Hamilton Cycles: Bounded-Leafage Chordal, Two-Port, and Order <= 11"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/chvatal-toughness"
@@ -41,7 +41,7 @@ sources:
     location: "arXiv:2608.10193v2 (2026). https://arxiv.org/abs/2608.10193"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1.1 (Hall theorem for tree-structured systems) and Lemma 3.3 are used in the proofs of the theorems on bounded leafage and on Hamilton paths; for the base tree and for the cover; 5-tough."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 1.1 is the Hall hypothesis for the bounded-leafage and Hamilton path results. Lean proves the prescribed-end step of Lemma 3.3 directly. Lemma 3.4 bounds the separator size. Theorem 1.4 uses Theorem 1.1 to prove Hamilton-connectedness for 5-tough chordal graphs on at least three vertices."
   - title: "Tough spiders"
     authors:
       - "T. Kaiser"
@@ -52,7 +52,7 @@ sources:
     location: "Journal of Graph Theory 56 (2007), 23-40"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). 3/2-tough spider graphs are Hamiltonian; definition of spider graphs."
+    note: "Background on the spider class for the literature comparison. The Lean statements use general tree representations. Every 3/2-tough spider graph on at least three vertices is Hamiltonian."
   - title: "A note on Hamiltonian circuits"
     authors:
       - "V. Chvátal"
@@ -62,7 +62,7 @@ sources:
     location: "Discrete Mathematics 2(2) (1972), 111-113"
     relationship: background
     author_endorsement: not-contacted
-    note: "Classical alpha(G) <= kappa(G) Hamiltonicity criterion used as background for the Chvatal-Erdos toughness envelope in BBVRigidity.lean."
+    note: "Classical alpha(G) <= kappa(G) Hamiltonicity criterion for graphs on at least three vertices used as background for the Chvatal-Erdos toughness envelope in BBVRigidity.lean."
   - title: "Not every 2-tough graph is Hamiltonian"
     authors:
       - "D. Bauer"
@@ -83,7 +83,7 @@ sources:
     location: "Journal of Combinatorial Theory, Series B 122 (2017), 417-427 (arXiv:1508.02568v3)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1508.02568v3). Establishes 10-tough chordal Hamiltonicity and introduces the tree-representation / base-tree framework built on here."
+    note: "Read in full (arXiv:1508.02568v3). Every 10-tough chordal graph on at least three vertices is Hamiltonian. Lemma 9 supplies the tree count."
   - title: "Toughness Bounds for Fractional Hamiltonicity and Resistance Positivity"
     authors:
       - "Z. Wang"
@@ -92,7 +92,7 @@ sources:
     location: "arXiv:2609.03412v1 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (v1). Background source for fractional Hamiltonicity, the subtour program, and toughness bounds for fractional Hamiltonicity."
+    note: "Read in full (v1). Theorem 2 gives fractional Hamiltonicity for 10-tough graphs on at least three vertices. Section 1 reports examples of Scheinerman and Ullman approaching toughness 3/2 from below without fractional Hamilton cycles."
   - title: "Incidence matrices and interval graphs"
     authors:
       - "D. R. Fulkerson"
@@ -120,7 +120,7 @@ sources:
     location: "Information Processing Letters 20 (1985), 201-206"
     relationship: background
     author_endorsement: not-contacted
-    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 1-tough interval graphs are Hamiltonian."
+    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 1-tough interval graphs on at least three vertices are Hamiltonian."
   - title: "Toughness, hamiltonicity and split graphs"
     authors:
       - "D. Kratsch"
@@ -131,7 +131,7 @@ sources:
     location: "Discrete Mathematics 150 (1996), 231-245 (Zbl 0855.05079)"
     relationship: background
     author_endorsement: not-contacted
-    note: "zbMATH review Zbl 0855.05079 consulted (full text unread). Background theorem that 3/2-tough split graphs are Hamiltonian."
+    note: "zbMATH review Zbl 0855.05079 consulted (full text unread). Background theorem that 3/2-tough split graphs on at least three vertices are Hamiltonian."
   - title: "Fractional Graph Theory"
     authors:
       - "E. R. Scheinerman"
@@ -153,7 +153,7 @@ sources:
     location: "Networks 31 (1998), 29-38"
     relationship: background
     author_endorsement: not-contacted
-    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 18-tough chordal graphs are Hamiltonian."
+    note: "Secondary citation via Kabela-Kaiser (2017) (full text unread). Background theorem that 18-tough chordal graphs on at least three vertices are Hamiltonian."
   - title: "The leafage of a chordal graph"
     authors:
       - "I.-J. Lin"
@@ -175,7 +175,7 @@ sources:
     location: "Journal of Graph Theory 32 (1999), 405-410 (Zbl 0939.05056)"
     relationship: background
     author_endorsement: not-contacted
-    note: "zbMATH review Zbl 0939.05056 consulted (full text unread). Background theorem that >1-tough chordal planar graphs are Hamiltonian."
+    note: "zbMATH review Zbl 0939.05056 consulted (full text unread). Background theorem that >1-tough chordal planar graphs on at least three vertices are Hamiltonian."
   - title: "Short proof of Menger's theorem"
     authors:
       - "F. Göring"
@@ -227,6 +227,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Question read directly. Open question answered by the chordal non-Hamiltonian graph H(2, 4, 1) of toughness 3/2."
+  - title: "Toughness and Hamiltonicity of strictly chordal graphs"
+    authors:
+      - "Lilian Markenzon"
+      - "Christina F. E. M. Waga"
+    id: "https://doi.org/10.1111/itor.12319"
+    type: paper
+    location: "International Transactions in Operational Research 26 (2019), no. 2, 725-731 (online 2016)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Abstract read. Every 1-tough strictly chordal graph on at least three vertices is Hamiltonian. A subclass of chordal graphs other than those of bounded leafage."
   - title: "Non-Hamiltonian 3/2-Tough Plane Triangulations"
     authors:
       - "Songling Shan"
@@ -254,16 +264,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background, not formalized in Lean. Abstract read. Large dense almost regular 4-tough graphs are Hamiltonian. Another graph class."
-  - title: "Toughness and Hamiltonicity of strictly chordal graphs"
-    authors:
-      - "Lilian Markenzon"
-      - "Christina F. E. M. Waga"
-    id: "https://doi.org/10.1111/itor.12319"
-    type: paper
-    location: "International Transactions in Operational Research 26 (2019), no. 2, 725-731 (online 2016)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Background, not formalized in Lean. Abstract read. Every 1-tough strictly chordal graph on at least three vertices is Hamiltonian. A subclass of chordal graphs other than those of bounded leafage."
 
 related_formalizations: []
 
@@ -278,14 +278,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel and independent Palomar Comparator verification runs after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "paper_leafage and paper_trace take the cited unrefereed preprint theorem HuangTheorem1_1 (arXiv:2608.10193v2, Theorem 1.1) as an explicit hypothesis. paper_small_order_census_maxlean covers only part of Theorem thm:census: the toughness values at orders 10 and 11 and the uniqueness of the Petersen graph are externally reported computational results outside this standalone Lean package."

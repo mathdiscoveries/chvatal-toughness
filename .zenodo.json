@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Toughness and Hamilton Cycles in Chordal Graphs of Bounded Leafage, in Two-Port Graphs, and in Graphs of Order at Most 11",
+  "title": "Toughness and Hamilton Cycles: Bounded-Leafage Chordal, Two-Port, and Order <= 11",
   "description": "Lean 4 + Mathlib formalization (chvatal-toughness; 19 compared theorems in Challenge.lean / Solution.lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 19 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/chvatal-toughness",
   "upload_type": "software",
   "access_right": "open",
@@ -97,6 +97,11 @@
       "identifier": "https://doi.org/10.5281/zenodo.3974274",
       "relation": "references",
       "resource_type": "software"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/itor.12319",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
