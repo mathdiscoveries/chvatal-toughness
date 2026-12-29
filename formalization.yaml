@@ -18,12 +18,12 @@ sources:
   - title: "Toughness and Hamilton Cycles: Bounded-Leafage Chordal, Two-Port, and Order <= 11"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/chvatal-toughness"
+    id: "https://doi.org/10.5281/zenodo.25740234"
     type: paper
-    location: "https://mathdiscoveries.org/results/chvatal-toughness"
+    location: "https://doi.org/10.5281/zenodo.25740234"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing 18 of the 19 compared statements, including the chordal, non-complete Hall bridge (paper_lem_hall_chordal, C11); the 19th compared theorem (paper_lem_hall, C19) is a stronger abstract-BaseTree Lean generalization whose specialization yields the paper's chordal lemma. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing 18 of the 19 compared statements, including the chordal, non-complete Hall bridge (paper_lem_hall_chordal, C11); the 19th compared theorem (paper_lem_hall, C19) is a stronger abstract-BaseTree Lean generalization whose specialization yields the paper's chordal lemma. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/chvatal-toughness."
   - title: "Tough graphs and Hamiltonian circuits"
     authors:
       - "V. Chvátal"
