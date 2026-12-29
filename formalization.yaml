@@ -264,6 +264,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background, not formalized in Lean. Abstract read. Large dense almost regular 4-tough graphs are Hamiltonian. Another graph class."
+  - title: "Hamiltonicity of 2-tough chordal graphs"
+    authors:
+      - "Na Chen"
+      - "Yurui Tang"
+    id: "https://arxiv.org/abs/2612.16583"
+    type: paper
+    location: "arXiv:2612.16583v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background, not formalized in Lean. Unrefereed preprint, posted after this work. Statements and Section 4 read, proof of Theorem 1 not checked. Theorem 1: every 2-tough chordal graph on at least three vertices is Hamilton-connected. It implies the conclusions of paper_leafage and paper_trace. Section 4: every 2-tough graph on at least three vertices is fractionally Hamiltonian."
 
 related_formalizations: []
 

@@ -53,6 +53,7 @@ Independent `Challenge`/`Solution` equivalence checking runs via the external Pa
 - **Songling Shan**, *"Non-Hamiltonian 3/2-Tough Plane Triangulations"* (`https://arxiv.org/abs/2609.05414`, arXiv:2609.05414 (2026)) — Background, not formalized in Lean. Abstract read. 3/2-tough non-Hamiltonian plane triangulations whose vertices of degree 3 are far apart. Not chordal, and no minimum order.
 - **Hailey Jay Garcia**, *"Classification of strictly resistance nonnegative graphs"* (`https://arxiv.org/abs/2609.23394`, arXiv:2609.23394 (2026)) — Background, not formalized in Lean. Abstract read. Every 1-tough resistance nonnegative graph is resistance positive. No leafage and no Hamiltonicity bound.
 - **Songling Shan**, *"Chvátal's Toughness Conjecture for Dense Almost Regular Graphs"* (`https://arxiv.org/abs/2611.12519`, arXiv:2611.12519 (2026)) — Background, not formalized in Lean. Abstract read. Large dense almost regular 4-tough graphs are Hamiltonian. Another graph class.
+- **Na Chen and Yurui Tang**, *"Hamiltonicity of 2-tough chordal graphs"* (`https://arxiv.org/abs/2612.16583`, arXiv:2612.16583v1 (2026)) — Background, not formalized in Lean. Unrefereed preprint, posted after this work. Statements and Section 4 read, proof of Theorem 1 not checked. Theorem 1: every 2-tough chordal graph on at least three vertices is Hamilton-connected. It implies the conclusions of paper_leafage and paper_trace. Section 4: every 2-tough graph on at least three vertices is fractionally Hamiltonian.
 
 ## Provenance and Review Status
 
